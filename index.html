@@ -81,6 +81,18 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 .mb{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:center;font-size:10px;color:#a9a6a0}.mb em{font-style:normal}.mb>span{height:6px;background:#2a2a31;border-radius:3px;overflow:hidden;display:block}.mb i{display:block;height:100%}
 .pb{display:flex;gap:4px}.pb button{min-height:40px;padding:0 12px;font-weight:700}.pb .ld{background:var(--gold);border-color:var(--gold);color:#222}.pb button[data-a]{padding:0 10px;font-weight:400}
 .dk .btns button.on{background:var(--gold);border-color:var(--gold);color:#222}
+.dkh .mf{display:none;margin-right:auto;margin-left:8px;font-size:15px;opacity:.85}.dk.mfocus .dkh .mf{display:inline}
+.pc.hl{outline:2px solid var(--gold)}
+.viewseg button{min-height:40px;padding:0 16px;font-size:14px}.viewseg button.on{background:var(--ink,#222);color:#fff;border-color:var(--ink,#222);font-weight:700}
+/* Auflegen: kompakte Decks – nur Wichtiges. Werkstatt: volles Werkzeug, aber nur im Deck, das nicht im Saal läuft */
+.dk:not(.full) .ip,.dk:not(.full) .st input,.dk:not(.full) .st output{display:none}
+.dk:not(.full) .strips .st{padding-bottom:4px}.dk:not(.full) .st .nm small{display:none}
+.dk.full .wk{display:inline}.wk{display:none}
+.hm{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:#cfccc6;min-height:20px}.hm b{color:var(--gold);font-size:16px}.hm small{color:#a9a6a0}
+.dkk{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:17px;font-weight:700;color:var(--deckink)}.dkk span{white-space:nowrap}.dkk small{font-size:13px;font-weight:500;color:#a9a6a0}
+.swh{margin:0;font-size:12px;color:#cfccc6;text-align:center;min-height:1.2em}.swh.go{color:var(--gold);font-weight:700}
+.mx #bSwitch.go{animation:gopulse 1.6s ease-in-out infinite}@keyframes gopulse{50%{box-shadow:0 0 0 4px rgba(232,185,49,.45)}}
+.mx #bSwitch.wait{background:#2a2a31;border-color:var(--gold);color:var(--gold)}
 .st.sel{outline:2px solid var(--gold);outline-offset:1px;border-radius:10px}.st .nm{width:100%}.st .mt{min-height:30px;padding:0;font-size:12px;width:100%}.st .mt.on{background:#3a3a42;color:#ff8a7a}
 .ip .iph{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ip .iph b{font-size:15px;display:flex;gap:6px;align-items:center}.ip .iph b i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .ipa{display:flex;flex-wrap:wrap;gap:4px}.ipa button{min-height:36px;padding:0 10px;font-size:13px}.ipa button.on{background:var(--gold);border-color:var(--gold);color:#222}.ipa .sm{margin-left:auto}
@@ -105,18 +117,21 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 .mx #hpSaal.on{background:var(--ok);border-color:var(--ok);color:#0d2b1f;font-weight:700}
 .mx .echo{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;color:#a9a6a0}
 .mxset{font-size:12px;color:#a9a6a0}.mxset summary{cursor:pointer;min-height:28px}.mxset .opts{margin-top:6px}
-.hpnow{min-height:0!important}
+.hpnow{min-height:0!important;font-size:12px!important}
 header{padding-top:6px!important;padding-bottom:6px!important}header h1{font-size:20px!important;margin:0!important}.dk.to-air{box-shadow:0 0 0 3px var(--ok)}.dk.to-hp{box-shadow:0 0 0 3px var(--gold)}.dk.to-air.to-hp{box-shadow:0 0 0 3px var(--ok),0 0 0 7px var(--gold)}
 .state{font-weight:700;letter-spacing:.02em}.state.both{background:linear-gradient(90deg,var(--ok) 55%,var(--gold) 55%);color:#0d2b1f}
 .eqg .hd{border-radius:6px;padding:1px 0}.eqg .hd.to-air{background:var(--ok);color:#0d2b1f}.eqg .hd.to-hp{background:var(--gold);color:#222}.eqg .hd.to-air.to-hp{background:linear-gradient(90deg,var(--ok) 50%,var(--gold) 50%);color:#222}
 #chg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;max-width:min(94vw,720px);padding:10px 16px;border-radius:14px;background:#1c1c21;color:#f3f1ec;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
 #chg.show{opacity:1}#chg b{white-space:nowrap}#chg span.to{padding:3px 9px;border-radius:8px;font-weight:700;white-space:nowrap}
 #chg .air{background:var(--ok);color:#0d2b1f}#chg .hp{background:var(--gold);color:#222}#chg .both{background:linear-gradient(90deg,var(--ok) 50%,var(--gold) 50%);color:#222}#chg .none{background:#3a3a42;color:#cfccc6}
+body.fs header h1,body.fs .wrap,body.fs #bIamHp{display:none!important}body.fs header{padding:4px max(2vw,12px)!important}body.fs .pult{margin-top:0!important}#bFull.on{background:var(--gold);color:#222}
 #msg{min-height:20px;color:var(--acc);font-size:14px;padding:0 max(2vw,12px)}
 </style>
 <header>
   <h1>Musical Evolution 2 · Live</h1>
   <div class="top">
+    <div class="seg viewseg" id="viewSeg" role="group" aria-label="Ansicht"><button data-view="play">🎧 Auflegen</button><button data-view="shop">🛠 Werkstatt</button></div>
+    <button id="bFull" title="Vollbild (Taste F)">⛶ Vollbild</button>
     <button id="bIamHp" title="Dieses Gerät als Kopfhörer nutzen">🎧 Ich bin das Handy</button>
   </div>
 </header>
@@ -178,7 +193,7 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
 .eqg .hd{text-align:center;color:var(--deckink);font-weight:700}
 .chf{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center}
 .chf div{display:flex;gap:6px;align-items:flex-end}
-.chf input{writing-mode:vertical-lr;direction:rtl;width:34px;height:96px;accent-color:var(--deckink)}
+.chf input{writing-mode:vertical-lr;direction:rtl;width:34px;height:76px;accent-color:var(--deckink)}
 .meter{width:10px;height:120px;background:#141418;border-radius:4px;position:relative;overflow:hidden}.meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--ok)}
 .meter i.hot{background:var(--acc)}
 .cueb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cueb button{min-height:40px}.cueb button.on{background:var(--gold);border-color:var(--gold);color:#222;font-weight:700}
@@ -219,14 +234,16 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
     <div class="hpsel"><span>🎧 Im Ohr</span><div class="hpsrc" role="group" aria-label="Was im Kopfhörer zu hören ist"><button id="cueA">Deck A</button><button id="hpSaal">Saal</button><button id="cueB">Deck B</button></div></div>
     <div class="xf"><b>A</b><input id="iXf" type="range" min="0" max="1" step="0.005" value="0" aria-label="Crossfader"><b>B</b></div>
     <button id="bSwitch">⇄ Übergang</button>
+    <p class="swh" id="swHint" aria-live="polite"></p>
     <div class="opts"><span>Takte</span><div class="seg" id="xfBtns"></div></div>
     <div class="opts"><span>Effekte auf</span><div class="seg" id="echoDst"></div></div>
     <div class="echo"><span>Hall</span><input id="iHall" type="range" min="0" max="1" step="0.01" value="0" aria-label="Hall-Anteil"><output id="oHall" class="mono">aus</output></div>
-    <div class="echo"><span>Echo</span><input id="iEcho" type="range" min="0" max="1" step="0.01" value="0" aria-label="Echo-Anteil"><output id="oEcho" class="mono">aus</output></div>
-    <div class="opts"><div class="seg" id="echoT"></div><button id="bEchoOut" title="halten (Taste O)">Echo-Out</button></div>
+    <div class="echo"><span>Delay</span><input id="iEcho" type="range" min="0" max="1" step="0.01" value="0" aria-label="Delay-Anteil"><output id="oEcho" class="mono">aus</output></div>
+    <div class="opts"><span>Schläge</span><div class="seg" id="echoT"></div></div>
+    <div class="opts"><div class="seg" id="dlMode"><button data-m="delay" title="2–3 klare Wiederholungen">Delay kurz</button><button data-m="echo" title="langer Nachklang">Echo lang</button></div><button id="bEchoOut" title="halten (Taste O)">Echo-Out</button></div>
     <details class="mxset"><summary>Übergangs-Einstellungen</summary>
       <div class="opts"><div class="seg" id="trBtns"></div></div>
-      <div class="opts"><label><input type="checkbox" id="cQuant"> 4er-Takt</label><label><input type="checkbox" id="cSwap"> Bass-Tausch</label><label><input type="checkbox" id="cKey"> Tonart angleichen</label></div>
+      <div class="opts"><label><input type="checkbox" id="cPhrase"> Übergang auf der Phrase (16 Takte)</label><label><input type="checkbox" id="cQuant"> Sprünge im 4er-Takt</label><label><input type="checkbox" id="cSwap"> Bass-Tausch</label><label><input type="checkbox" id="cKey"> Tonart angleichen</label></div>
     </details>
   </div>
   <div class="dk" id="dkB"></div>
@@ -276,7 +293,9 @@ details p{font-size:14px;max-width:72ch}
     <div class="mlhelp">
       <p><b>Regler 1–4</b> (obere Reihe): Attack, Decay, Sustain, Release von <b>Deck A</b> · <b>Regler 5–8</b>: dasselbe für <b>Deck B</b> – jeweils für das gewählte Instrument.</p>
       <p><b>Pads Bank A</b>: 1–4 Deck A Kick, Snare, Hats, Perk · 5–8 Deck B dieselben. <b>Bank B</b> (Shift + Pad 2): 1 Bass A, 2 Lead A, 3 ↻ Variante A, 4 ↶ zurück A · 5 Bass B, 6 Lead B, 7 ↻ B, 8 ↶ B. <b>Einmal tippen = wählen</b> (die Regler 1–4 bzw. 5–8 steuern dann dieses Instrument), <b>zweimal schnell = stumm/an</b> (fehlende werden dazugeholt).</p>
-      <p><b>Fader</b>: 1 Übergang (unten Deck A, Mitte, oben Deck B) · 2 Echo · 3 Hall · 4 Saal-Lautstärke. Echo und Hall wirken dort, wo „Effekte auf“ im Mixer steht. Steht ein Fader woanders als am Bildschirm, greift er erst, wenn du ihn einmal über die Bildschirm-Stellung schiebst (kein Sprung im Saal).</p>
+      <p><b>Fader</b>: 1 Übergang (unten Deck A, Mitte, oben Deck B) · 2 Delay · 3 Hall · 4 Saal-Lautstärke. Delay und Hall wirken dort, wo „Effekte auf“ im Mixer steht. Steht ein Fader woanders als am Bildschirm, greift er erst, wenn du ihn einmal über die Bildschirm-Stellung schiebst (kein Sprung im Saal).</p>
+      <p><b>Strips</b>: Mod-Strip = Lautstärke des gewählten Instruments · Pitch-Strip = Filter (unten Tiefpass, oben Hochpass, federt zurück). Beide wirken auf das Deck mit dem 🎹 – das zuletzt per Pad, Regler oder Klick bediente.</p>
+      <p><b>Aktionen</b> (unten in der Liste, frei belegbar per „lernen“): Hauptregler drehen = Plattenvorschläge blättern, drücken = laden · ↻-Modus Lauf/Klang/beides · ⛓ Halten · Teil vor/zurück · Übergang · ♥. Belegen kannst du jeden freien Knopf, den Hauptregler oder auch einzelne Tasten ganz oben auf der Tastatur.</p>
       <p>Die Voreinstellung passt zum ARTURIA-Modus des MiniLab (Shift + Pad 3, bis im Display „Arturia“ steht). Andere Belegung: „lernen“ tippen und den Regler oder Fader bewegen.</p>
     </div>
     <div class="kb" id="kbBox">
@@ -298,6 +317,7 @@ details p{font-size:14px;max-width:72ch}
     <label>Schrittweite <input id="iS" type="range" min="0" max="1" step="0.05"><output id="oS" class="mono"></output></label>
     <label><input type="checkbox" id="cAuto"> Instrumente nach gelernter Hördauer automatisch rausnehmen – Achtung: dann ändert sich der Saal ohne dein Zutun</label>
     <div class="row"><button id="bOffline">Offline-Version herunterladen (.html)</button></div>
+    <div class="row"><button id="bBackup">💾 Sicherung speichern</button><button id="bRestore">📂 Sicherung laden …</button><input type="file" id="fRestore" accept=".json,.txt,application/json,text/plain" hidden><span id="bkSt" class="sub">Geschmack, Charts, Lernstand, Einstellungen und MIDI-Belegung in einer Datei – zum Mitnehmen zwischen Claude und GitHub.</span></div>
     <div class="row"><button id="bForget">Geschmack vergessen</button><button id="bNewCrate">Neue Vorschläge</button></div>
     <p><b>Zwei Decks.</b> Links Deck A, rechts Deck B, in der Mitte der Mixer. Was im Saal läuft, bestimmt der Crossfader (grünes Etikett „im Saal“); das andere Deck kannst du über den Kopfhörer vorhören (🎧) und in Ruhe einstellen: Energie, Instrumente, Fader, Roll, Filter und EQ gibt es für jedes Deck getrennt. Beide Decks laufen immer taktgenau zueinander.</p>
     <p><b>Übergang.</b> „⇄ Übergang“ (Enter) fährt den Crossfader taktgenau über 4 bis 32 Takte zum anderen Deck, wahlweise mit Filterfahrt; mit Bass-Tausch bleibt während der Blende nur der Bass des führenden Decks. Den Crossfader kannst du jederzeit selbst schieben (← →). Danach lädt das Pult das frei gewordene Deck automatisch mit dem nächsten Loop nach deinem Geschmack, wenn eingeschaltet.</p>
@@ -828,10 +848,11 @@ function adsr(p, t, dur, E){
   p.linearRampToValueAtTime(0, t + dur + r);
 }
 function schedulePart(c, g, opt, t0, loops, dest){
-  const stepDur = 60/g.bpm/4, L = g.bars*g.spb*stepDur, rng = mulberry(g.seed);
+  const ho = opt.only && g.tracks[opt.only] && g.tracks[opt.only].hs;   // gehaltene Spur: Raum und Sättigung ihrer Herkunftsplatte
+  const stepDur = 60/g.bpm/4, L = g.bars*g.spb*stepDur, rng = mulberry(ho ? ho.seed : g.seed);
   const nb = c.createBuffer(1, SR, SR), nd = nb.getChannelData(0); for(let i=0;i<SR;i++) nd[i] = rng()*2 - 1;
   const bus = c.createGain(); bus.gain.value = 0.7;
-  const grit = c.createWaveShaper(); grit.curve = driveCurve(1 + g.master.grit*5); bus.connect(grit); grit.connect(dest);
+  const grit = c.createWaveShaper(); grit.curve = driveCurve(1 + (ho ? ho.grit : g.master.grit)*5); bus.connect(grit); grit.connect(dest);
   const dl = c.createDelay(2); dl.delayTime.value = Math.min(1.9, stepDur*3); const fb = c.createGain(); fb.gain.value = 0.36; const dlf = biq(c,'lowpass',2800);
   dl.connect(dlf); dlf.connect(fb); fb.connect(dl); dlf.connect(bus);
   const rv = c.createConvolver(), ir = c.createBuffer(2, Math.round(SR*1.5), SR);
@@ -900,7 +921,7 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[] };
+const set = { kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
 const DK = { A:mkDeck('A'), B:mkDeck('B') }, decks = [DK.A, DK.B];
@@ -921,6 +942,7 @@ function load(){
         else if(m.b.length < d && m.feat && m.feat.every((k, i) => FEAT_N[i] === k) || m.b.length === d - 2){   // neue Merkmale hinten anfügen, Gelerntes behalten
           const nb = Array(d).fill(0), nA = Array.from({ length:d }, (_, i) => Array.from({ length:d }, (_, j) => i === j ? 1.5 : 0));
           for(let i=0;i<m.b.length;i++){ nb[i] = m.b[i]; for(let j=0;j<m.b.length;j++) nA[i][j] = m.A[i][j]; } model = { n:m.n, A:nA, b:nb }; } }
+      if(s.set && s.set.kbInst === undefined && s.set.kbSplit === false) set.kbInst = 'sel';
       if(!s.set || !s.set.v3) set.autoInst = false;
       if(!s.set || !s.set.v4){ set.hpAuto = false; set.v4 = true; }
       if(!s.set || !s.set.v5){ set.F = Math.min(set.F, 0.18); set.S = Math.min(set.S, 0.3); set.v5 = true; }   // alles entwickelt sich langsamer   // neu: Pult ändert den Saal nicht mehr von selbst
@@ -941,18 +963,19 @@ function audio(){
   if(AC){ AC.resume(); return; }
   AC = new (window.AudioContext || window.webkitAudioContext)(); const c = AC;
   const inp = c.createGain(); inp.gain.value = 0.9;
-  const dry = c.createGain(), send = c.createGain(), dl = c.createDelay(4), fb = c.createGain(), wet = c.createGain(), ehp = biq(c,'highpass',280,0.7), elp = biq(c,'lowpass',5500,0.7);
-  send.gain.value = 0; dl.delayTime.value = 0.357; fb.gain.value = 0.45; wet.gain.value = 0.85;
+  const dry = c.createGain(), send = c.createGain(), dl = c.createDelay(4), dlR = c.createDelay(4), fb = c.createGain(), wet = c.createGain(), ehp = biq(c,'highpass',200,0.6), elp = biq(c,'lowpass',9000,0.6), pp = c.createChannelMerger(2);
+  send.gain.value = 0; dl.delayTime.value = 0.238; dlR.delayTime.value = 0.238; fb.gain.value = 0.12; wet.gain.value = 0.9;
   const lim = c.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
   const sh = c.createWaveShaper(); sh.curve = SOFT; const vol = c.createGain(); vol.gain.value = +$('iVol').value; const an = c.createAnalyser(); an.fftSize = 1024;
   const rbus = c.createGain(), rsend = c.createGain(), rv = c.createConvolver(), rret = c.createGain(), rhp = biq(c, 'highpass', 220); rsend.gain.value = 0; rret.gain.value = 0.9;
   { const L = Math.round(c.sampleRate*2.8), ir = c.createBuffer(2, L, c.sampleRate); for(let ch=0;ch<2;ch++){ const x = ir.getChannelData(ch); for(let i=0;i<L;i++) x[i] = (Math.random()*2 - 1)*Math.pow(1 - i/L, 2.6)*(i < c.sampleRate*0.012 ? i/(c.sampleRate*0.012) : 1); } rv.buffer = ir; }
   inp.connect(rsend); rsend.connect(rbus); rbus.connect(rhp); rhp.connect(rv); rv.connect(rret); rret.connect(lim);   // Hall (Saal oder ein Deck)
-  const ebus = c.createGain(); inp.connect(dry); dry.connect(lim); inp.connect(send); send.connect(ebus); ebus.connect(dl); dl.connect(elp); elp.connect(ehp); ehp.connect(fb); fb.connect(dl); ehp.connect(wet); wet.connect(lim);
+  const ebus = c.createGain(); ebus.channelCount = 1; ebus.channelCountMode = 'explicit';   // Ping-Pong-Delay: Wiederholungen springen links – rechts – links …
+  inp.connect(dry); dry.connect(lim); inp.connect(send); send.connect(ebus); ebus.connect(dl); dl.connect(elp); elp.connect(ehp); ehp.connect(pp, 0, 0); ehp.connect(dlR); dlR.connect(pp, 0, 1); dlR.connect(fb); fb.connect(dl); pp.connect(wet); wet.connect(lim);
   lim.connect(sh); sh.connect(vol);
   const cin = c.createGain(), cueOnly = c.createGain(), mTap = c.createGain(), cout = c.createGain(), cMono = mono(c), mMono = mono(c);
   cin.connect(cueOnly); cueOnly.connect(cout); cout.connect(cMono);
-  M = { inp, dry, send, ebus, rbus, rsend, dl, fb, lim, vol, an, cin, cueOnly, mTap, cout, cMono, mMono, merger:null, msd:null };
+  M = { inp, dry, send, ebus, rbus, rsend, dl, dlR, fb, lim, vol, an, cin, cueOnly, mTap, cout, cMono, mMono, merger:null, msd:null };
   for(const d of decks){
     const i = c.createGain(), hp = biq(c,'highpass',10,0.7), lp = biq(c,'lowpass',22000,0.7), lo = c.createBiquadFilter(), mid = c.createBiquadFilter(), hi = c.createBiquadFilter(), bs = c.createBiquadFilter();
     lo.type = 'lowshelf'; lo.frequency.value = 220; mid.type = 'peaking'; mid.frequency.value = 1100; mid.Q.value = 0.7; hi.type = 'highshelf'; hi.frequency.value = 4200; bs.type = 'lowshelf'; bs.frequency.value = 200;
@@ -1066,7 +1089,7 @@ function renderMenu(d, fresh){
   $('pn' + d.id).innerHTML = (ref ? `Passend zur Saal-Platte <b>#${ref.raw.id}</b> (Energie und Klangfarbe), ` : '') + (genre === 'frei' ? 'nach deinem Geschmack.' : `mit Richtung <b>${esc(STYLE_N[genre])}</b>.`) +
     (air ? ` <span class="warn">🔒 Deck ${d.id} läuft im Saal und ist gesperrt. Lade in Deck ${other(d).id} oder blende Deck ${d.id} erst aus.</span>` : ' Geladen wird ins Vorhören.');
   const bar = (v, c) => `<i style="width:${Math.round(clamp(v, 0, 1)*100)}%;background:${c}"></i>`;
-  $('pl' + d.id).innerHTML = d.cands.map((c, i) => `<div class="pc"><canvas data-k="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')}</b><small>${esc(tags(c.g).slice(0, 3).join(' · '))}</small>
+  $('pl' + d.id).innerHTML = d.cands.map((c, i) => `<div class="pc${(d.candSel || 0) === i && d.browsing ? ' hl' : ''}"><canvas data-k="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')}</b><small>${esc(tags(c.g).slice(0, 3).join(' · '))}</small>
       <span class="mb"><em>Geschmack</em><span>${bar(c.taste, 'var(--gold)')}</span></span><span class="mb"><em>passt</em><span>${bar(c.fit, 'var(--ok)')}</span></span></div>
       <div class="pb"><button data-c="${i}" class="ld" ${air ? 'disabled' : ''}>${air ? '🔒' : 'Laden'}</button><button data-c="${i}" data-a="no" title="gefällt mir nicht – weg damit" aria-label="Vorschlag verwerfen">✕</button></div></div>`).join('');
   $('pl' + d.id).querySelectorAll('canvas').forEach(cv => { const [c, w, hh] = fit(cv); drawPattern(c, d.cands[+cv.dataset.k].g, 0, 0, w, hh); });
@@ -1077,25 +1100,44 @@ function tileBars(g, bars){ for(const t of TR){ const tr = g.tracks[t.id]; if(tr
 function heldPart(src, id){   // die Spur, wie sie gerade im Saal-Deck klingt
   const s = src.sec; if(!s) return null; const e = s.edits[id] || {}, tr = s.g.tracks[id], rw = s.raw.tracks[id];
   const b = e.add ? { steps:e.add.steps, p:e.add.p, vol:e.add.vol } : tr && tr.on && tr.steps.some(Boolean) ? { steps:tr.steps, p:tr.p, vol:tr.vol } : rw && rw.on && rw.steps.some(Boolean) ? { steps:rw.steps, p:rw.p, vol:rw.vol } : null;
-  if(!b) return null; return { ...clone(b), env:clone(e.env || (tr && tr.env) || ENV0), bars:s.g.bars };
+  if(!b) return null; const hs = (e.add && e.add.hs) || (tr && tr.hs) || { seed:s.g.seed, grit:s.g.master.grit };
+  const ts = e.add ? tr : tr && tr.on && tr.steps.some(Boolean) ? tr : rw, x = {};   // Klangkette der Spur (Pan, Drive, Crush, Sends …) mitnehmen
+  if(ts) for(const k in ts) if(!['on','steps','p','vol','env','hs'].includes(k)) x[k] = clone(ts[k]);
+  if(e.add && e.add.x) Object.assign(x, clone(e.add.x));
+  return { ...clone(b), x, hs:clone(hs), env:clone(e.env || (tr && tr.env) || ENV0), bars:s.g.bars };
 }
 function toggleHold(id){
   const H = set.hold ||= []; const on = !H.includes(id); if(on) H.push(id); else H.splice(H.indexOf(id), 1); save(); decks.forEach(renderDeck);
   if(!on){ flash(`${nameOf(id)} wird nicht mehr gehalten.`); return; }
   const src = onAir(), dst = other(src), pt = playing && heldPart(src, id);
   flash(`⛓ ${nameOf(id)} wird gehalten: jede neue Platte im anderen Deck übernimmt ${nameOf(id)} aus dem Saal – drumherum ändert sich alles.`);
-  if(pt && dst.sec && !inAir(dst)){ const N = dst.sec.g.bars*dst.sec.g.spb, tr = dst.sec.g.tracks[id]; tr.env = pt.env; (dst.sec.edits[id] ||= {}).env = pt.env;
-    setPart(dst, id, { steps:tileSteps(pt.steps, N), p:pt.p }); }
+  if(pt && dst.sec && dst.song && !inAir(dst)) holdInto(dst, src, id, pt);
+}
+function holdFit(g, src, ids){   // gehaltene Spuren klingen nur dann gleich, wenn Groove und Tonleiter mitkommen
+  g.swing = src.swing; if(ids.some(id => MEL.includes(id) || id === 'perc')){ g.scale = clone(src.scale); if(ids.includes('gtr')) g.chord = clone(src.chord); } return g; }
+function holdInto(d, src, id, pt, n = 0){   // gehaltene Spur in die schon geladene Platte des anderen Decks übernehmen
+  const S = d.song; if(!S || !d.sec || src.sec == null) return;
+  if(S.busy){ if(n < 20) setTimeout(() => holdInto(d, src, id, pt, n + 1), 400); return; }
+  S.raw = holdFit(clone(S.raw), src.sec.g, [id]); if(MEL.includes(id) || id === 'perc') S.root = src.sec.g.scale.root;
+  if(pt.bars > S.raw.bars) tileBars(S.raw, pt.bars);
+  const N = S.raw.bars*S.raw.spb; S.shapes = {};
+  for(const e of Object.values(d.sec.edits)) if(e.add && e.add.steps.length !== N) e.add.steps = tileSteps(e.add.steps, N);
+  d.sec.edits[id] = { ...(d.sec.edits[id] || {}), add:{ steps:tileSteps(pt.steps, N), p:clone(pt.p), vol:pt.vol, hs:clone(pt.hs), x:clone(pt.x || {}) }, env:clone(pt.env) }; d.mutes.delete(id);
+  const q = S.nextT != null, i = q ? S.nextI : S.i, at = q ? S.nextT : null;
+  S.busy = true; playSection(d, S.plan[i], () => at != null ? at : gridAfter(AC.currentTime + 0.06, 1)).then(T => { S.busy = false;
+    if(T != null && S.started && T > AC.currentTime){ S.nextI = i; S.nextT = T; } renderDeck(d); renderEnv(d); });
 }
 async function loadDeck(d, item, keepEdits){
   if(!item) item = pickFor(d);
   const tk = ++d.tok; d.busy = true; renderDeck(d);
-  const o = other(d), root = set.key && o.sec ? o.sec.g.scale.root : null;
+  const o = other(d); let root = set.key && o.sec ? o.sec.g.scale.root : null;
   const held = {}; if(!keepEdits && playing && (set.hold || []).length && o.sec){ for(const id of set.hold){ const pt = heldPart(o, id); if(pt) held[id] = pt; }
-    const mb = Math.max(item.g.bars, ...Object.values(held).map(x => x.bars)); if(mb > item.g.bars) item = { ...item, g:tileBars(clone(item.g), mb) }; }
+    const mb = Math.max(item.g.bars, ...Object.values(held).map(x => x.bars)), hid = Object.keys(held);
+    if(hid.length){ const fg = holdFit(clone(item.g), o.sec.g, hid); if(mb > fg.bars) tileBars(fg, mb); item = { ...item, g:fg };
+      if(hid.some(id => MEL.includes(id) || id === 'perc')) root = o.sec.g.scale.root; } }
   const S2 = keepEdits ? d.song : newSong(item.g, root);
   const g = keepEdits ? Object.assign(clone(keepEdits), { bpm:set.bpm }) : Object.assign(clone(S2.shapes.intro ||= shape(item.g, 'intro', set.bpm, root)), { bpm:set.bpm });
-  for(const [id, pt] of Object.entries(held)){ Object.assign(g.tracks[id], { on:true, steps:tileSteps(pt.steps, g.bars*g.spb), p:clone(pt.p), vol:pt.vol, env:clone(pt.env) }); }
+  for(const [id, pt] of Object.entries(held)){ Object.assign(g.tracks[id], clone(pt.x || {}), { on:true, steps:tileSteps(pt.steps, g.bars*g.spb), p:clone(pt.p), vol:pt.vol, env:clone(pt.env), hs:clone(pt.hs) }); }
   let r;
   try { r = await renderStems(g); } catch(e){ console.error(e); if(tk === d.tok){ d.busy = false; renderDeck(d); } return; }
   if(tk !== d.tok) return;
@@ -1105,7 +1147,7 @@ async function loadDeck(d, item, keepEdits){
   if(!keepEdits){ d.song = S2; d.phase = 'intro'; if(d.vars) for(const id in d.vars) if(!d.vars[id].judged) judgeVar(d, id, (T - d.vars[id].t)/gbar >= 8); d.vars = {}; d.undo = {}; }
   const s = { raw:item.g, chartKey:item.chartKey || (keepEdits && d.sec ? d.sec.chartKey : 0) || item.g.id, g, stems:r.stems, dur:r.dur, norm:r.norm, t0:anchor, start:T, loadT:T, rvol:Object.fromEntries(TR.map(t => [t.id, g.tracks[t.id].vol])), edits:{}, mt:{}, air:0, sig:{ like:0, cross:false, cued:!!item.cued } };
   if(keepEdits && d.sec){ s.edits = d.sec.edits; s.sig = d.sec.sig; s.air = d.sec.air; s.mt = d.sec.mt; s.raw = d.sec.raw; }
-  for(const [id, pt] of Object.entries(held)){ const st = g.tracks[id].steps; s.edits[id] = { add:{ steps:st, p:clone(pt.p), vol:pt.vol }, env:clone(pt.env) }; d.mutes.delete(id); }
+  for(const [id, pt] of Object.entries(held)){ const st = g.tracks[id].steps; s.edits[id] = { add:{ steps:st, p:clone(pt.p), vol:pt.vol, hs:clone(pt.hs), x:clone(pt.x || {}) }, env:clone(pt.env) }; d.mutes.delete(id); }
   if(Object.keys(held).length) setTimeout(() => flash(`Deck ${d.id}: ${Object.keys(held).map(nameOf).join(', ')} aus dem Saal übernommen (⛓).`), 300);
   s.nodes = placeSec(d, s, T);
   const old = d.sec; d.sec = s;
@@ -1135,7 +1177,7 @@ async function setPart(d, id, pt, msg){   // eine Spur der Platte ersetzen (dazu
   if(d.adding) return false; d.adding = id; renderDeck(d);
   const tr = s.g.tracks[id];
   Object.assign(tr, { on:true, steps:pt.steps, p:pt.p }); if(!(tr.vol > 0.3)) tr.vol = 0.75;
-  (s.edits[id] ||= {}).add = { steps:pt.steps, p:pt.p, vol:tr.vol };
+  const ox = (s.edits[id] && s.edits[id].add && s.edits[id].add.x) || undefined; (s.edits[id] ||= {}).add = { steps:pt.steps, p:pt.p, vol:tr.vol, hs:tr.hs ? clone(tr.hs) : undefined, x:ox };
   let r; try { r = await render(clone(s.g), { only:id, gain:s.norm }); } catch(e){ d.adding = null; renderDeck(d); return false; }
   d.adding = null; if(s !== d.sec){ renderDeck(d); return false; }
   const T = gridAfter(AC.currentTime + 0.05, 1/4); d.mutes.delete(id);
@@ -1250,11 +1292,28 @@ function finish(s){
 }
 
 /* ================= Übergang ================= */
+function nextPhrase(X, t){   // nächster Phrasenanfang im Saal-Deck: Teilwechsel oder alle 16 Takte im Teil
+  const S = X.song; if(!S || !S.started) return gridAfter(t, set.quant);
+  const end = S.t + S.plan[S.i][1]*gbar; let b = S.t; while(b < t - 1e-3) b += 16*gbar;
+  return end >= t - 1e-3 ? Math.min(b, end) : b; }
+function barsTo(t){ return Math.max(0, Math.ceil((t - AC.currentTime)/gbar - 1e-3)); }
+function outroIn(X){ const S = X.song; if(!S || !S.started) return null; const now = AC.currentTime; let b = 0;
+  for(let k=S.i;k<S.plan.length;k++){ if(S.plan[k][0] === 'outro') return k === S.i ? 0 : b; b += k === S.i ? Math.max(0, S.plan[k][1] - Math.floor((now - S.t)/gbar + 1e-6)) : S.plan[k][1]; } return null; }
+function renderSwHint(){ const el = $('swHint'), b = $('bSwitch'); if(!el || !b) return; b.classList.remove('go');
+  if(!playing){ el.textContent = ''; el.className = 'swh'; return; }
+  const X = onAir(), Y = other(X), now = AC.currentTime;
+  if(auto && now < auto.T){ el.textContent = ''; return; }
+  if(auto){ el.textContent = ''; return; }
+  const o = outroIn(X), S = X.song;
+  if(S && S.ended){ el.textContent = Y.sec ? `Deck ${X.id} ist am Ende – jetzt überblenden!` : `Deck ${X.id} ist am Ende – lade sofort eine Platte in Deck ${Y.id}!`; el.className = 'swh go'; if(Y.sec) b.classList.add('go'); return; }
+  if(o != null && o <= 16){ const n = Math.ceil(o); el.textContent = Y.sec ? (n > 0 ? `Outro von Deck ${X.id} in ${n} Takten – Deck ${Y.id} ist bereit: jetzt tippen, der Übergang startet auf der Phrase.` : `Deck ${X.id} ist im Outro – jetzt überblenden.`) : `Outro von Deck ${X.id} in ${n} Takten – lade jetzt die nächste Platte in Deck ${Y.id}.`; el.className = 'swh go'; if(Y.sec) b.classList.add('go'); return; }
+  el.className = 'swh'; el.textContent = Y.sec ? '' : `Deck ${Y.id} ist leer – 📀 Platten.`; }
 function doSwitch(rush = false){
   if(!playing){ flash('Erst starten.'); return; }
+  if(auto && !rush && AC.currentTime < auto.T - 0.05){ auto.T = gridAfter(AC.currentTime + 0.08, 1); flash('Übergang startet am nächsten Takt.'); renderSwitch(); return; }
   if(auto){ flash('Der Übergang läuft schon.'); return; }
   const X = onAir(), Y = other(X); if(!Y.sec){ flash(Y.busy ? `Deck ${Y.id} lädt noch – gleich bereit.` : `Deck ${Y.id} ist leer – lade erst einen Loop.`); return; }
-  const bars = rush ? 1 : set.xf, T = gridAfter(AC.currentTime + 0.08, rush ? 1 : set.quant);
+  const bars = rush ? 1 : set.xf, T = rush ? gridAfter(AC.currentTime + 0.08, 1) : set.phrase ? nextPhrase(X, AC.currentTime + 0.08) : gridAfter(AC.currentTime + 0.08, set.quant);
   auto = { X, Y, T, dur:bars*gbar, v0:xfPos, v1:Y.id === 'A' ? 0 : 1, filt:!rush && set.trans === 'filter' && bars > 0, fy0:Y.fader, fy1:Math.max(Y.fader, X.fader, 0.6) };
   if(Y.fader < 0.3) flash(`Kanalfader ${Y.id} war unten – der Übergang zieht ihn mit hoch.`);
   if(set.hpAuto && set.hpSrc !== 'saal' && set.hpSrc !== Y.id) setHpSrc(Y.id, false);   // im Ohr: das kommende Deck
@@ -1281,7 +1340,7 @@ function autoTick(t){
 let lastTick = 0;
 setInterval(() => {
   if(!playing || !AC) return; const now = AC.currentTime, dt = Math.min(0.2, Math.max(0, now - lastTick)); lastTick = now;
-  autoTick(now); hpTick(now); tempoTick(); if(!tempoBusy) for(const d of decks) songTick(d, now);
+  autoTick(now); hpTick(now); tempoTick(); { const bt = Math.floor((now - anchor)/(gbar/4)); if(bt !== renderSwHint.b){ renderSwHint.b = bt; renderSwHint(); if(auto) renderSwitch(); } } if(!tempoBusy) for(const d of decks) songTick(d, now);
   for(const d of decks){ const s = d.sec; if(!s || now < s.start) continue;
     const g = deckGain(d); if(g > 0.3){ s.air += dt; for(const id of d.mutes) s.mt[id] = (s.mt[id] || 0) + dt; }
     instTick(d, now, g > 0.3); }
@@ -1346,7 +1405,7 @@ function secBase(S, ph, vr){   // Grundform eines Teils; Varianten eines Teils v
     S.shapes[key] = g; }
   return S.shapes[key]; }
 function secGen(d, ph, vr){ const S = d.song, g = clone(secBase(S, ph, vr)); g.bpm = set.bpm;
-  for(const [id, e] of Object.entries(d.sec ? d.sec.edits : {})){ if(!g.tracks[id]) continue; if(e.add && e.add.steps.length === g.bars*g.spb) Object.assign(g.tracks[id], { on:true, steps:clone(e.add.steps), p:clone(e.add.p), vol:e.add.vol }); if(e.env) g.tracks[id].env = { ...e.env }; if(e.vol != null) g.tracks[id].vol = e.vol; }
+  for(const [id, e] of Object.entries(d.sec ? d.sec.edits : {})){ if(!g.tracks[id]) continue; if(e.add && e.add.steps.length === g.bars*g.spb) Object.assign(g.tracks[id], e.add.x ? clone(e.add.x) : {}, { on:true, steps:clone(e.add.steps), p:clone(e.add.p), vol:e.add.vol, hs:e.add.hs ? clone(e.add.hs) : undefined }); if(e.env) g.tracks[id].env = { ...e.env }; if(e.vol != null) g.tracks[id].vol = e.vol; }
   return g; }
 async function playSection(d, ent, when){   // einen Teil rendern und taktgenau umschalten – ohne Bewertung, die Platte bleibt dieselbe
   const ph = Array.isArray(ent) ? ent[0] : ent, vr = Array.isArray(ent) ? ent[2] || 0 : 0;
@@ -1378,13 +1437,18 @@ function setPhase(d, p){   // zu einem Teil springen (vor dem Einblenden: Startp
   playSection(d, S.plan[i], () => gridAfter(AC.currentTime + 0.06, S.started ? set.quant : 1)).then(T => { S.busy = false; if(T == null) return; S.ended = false;
     if(S.started){ S.nextI = i; S.nextT = T; } else S.i = i; });
 }
+const NOTE_N = ['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
+function keyName(g){ const dg = g.scale.deg, r = NOTE_N[((Math.round(g.scale.root) % 12) + 12) % 12];
+  if(dg.includes(100) && dg.includes(400)) return r + ' Hijaz'; if(dg.includes(300) && dg.includes(900) && !dg.includes(800)) return r + ' Dorisch';
+  return dg.includes(300) && !dg.includes(400) ? r + '-Moll' : r + '-Dur'; }
 function songInfo(d, now){
   const S = d.song; if(!S || !d.sec || !playing) return { txt:'', left:null };
   if(!S.started) return { txt:`Vorhören · startet beim Einblenden ab ${PH[S.plan[S.i][0]].n}`, left:null };
   let left = 0; const cur = S.plan[S.i]; left += Math.max(0, S.t + cur[1]*gbar - now); for(let k=S.i+1;k<S.plan.length;k++) left += S.plan[k][1]*gbar;
   if(S.ended) return { txt:'Ende – Outro läuft in Schleife. Zeit zu wechseln!', left:0, warn:2 };
   const inBar = Math.min(cur[1], Math.floor((now - S.t)/gbar) + 1), mm = `${Math.floor(left/60)}:${String(Math.floor(left % 60)).padStart(2,'0')}`;
-  return { txt:`${PH[cur[0]].n}${cur[2] ? ' ' + 'I'.repeat(cur[2] + 1) : ''} ${Math.max(1, inBar)}/${cur[1]} · noch ${mm}`, left, warn:left < 32*gbar ? 1 : 0 };
+  const nx = S.plan[S.i + 1], rest = Math.max(1, cur[1] - Math.max(1, inBar) + 1);
+  return { txt:`${PH[cur[0]].n}${cur[2] ? ' ' + 'I'.repeat(cur[2] + 1) : ''} ${Math.max(1, inBar)}/${cur[1]}${nx ? ` · ${nx[0] === cur[0] ? 'Wechsel' : PH[nx[0]].n} in ${rest} T` : ''} · gesamt noch ${mm}`, left, warn:left < 32*gbar ? 1 : 0 };
 }
 function songPos(d, now){ const S = d.song; if(!S || !S.started) return null; const tot = S.plan.reduce((a, x) => a + x[1], 0); let b = 0; for(let k=0;k<S.i;k++) b += S.plan[k][1];
   return clamp((b + Math.min(S.plan[S.i][1], Math.max(0, (now - S.t)/gbar)))/tot, 0, 1); }
@@ -1409,17 +1473,18 @@ function rollEnd(){
   roll = null; renderRoll();
 }
 function renderRoll(){ document.querySelectorAll('[data-roll]').forEach(b => b.classList.toggle('on', !!roll && roll.d.id === b.dataset.dk && roll.frac === +b.dataset.roll)); }
-const ECHO_T = [['½', 0.5], ['¾', 0.75], ['1', 1]];
-let echoLvl = 0, echoBeats = 0.75, echoOutOn = false, hallLvl = 0;
+const ECHO_T = [['¼', 0.25], ['½', 0.5], ['¾', 0.75], ['1', 1], ['2', 2]];
+let echoLvl = 0, echoBeats = set.dlBeats || 0.5, echoOutOn = false, hallLvl = 0;
+const dlFb = () => echoOutOn ? 0.62 : set.dlMode === 'echo' ? 0.5 : 0.1;   // Rückkopplung je zwei Wiederholungen (links + rechts)
 // Echo wirkt auf den ganzen Saal oder nur auf Deck A / Deck B (Abgriff nach Kanalfader und Crossfader – so hallt ein ausgeblendetes Deck aus)
 function echoNodes(){ return set.echoDst === 'A' || set.echoDst === 'B' ? { send:DK[set.echoDst].ch.esend, dry:DK[set.echoDst].ch.edry } : { send:M.send, dry:M.dry }; }
-function applyEcho(){ renderEchoDst(); if(!M) { $('oEcho').textContent = 'aus'; return; } const t = AC.currentTime; M.dl.delayTime.setTargetAtTime(Math.min(3.9, echoBeats*gbar/4), t, 0.05);
-  if(!echoOutOn){ const e = echoNodes(); for(const n of [M.send, DK.A.ch.esend, DK.B.ch.esend]) n.gain.setTargetAtTime(n === e.send ? echoLvl : 0, t, 0.02); M.fb.gain.setTargetAtTime(0.3 + 0.4*echoLvl, t, 0.05); }
+function applyEcho(){ renderEchoDst(); if(!M) { $('oEcho').textContent = 'aus'; return; } const t = AC.currentTime; for(const n of [M.dl, M.dlR]) n.delayTime.setTargetAtTime(Math.min(3.9, echoBeats*gbar/4), t, 0.05);
+  if(!echoOutOn){ const e = echoNodes(); for(const n of [M.send, DK.A.ch.esend, DK.B.ch.esend]) n.gain.setTargetAtTime(n === e.send ? echoLvl : 0, t, 0.02); M.fb.gain.setTargetAtTime(dlFb(), t, 0.05); }
   const rt = DK[set.echoDst] ? DK[set.echoDst].ch.rsend : M.rsend; for(const n of [M.rsend, DK.A.ch.rsend, DK.B.ch.rsend]) n.gain.setTargetAtTime(n === rt ? hallLvl*1.2 : 0, t, 0.03);
   $('oHall').textContent = hallLvl < 0.02 ? 'aus' : Math.round(hallLvl*100) + ' %';
   $('oEcho').textContent = echoLvl < 0.02 ? 'aus' : Math.round(echoLvl*100) + ' %'; }
 function echoOut(on){ audio(); if(echoOutOn === on) return; echoOutOn = on; const t = AC.currentTime, e = echoNodes(); $('bEchoOut').classList.toggle('on', on);
-  if(on){ e.send.gain.setTargetAtTime(1, t, 0.005); M.fb.gain.setTargetAtTime(0.68, t, 0.01); e.dry.gain.setTargetAtTime(0, t + 0.01, 0.02); }
+  if(on){ e.send.gain.setTargetAtTime(1, t, 0.005); M.fb.gain.setTargetAtTime(dlFb(), t, 0.01); e.dry.gain.setTargetAtTime(0, t + 0.01, 0.02); }
   else { for(const n of [M.dry, DK.A.ch.edry, DK.B.ch.edry]) n.gain.setTargetAtTime(1, t, 0.015); applyEcho(); } }
 function renderEchoDst(){ const el = $('echoDst'); if(!el) return; el.innerHTML = [['A','Deck A'],['saal','Saal'],['B','Deck B']].map(([k, n]) => `<button data-ed="${k}" class="${(set.echoDst || 'saal') === k ? 'on' : ''}">${n}</button>`).join(''); }
 
@@ -1441,7 +1506,7 @@ function renderEnv(d){
   $('en2' + d.id).textContent = !s ? 'Deck leer' : d.adding === id ? 'kommt …' : !has ? (tr && tr.on ? 'spielt in diesem Teil nicht' : 'fehlt in dieser Platte – „+ Dazuholen“') : d.envBusy ? 'wird neu berechnet …' : envNeutral(E) ? 'Hüllkurve neutral' : 'eigene Hüllkurve';
   drawEnv(d, E);
 }
-function selectInst(d, id){ d.envSel = id; renderDeck(d); renderKb(); }
+function selectInst(d, id){ d.envSel = id; setMDeck(d); renderDeck(d); renderKb(); }
 function muteOrAdd(d, id){ if(!d.sec){ flash('Deck leer.'); return; } d.envSel = id; if(!d.sec.stems.has(id)) addInst(d, id).then(() => renderDeck(d)); else { toggleMute(d, id); renderDeck(d); } }
 function drawEnv(d, E){ const cv = $('ec' + d.id); if(!cv) return; const [c, w, h] = fit(cv); c.clearRect(0,0,w,h);
   const tot = E.a + E.d + 0.4 + Math.min(E.r, 1.5), X = t => 6 + t/tot*(w - 12), Y = v => h - 8 - v*(h - 16);
@@ -1458,9 +1523,12 @@ function setEnvParam(d, k, x, fromMidi){   // ein Hüllkurven-Regler (0..1) – 
 /* ================= MIDI-Controller (MiniLab 3) =================
    Web MIDI (Chrome/Edge, auch Chrome auf Android mit USB-OTG). In der eingebetteten Claude-Ansicht ist MIDI gesperrt.
    Endlos-Regler senden je nach MiniLab-Modus absolute Werte oder relative Schritte – das erkennt das Pult selbst. */
-const MIDI_T = [['A','a'],['A','d'],['A','s'],['A','r'],['B','a'],['B','d'],['B','s'],['B','r'],['F','iXf'],['F','iEcho'],['F','iHall'],['F','iVol']];
-const MIDI_DEF = [74,71,76,77,93,18,19,16,82,83,85,17];   // MiniLab 3 im ARTURIA-Modus: Regler 1–8, Fader 1–4 (Handbuch S. 28–29)
-const FADER_N = { iXf:'Übergang (Crossfader)', iEcho:'Echo', iHall:'Hall', iVol:'Saal-Lautstärke' };
+const MIDI_T = [['A','a'],['A','d'],['A','s'],['A','r'],['B','a'],['B','d'],['B','s'],['B','r'],['F','iXf'],['F','iEcho'],['F','iHall'],['F','iVol'],['V','vol'],
+  ['X','browse'],['X','load'],['X','varmode'],['X','hold'],['X','partNext'],['X','partPrev'],['X','switch'],['X','like'],['X','kbInst']];
+const MIDI_DEF = [74,71,76,77,93,18,19,16,82,83,85,17,1, -1,-1,-1,-1,-1,-1,-1,-1,-1];
+const ACT_N = { kbInst:'Tastatur-Instrument: Lead → Bass → Gitarre → Split', browse:'Plattenvorschläge blättern (Hauptregler drehen)', load:'Markierte Platte laden (Hauptregler drücken)', varmode:'↻ ändert: Lauf → Klang → beides', hold:'⛓ Halten an/aus (gewähltes Instrument)',
+  partNext:'Nächster Teil anspringen', partPrev:'Voriger Teil anspringen', switch:'Übergang starten', like:'♥ Gefällt (Saal-Platte)' };   // MiniLab 3 im ARTURIA-Modus: Regler 1–8, Fader 1–4 (Handbuch S. 28–29)
+const FADER_N = { iXf:'Übergang (Crossfader)', iEcho:'Delay', iHall:'Hall', iVol:'Saal-Lautstärke' };
 let MA = null, midiLearn = -1; const ccHist = {};
 const midiMap = () => { const m = Array.isArray(set.midiMap) ? set.midiMap : []; return MIDI_DEF.map((cc, i) => m[i] || { cc, ch:-1 }); };
 function midiSt(t){ const el = $('midiSt'); if(el) el.textContent = t; }
@@ -1482,19 +1550,57 @@ function ccMode(cc, v){ const hh = (ccHist[cc] ||= []), prev = hh[hh.length - 1]
   if(hh.length >= 4) return ccLock[cc] = 'abs';
   return (v >= 56 && v <= 72) || v <= 12 || v >= 116 ? 'wait' : 'abs'; }
 function onMidi(data){
-  const st = data[0], cc = data[1], v = data[2], ty = st & 0xF0, ch = st & 0x0F;
-  if(ty === 0x90 || ty === 0x80){ const on = ty === 0x90 && v > 0; if(ch === 9 && cc >= 36 && cc <= 51){ if(on) onPad(cc); } else kbNote(cc, on ? v : 0); return; }
+  const st = data[0], cc = data[1], v = data[2], ty = st & 0xF0, ch = st & 0x0F, isNote = ty === 0x90 || ty === 0x80, on = ty === 0x90 && v > 0;
+  if(ty === 0xE0){ onBend(((v << 7) | cc) - 8192); return; }   // Pitch-Strip
+  if(midiLearn >= 0 && (ty === 0xB0 || on)){ const m = midiMap().map(x => ({ ...x })); for(const x of m) if(x.cc === cc && !!x.note === isNote && (x.ch < 0 || x.ch === ch)) x.cc = -1;
+    m[midiLearn] = { cc, ch, note:isNote }; set.midiMap = m; ccHist[cc] = []; delete ccLock[cc]; const lbl = midiLabel(midiLearn); midiLearn = -1; save(); renderMidi(); flash(`Gelernt: ${isNote ? 'Note' : 'CC'} ${cc} → ${lbl}.`); return; }
+  if(isNote){ const ai = midiMap().findIndex(m => m.note && m.cc === cc && (m.ch < 0 || m.ch === ch)); if(ai >= 0){ if(on) doAction(MIDI_T[ai][1]); return; }
+    if(ch === 9 && cc >= 36 && cc <= 51){ if(on) onPad(cc); } else kbNote(cc, on ? v : 0); return; }
   if(ty !== 0xB0) return;
-  if(midiLearn >= 0){ const m = midiMap().map(x => ({ ...x })); for(const x of m) if(x.cc === cc && (x.ch < 0 || x.ch === ch)) x.cc = -1;
-    m[midiLearn] = { cc, ch }; set.midiMap = m; ccHist[cc] = []; delete ccLock[cc]; const lbl = midiLabel(midiLearn); midiLearn = -1; save(); renderMidi(); flash(`Gelernt: CC ${cc} steuert jetzt ${lbl}.`); return; }
-  const idx = midiMap().findIndex(m => m.cc === cc && (m.ch < 0 || m.ch === ch)); if(idx < 0) return;
+  const idx = midiMap().findIndex(m => !m.note && m.cc === cc && (m.ch < 0 || m.ch === ch)); if(idx < 0) return;
   if(MIDI_T[idx][0] === 'F') return onFader(MIDI_T[idx][1], v/127);
-  const [dk, k] = MIDI_T[idx], d = DK[dk], cur = envSlider01(d, k), mode = ccMode(cc, v); if(mode === 'wait') return;
+  if(MIDI_T[idx][0] === 'V') return onVol(v/127);
+  if(MIDI_T[idx][0] === 'X') return onActCC(MIDI_T[idx][1], cc, v);
+  const [dk, k] = MIDI_T[idx], d = DK[dk], cur = envSlider01(d, k), mode = ccMode(cc, v); if(mode === 'wait') return; setMDeck(d);
   if(cur == null){ showChg(`🎹 Deck ${dk}: ${d.sec ? nameOf(d.envSel) + ' spielt gerade nicht' : 'leer'} – Hüllkurve nicht verfügbar`, 'none'); return; }
   const x = mode === 'abs' ? v/127 : cur + (mode === 'rel64' ? v - 64 : v < 64 ? v : v - 128)/64;
   setEnvParam(d, k, x, true);
 }
-function midiLabel(i){ const [dk, k] = MIDI_T[i]; return dk === 'F' ? FADER_N[k] : `Deck ${dk} · ${ENV_UI.find(x => x[0] === k)[2]}`; }
+// Das Deck, auf das Mod-/Pitch-Strip und Aktionen wirken: das zuletzt per Pad, Regler oder Klick bediente
+let mDeck = null;
+function setMDeck(d){ if(mDeck !== d){ mDeck = d; renderView(); } }
+const curDeck = () => mDeck || other(onAir());
+function onVol(x){   // Mod-Strip: Lautstärke des gewählten Instruments (mit Abholen)
+  const d = curDeck(), id = d.envSel, s = d.sec; if(!s || !s.stems.has(id)){ showChg(`🎹 Deck ${d.id}: ${nameOf(id)} spielt nicht`, 'none'); return; }
+  const cur = s.g.tracks[id].vol/1.2, key = 'v' + d.id + id;
+  if(!fCatch[key]){ if(Math.abs(x - cur) > 0.06 && !(fCatch[key + 'p'] != null && (fCatch[key + 'p'] - cur)*(x - cur) < 0)){ fCatch[key + 'p'] = x; showChg(`🎹 Deck ${d.id} · ${nameOf(id)}: Strip zur Stellung ${Math.round(cur*100)} % führen`, 'none'); return; } fCatch[key] = true; fCatch[key + 'p'] = null; }
+  setVol(d, id, x*1.2); const el = $('sp' + d.id).querySelector(`input[data-f="${id}"]`); if(el) el.value = x*1.2;
+  showChg(`🎹 Deck ${d.id} · ${nameOf(id)} Lautstärke ${Math.round(x*120)} %`, destOf(d)); }
+function onBend(b){   // Pitch-Strip: Filter des Decks, federt zurück – unten Tiefpass, oben Hochpass
+  const d = curDeck(), x = clamp(b/8192, -1, 1); d.filt = Math.abs(x) < 0.04 ? 0 : x*0.9; applyFilt(d); renderFilt(); linkMix();
+  if(d.filt) showChg(`🎹 Deck ${d.id} · Filter ${x < 0 ? 'Tiefpass' : 'Hochpass'} ${Math.round(Math.abs(x)*100)} %`, destOf(d)); }
+const btnSt = {};
+function onActCC(k, cc, v){
+  if(k === 'browse'){ const mode = ccMode(cc, v); if(mode === 'wait') return; let st;
+    if(mode === 'abs'){ const pv = btnSt['b' + cc]; btnSt['b' + cc] = v; if(pv == null) return; st = Math.sign(v - pv); } else st = Math.sign(mode === 'rel64' ? v - 64 : v < 64 ? v : v - 128);
+    if(st) browse(st); return; }
+  const down = v >= 64, was = btnSt[cc]; btnSt[cc] = down; if(down && !was) doAction(k); }
+function browse(step){   // Hauptregler: durch die Vorschläge des Vorhör-Decks blättern
+  const d = other(onAir()); if(!d.menuOpen) openMenu(d); d.menuTab = 'sug'; d.browsing = true;
+  d.candSel = clamp((d.candSel || 0) + step, 0, Math.max(0, (d.cands || []).length - 1)); renderMenu(d);
+  const c = d.cands && d.cands[d.candSel]; if(c) showChg(`🎹 Deck ${d.id}: Vorschlag ${d.candSel + 1} · #${c.g.id} ${STYLE_N[c.g.style] || ''} – drücken lädt`, 'none'); }
+function doAction(k){
+  const d = curDeck(); audio();
+  if(k === 'load'){ const t = other(onAir()); if(!t.menuOpen || !t.cands){ browse(0); return; } if(inAir(t)){ flash(`Deck ${t.id} läuft im Saal – gesperrt.`); return; }
+    const c = t.cands[t.candSel || 0]; if(!c || !playing) return; t.cands.splice(t.candSel || 0, 1); t.candSel = 0; t.browsing = false; closeMenu(t); loadDeck(t, { g:c.g, cued:true }); flash(`Deck ${t.id} lädt #${c.g.id} zum Vorhören.`); return; }
+  if(k === 'kbInst'){ const o = ['lead','bass','gtr','split'], n = o[(o.indexOf(set.kbInst) + 1) % o.length]; set.kbInst = n; save(); renderKb(); showChg(`🎹 Tastatur spielt jetzt ${KB_N[n]}`, 'none'); return; }
+  if(k === 'varmode'){ const o = ['lauf','klang','beides'], n = o[(o.indexOf(d.varMode || 'beides') + 1) % 3]; d.varMode = n; save(); renderEnv(d); showChg(`🎹 Deck ${d.id}: ↻ ändert jetzt ${n === 'lauf' ? 'den Lauf' : n === 'klang' ? 'den Klang' : 'Lauf und Klang'}`, 'none'); return; }
+  if(k === 'hold'){ toggleHold(d.envSel); return; }
+  if(k === 'partNext' || k === 'partPrev'){ const P = Object.keys(PH), i = P.indexOf(d.phase), j = clamp(i + (k === 'partNext' ? 1 : -1), 0, P.length - 1); if(j !== i){ setPhase(d, P[j]); showChg(`🎹 Deck ${d.id} springt zu ${PH[P[j]].n}`, destOf(d)); } return; }
+  if(k === 'switch'){ doSwitch(false); return; }
+  if(k === 'like'){ like(onAir()); showChg(`🎹 ♥ Deck ${onAir().id}`, 'none'); }
+}
+function midiLabel(i){ const [dk, k] = MIDI_T[i]; return dk === 'F' ? FADER_N[k] : dk === 'V' ? 'Lautstärke des gewählten Instruments' : dk === 'X' ? ACT_N[k] : `Deck ${dk} · ${ENV_UI.find(x => x[0] === k)[2]}`; }
 // Fader mit „Abholen“: erst wirksam, wenn er die Bildschirm-Stellung erreicht – so springt im Saal nichts
 const fCatch = {}, fLast = {};
 function onFader(id, x){
@@ -1508,7 +1614,7 @@ function onFader(id, x){
 // Einmal tippen = Instrument wählen (Hüllkurven-Regler, ↻ und Tasten folgen), zweimal schnell = stumm / an.
 const padTap = {};
 function onPad(note){
-  audio(); const bankB = note >= 44, k = (note - 36) % 8, d = k < 4 ? DK.A : DK.B, j = k % 4;
+  audio(); const bankB = note >= 44, k = (note - 36) % 8, d = k < 4 ? DK.A : DK.B, j = k % 4; setMDeck(d);
   if(!d.sec){ showChg(`🎹 Deck ${d.id} ist leer`, 'none'); return; }
   if(bankB && j >= 2){ const id = d.envSel; if(j === 2){ if(d.sec.stems.has(id)) varyInst(d, id); else showChg(`🎹 Deck ${d.id}: ${nameOf(id)} fehlt – zweimal tippen holt es dazu`, 'none'); } else undoInst(d, id); return; }
   const id = bankB ? ['bass','lead'][j] : ['kick','snare','hat','perc'][j], now = performance.now(), dbl = padTap[note] && now - padTap[note] < 400; padTap[note] = dbl ? 0 : now;
@@ -1517,13 +1623,15 @@ function onPad(note){
 }
 /* ---------- Tastatur: einspielen (still) oder live im Saal ---------- */
 const KB = { held:new Map(), rec:null, live:new Map(), noise:null };
-function kbDeck(){ const a = onAir(), o = other(a); return o.sec ? o : a.sec ? a : null; }   // das Vorhör-Deck
-function kbTarget(note){ const d = kbDeck(); if(!d) return null; return { d, id:set.kbSplit ? (note != null && note < 60 ? 'bass' : note != null ? 'lead' : d.envSel || 'lead') : d.envSel || 'lead' }; }
+const KB_I = [['lead','Lead'],['bass','Bass'],['gtr','Gitarre'],['split','Split'],['sel','Gewähltes']], KB_N = { lead:'Lead', bass:'Bass', gtr:'Gitarre', split:'Split (links Bass, rechts Lead)', sel:'das gewählte Instrument' };
+function kbDeck(){ if(mDeck && mDeck.sec) return mDeck; const a = onAir(), o = other(a); return o.sec ? o : a.sec ? a : null; }   // das 🎹-Deck, sonst das Vorhör-Deck
+function kbTarget(note){ const d = kbDeck(); if(!d) return null; const m = set.kbInst || 'split';
+  return { d, id:m === 'split' ? (note != null && note < 60 ? 'bass' : note != null ? 'lead' : 'lead') : m === 'sel' ? d.envSel || 'lead' : m }; }
 function degreeFor(g, id, note){ const oct = OCT[id] ?? 1; let best = 0, bd = 1e9;
   for(let d=-28;d<=42;d++){ const m = 69 + 12*Math.log2(noteFreq(g, d, oct)/440), e = Math.abs(m - note); if(e < bd - 1e-6){ bd = e; best = d; } } return best; }
 function kbNote(note, vel){
   if(!AC || !playing) return; const T = kbTarget(note); if(!T) return; const { d, id } = T, g = d.sec.g, mel = MEL_ID(id) || id === 'perc', now = AC.currentTime;
-  if(vel > 0){ if(d.envSel !== id){ d.envSel = id; renderDeck(d); }
+  if(vel > 0){ setMDeck(d); if(d.envSel !== id){ d.envSel = id; renderDeck(d); }
     const st = ST(vel/127, mel ? degreeFor(g, id, note) : 0, 1);
     if(KB.rec && KB.rec.d === d && now >= KB.rec.T0 - gbar/32 && now < KB.rec.T1){ const e = { t:now, st, off:null, id }; KB.rec.notes.push(e); KB.held.set(note, e); }
     if(set.kbMode === 'live') kbPlay(d, id, note, st);
@@ -1531,7 +1639,7 @@ function kbNote(note, vel){
 }
 function kbPlay(d, id, note, st){   // live im Saal: gleiche Stimme wie im Deck, an der Tonleiter der Platte ausgerichtet
   const c = AC, tr = d.sec.g.tracks[id]; if(!KB.noise){ KB.noise = c.createBuffer(1, c.sampleRate, c.sampleRate); const nd = KB.noise.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i] = Math.random()*2 - 1; }
-  const out = c.createGain(); out.gain.value = 0.9*(tr.vol || 0.8)*(TRIM[id] || 1); out.connect(M.inp);
+  const out = c.createGain(); out.gain.value = 0.9*(tr.vol || 0.8)*(TRIM[id] || 1); out.connect(d.ch.inp);   // durch den Kanal des Decks: im Saal hörbar, wenn das Deck im Saal ist – sonst nur im Kopfhörer
   const x = { c, p:tr.p, out, outB:out, noise:KB.noise, rng:Math.random, g:d.sec.g, ks:new Map() };
   const mel = MEL_ID(id); try { VOICE[id](x, c.currentTime + 0.005, st.v, mel ? 3 : 0.12, st); } catch(e){ reportErr(e); }
   if(mel){ const o = KB.live.get(note); if(o) o.disconnect(); KB.live.set(note, out); } else setTimeout(() => out.disconnect(), 1500);
@@ -1540,7 +1648,7 @@ function kbArm(){
   if(KB.rec){ kbFinish(true); return; }
   const T = kbTarget(); if(!T || !playing){ flash('Erst ▶ Start drücken – eingespielt wird ins Vorhör-Deck.'); return; }
   const { d, id } = T, s = d.sec, T0 = gridAfter(AC.currentTime + 0.05, 1);
-  KB.rec = { d, id:set.kbSplit ? 'split' : id, T0, T1:T0 + s.dur, notes:[] }; KB.timer = setTimeout(() => kbFinish(false), (KB.rec.T1 - AC.currentTime)*1000 + 150); renderKb();
+  KB.rec = { d, id:set.kbInst === 'split' ? 'split' : id, T0, T1:T0 + s.dur, notes:[] }; KB.timer = setTimeout(() => kbFinish(false), (KB.rec.T1 - AC.currentTime)*1000 + 150); renderKb();
 }
 function kbFinish(cancel){
   const R = KB.rec; KB.rec = null; clearTimeout(KB.timer); renderKb(); if(!R) return;
@@ -1555,16 +1663,16 @@ function kbFinish(cancel){
       if(ok){ (d.undo ||= {})[id] = [...(d.undo[id] || []).slice(-7), prev]; renderDeck(d); } } })();
 }
 function renderKb(){
-  const m = $('kbMode'); if(!m) return; m.innerHTML = [['rec','Aufnahme still'],['live','Live im Saal']].map(([k, n]) => `<button data-kb="${k}" class="${set.kbMode === k ? 'on' : ''}">${n}</button>`).join('') + '<span style="width:10px"></span>' + [['split','Split: links Bass, rechts Lead'],['sel','gewähltes Instrument']].map(([k, n]) => `<button data-ks="${k}" class="${(set.kbSplit ? 'split' : 'sel') === k ? 'on' : ''}">${n}</button>`).join('');
+  const m = $('kbMode'); if(!m) return; m.innerHTML = [['rec','Aufnahme still'],['live','Live spielen']].map(([k, n]) => `<button data-kb="${k}" class="${set.kbMode === k ? 'on' : ''}">${n}</button>`).join('') + '<span style="width:10px"></span>' + KB_I.map(([k, n]) => `<button data-ks="${k}" class="${(set.kbInst || 'split') === k ? 'on' : ''}">${n}</button>`).join('');
   const T = kbTarget(), b = $('bKbRec'); b.classList.toggle('on', !!KB.rec);
   if(KB.rec){ const left = Math.max(0, KB.rec.T1 - (AC ? AC.currentTime : 0)), pre = AC && AC.currentTime < KB.rec.T0;
     b.textContent = '■ abbrechen'; $('kbSt').textContent = pre ? `Gleich geht's los (nächster Takt) – Deck ${KB.rec.d.id} · ${nameOf(KB.rec.id)}` : `● Aufnahme läuft: noch ${Math.ceil(left/gbar)} Takte · ${KB.rec.notes.length} Noten`; return; }
   b.textContent = '⏺ Loop einspielen';
-  $('kbSt').textContent = !T ? 'Spielt ins Vorhör-Deck – sobald eine Platte läuft.' : `Spielt ein: Deck ${T.d.id} (Vorhören) · ${set.kbSplit ? 'Tasten unter dem mittleren C = Bass, ab C = Lead (mit den Oktav-Tasten des MiniLab verschieben)' : nameOf(T.id) + ' – Instrument wählst du per Pad oder Klick auf den Namen im Deck'}. Ein Loop dauert ${T.d.sec.g.bars} Takte und beginnt am nächsten Takt.` + (set.kbMode === 'live' ? ' Live: das Publikum hört jede Taste.' : ' Still: im Saal hörst du nichts davon, das Ergebnis danach im Kopfhörer.');
+  $('kbSt').textContent = !T ? 'Spielt ins 🎹-Deck – sobald eine Platte läuft.' : `Tastatur → Deck ${T.d.id} (${inAir(T.d) ? 'im Saal' : 'Vorhören'}) · ${set.kbInst === 'split' || !set.kbInst ? 'unter dem mittleren C Bass, ab C Lead' : KB_N[set.kbInst] === KB_N.sel ? nameOf(T.id) + ' (per Pad oder Klick wählen)' : KB_N[set.kbInst]} · jede Taste rastet auf den nächsten Ton der Leiter ein${set.kbMode === 'live' ? ' · live: hörbar, wo das Deck gerade klingt' : ''}`;
 }
 setInterval(() => { if(KB.rec || ($('midiCard') && $('midiCard').open)) renderKb(); }, 500);
 function renderMidi(){ const el = $('midiMap'); if(!el) return; const m = midiMap();
-  el.innerHTML = MIDI_T.map(([dk, k], i) => `<div class="${midiLearn === i ? 'lrn' : ''}"><span>${dk === 'F' ? 'Fader ' + (i - 7) : 'Regler ' + (i + 1)} → <b>${midiLabel(i)}</b><br><small class="mono">${m[i].cc >= 0 ? 'CC ' + m[i].cc + (m[i].ch >= 0 ? ' · Kanal ' + (m[i].ch + 1) : '') : 'nicht belegt'}</small></span><button data-ml="${i}">${midiLearn === i ? 'dreh jetzt …' : 'lernen'}</button></div>`).join('')
+  el.innerHTML = MIDI_T.map(([dk, k], i) => `<div class="${midiLearn === i ? 'lrn' : ''}"><span>${dk === 'F' ? 'Fader ' + (i - 7) : dk === 'V' ? 'Mod-Strip' : dk === 'X' ? 'Aktion' : 'Regler ' + (i + 1)} → <b>${midiLabel(i)}</b><br><small class="mono">${m[i].cc >= 0 ? (m[i].note ? 'Note ' : 'CC ') + m[i].cc + (m[i].ch >= 0 ? ' · Kanal ' + (m[i].ch + 1) : '') : 'nicht belegt – „lernen“'}</small></span><button data-ml="${i}">${midiLearn === i ? 'dreh jetzt …' : 'lernen'}</button></div>`).join('')
     + `<div><span>Voreinstellung ARTURIA-Modus</span><button data-ml="reset">zurücksetzen</button></div>`; }
 function wireEnv(d){
   $('esl' + d.id).addEventListener('input', e => { const k = e.target.dataset.k; if(k) setEnvParam(d, k, +e.target.value); });
@@ -1596,7 +1704,7 @@ function drawPattern(c, g, x0, y0, w, h, mutes){
 function renderDeck(d){
   const el = $('dk' + d.id), s = d.sec, g = s && s.g;
   if(!el.dataset.built){ el.dataset.built = 1;
-    el.innerHTML = `<div class="dkh"><b>Deck ${d.id}</b><span class="state" id="st${d.id}"></span></div><div class="dkn" id="nm${d.id}"></div>
+    el.innerHTML = `<div class="dkh"><b>Deck ${d.id}</b><span class="mf" title="MiniLab-Strips und Aktionen wirken auf dieses Deck">🎹</span><span class="state" id="st${d.id}"></span></div><div class="dkk" id="kk${d.id}"></div><div class="hm" id="hm${d.id}"></div><div class="dkn" id="nm${d.id}"></div>
       <div class="dkc"><canvas id="cv${d.id}"></canvas></div><div class="sbar" id="sb${d.id}" aria-hidden="true"></div><div class="dkf"><span class="mono" id="ph${d.id}"></span><span id="bz${d.id}"></span></div>
       <div class="btns"><button class="lk" id="lk${d.id}">♥ Gefällt</button><button class="no" id="no${d.id}" title="gefällt mir nicht">✕ Weg</button><button id="ld${d.id}" title="Platte für dieses Deck aussuchen">📀 Platten</button></div>
       <div class="pm" id="pm${d.id}" hidden><div class="seg pmt" id="mt${d.id}"></div><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
@@ -1628,6 +1736,7 @@ function renderDeck(d){
     $(`sp${d.id}`).addEventListener('dblclick', e => { const id = e.target.dataset && e.target.dataset.f; if(id && d.sec){ setVol(d, id, d.sec.rvol[id]); e.target.value = d.sec.rvol[id]; } });
     el.querySelectorAll('[data-roll]').forEach(b => hold(b, () => rollStart(d, +b.dataset.roll), rollEnd));
   }
+  $('kk' + d.id).innerHTML = s ? `<span>${Math.round(set.bpm)} BPM</span><span>· ${keyName(g)}</span><span>· ${esc(STYLE_N[s.raw.style] || 'frei')}</span>` : '<small>leer – 📀 Platten</small>';
   $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
   $('bz' + d.id).textContent = d.busy ? 'lädt …' : '';
   $('en' + d.id).innerHTML = Object.entries(PH).map(([k, p]) => `<button data-p="${k}" class="${d.phase === k ? 'on' : ''}" style="border-bottom:3px solid ${PH_COL[k]}">${p.n}</button>`).join(''); renderSong(d);
@@ -1644,17 +1753,41 @@ const inAir = d => !!(d.sec && (playing || role === 'cue') && deckGain(d) > 0.05
 const inHp = d => !!(d.sec && d.cue && hpOk());                                        // hörbar im Kopfhörer
 function destOf(d){ const a = inAir(d), k = inHp(d); return a && k ? 'both' : a ? 'air' : k ? 'hp' : 'none'; }
 const DEST_T = { air:'🔊 SAAL', hp:'🎧 Kopfhörer', both:'🔊 SAAL + 🎧', none:'nicht hörbar' };
-function renderStates(){ linkMix(); if($('bSwitch')) renderSwitch(); for(const d of decks){ const el = $('st' + d.id); if(!el) continue; const x = destOf(d);
+function renderStates(){ linkMix(); if($('bSwitch')) renderSwitch(); renderView(); for(const d of decks){ const el = $('st' + d.id); if(!el) continue; const x = destOf(d);
   el.className = 'state' + (x === 'both' ? ' both' : x === 'air' ? ' air' : x === 'hp' ? ' cue' : ''); el.textContent = d.sec ? DEST_T[x] : 'leer';
   for(const e of [$('dk' + d.id), $('eqh' + d.id)]) if(e){ e.classList.toggle('to-air', x === 'air' || x === 'both'); e.classList.toggle('to-hp', x === 'hp' || x === 'both'); } }
   renderHpBtn(); }
-function renderSwitch(){ const b = $('bSwitch'); b.disabled = !playing || !!auto;
-  b.innerHTML = auto ? 'Übergang läuft …' : `⇄ Übergang zu ${other(onAir()).id} <small>Enter · ${set.xf ? set.xf + ' Takte' : 'Schnitt'}${set.trans === 'filter' ? ' · Filterfahrt' : ''}</small>`; }
+function renderView(){   // Werkstatt: volles Werkzeug in beiden Decks · Auflegen: kompakt
+  const shop = set.view === 'shop';
+  for(const d of decks){ const el = $('dk' + d.id); if(el){ el.classList.toggle('full', shop); el.classList.toggle('mfocus', mDeck === d); } }
+  const v = $('viewSeg'); if(v) v.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === (set.view || 'play'))); }
+function renderSwitch(){ const b = $('bSwitch'), pend = auto && AC && AC.currentTime < auto.T; b.disabled = !playing || (!!auto && !pend); b.classList.toggle('wait', !!pend);
+  b.innerHTML = pend ? `⏳ Übergang zu ${auto.Y.id} in ${barsTo(auto.T)} ${barsTo(auto.T) === 1 ? 'Takt' : 'Takten'} <small>nochmal tippen = nächster Takt</small>` : auto ? 'Übergang läuft …' : `⇄ Übergang zu ${other(onAir()).id} <small>Enter · ${set.xf ? set.xf + ' Takte' : 'Schnitt'}${set.trans === 'filter' ? ' · Filterfahrt' : ''}</small>`; }
 function renderFilt(){ for(const d of decks){ const el = $('fl' + d.id); if(el) el.value = d.filt; } }
 function meter(an, el){ if(!an || !el) return; const a = meter.buf || (meter.buf = new Float32Array(1024)); an.getFloatTimeDomainData(a); let p = 0; for(const v of a) p = Math.max(p, Math.abs(v));
   const db = 20*Math.log10(p + 1e-6), q = clamp((db + 48)/48, 0, 1); el.style[el.parentElement.parentElement.classList.contains('mm') ? 'width' : 'height'] = (q*100).toFixed(0) + '%'; el.classList.toggle('hot', db > -1.5); }
+/* Harmonie zum Mitspielen: Bass-Ton gerade jetzt, Dreiklang darüber (aus der Leiter), die ganze Leiter */
+const midiOf = (g, dg, id) => Math.round(69 + 12*Math.log2(noteFreq(g, dg, OCT[id] ?? 1)/440));
+const nn = m => NOTE_N[((m % 12) + 12) % 12];
+function harmNow(d, now){
+  const s = d.sec; if(!s) return null; const g = s.g, N = g.bars*g.spb, pos = ((now - s.t0) % s.dur + s.dur) % s.dur, i = Math.floor(pos/(s.dur/N));
+  const tb = g.tracks.bass; let dg = null;
+  if(tb && tb.on && s.stems.has('bass') && !d.mutes.has('bass')) for(let k=0;k<N;k++){ const st = tb.steps[((i - k) % N + N) % N]; if(st){ dg = st.d; break; } }
+  const root = dg != null ? midiOf(g, dg, 'bass') : Math.round(g.scale.root), ln = g.scale.deg.length;
+  let ch = null; if(dg != null && ln >= 6){ const a = midiOf(g, dg, 'lead'), b = midiOf(g, dg + 2, 'lead'), c = midiOf(g, dg + 4, 'lead'), t = ((b - a) % 12 + 12) % 12, f = ((c - a) % 12 + 12) % 12;
+    const q = t === 4 && f === 7 ? '-Dur' : t === 3 && f === 7 ? '-Moll' : t === 3 && f === 6 ? ' vermindert' : t === 4 && f === 8 ? ' übermäßig' : '';
+    ch = (q ? nn(a) + q : '') + ` (${nn(a)} ${nn(b)} ${nn(c)})`; }
+  const sc = g.scale.deg.map(c => nn(Math.round(g.scale.root + c/100))).join(' ');
+  return { bass:dg != null ? nn(root) : null, ch, sc, key:nn(Math.round(g.scale.root)) };
+}
+function renderHarm(d){ const el = $('hm' + d.id); if(!el) return; const h = AC && d.sec ? harmNow(d, AC.currentTime) : null;
+  const T = d.sec ? kbTarget() : null, kb = T && T.d === d ? `<span>🎹 Tastatur: ${set.kbInst === 'split' ? 'Bass | Lead' : nameOf(T.id)}</span>` : '';
+  const html = !h ? '' : `<span>Bass jetzt <b>${h.bass || '–'}</b></span>${h.ch ? `<span>Akkord <b>${h.ch}</b></span>` : `<span>Grundton <b>${h.key}</b></span>`}<span><small>Leiter</small> ${h.sc}</span>${kb}`;
+  if(el._h !== html){ el._h = html; el.innerHTML = html; } }
+let harmT = 0;
 (function loop(){
   const now = AC ? AC.currentTime : 0;
+  if(performance.now() - harmT > 120){ harmT = performance.now(); decks.forEach(renderHarm); }
   for(const d of decks){ const cv = $('cv' + d.id); if(!cv) continue; const [c, w, h] = fit(cv); c.clearRect(0,0,w,h); const s = d.sec;
     if(s){ drawPattern(c, s.g, 8, 8, w - 16, h - 16, d.mutes); const ph = ((now - s.t0) % s.dur + s.dur) % s.dur/s.dur; c.fillStyle = '#fff'; c.fillRect(8 + ph*(w - 16), 8, 2, h - 16); }
     const si = songInfo(d, now), pe = $('ph' + d.id); pe.textContent = si.txt; pe.className = 'mono' + (si.warn === 2 ? ' end' : si.warn ? ' soon' : '');
@@ -1686,21 +1819,40 @@ for(const d of decks){
 }
 $('iXf').oninput = e => { audio(); auto = null; renderSwitch(); setXf(+e.target.value); };
 $('bSwitch').onclick = () => doSwitch(false);
+$('viewSeg').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(!b) return; set.view = b.dataset.view; save(); renderView(); flash(set.view === 'shop' ? '🛠 Werkstatt: volles Werkzeug in beiden Decks.' : '🎧 Auflegen: nur das Wichtigste.'); });
 function renderTrans(){
   $('xfBtns').innerHTML = [0,4,8,16,32].map(n => `<button data-xf="${n}" class="${set.xf === n ? 'on' : ''}">${n || 'Schnitt'}</button>`).join('');
   $('trBtns').innerHTML = [['blend','Blende'],['filter','Filterfahrt']].map(([k, l]) => `<button data-tr="${k}" class="${set.trans === k ? 'on' : ''}">${l}</button>`).join('');
-  $('cQuant').checked = set.quant === 4; $('cKey').checked = set.key; $('cSwap').checked = set.swap; renderSwitch(); }
+  $('cPhrase').checked = set.phrase; $('cQuant').checked = set.quant === 4; $('cKey').checked = set.key; $('cSwap').checked = set.swap; renderSwitch(); }
 $('xfBtns').onclick = e => { const b = e.target.closest('button'); if(b){ set.xf = +b.dataset.xf; renderTrans(); save(); } };
 $('trBtns').onclick = e => { const b = e.target.closest('button'); if(b){ set.trans = b.dataset.tr; renderTrans(); save(); } };
 $('cQuant').onchange = e => { set.quant = e.target.checked ? 4 : 1; save(); };
+$('cPhrase').onchange = e => { set.phrase = e.target.checked; save(); };
 $('cKey').onchange = e => { set.key = e.target.checked; save(); };
 $('cSwap').onchange = e => { set.swap = e.target.checked; if(M) applyXf(); save(); };
-$('echoT').innerHTML = ECHO_T.map(([l, b]) => `<button data-b="${b}" class="${b === echoBeats ? 'on' : ''}">${l}</button>`).join('');
-$('echoT').onclick = e => { const b = e.target.closest('button'); if(!b) return; echoBeats = +b.dataset.b; document.querySelectorAll('#echoT button').forEach(x => x.classList.toggle('on', x === b)); applyEcho(); };
+echoBeats = set.dlBeats || 0.5; $('echoT').innerHTML = ECHO_T.map(([l, b]) => `<button data-b="${b}" class="${b === echoBeats ? 'on' : ''}">${l}</button>`).join('');
+const renderDlMode = () => document.querySelectorAll('#dlMode button').forEach(x => x.classList.toggle('on', x.dataset.m === (set.dlMode || 'delay')));
+renderDlMode(); $('dlMode').onclick = e => { const b = e.target.closest('button[data-m]'); if(!b) return; set.dlMode = b.dataset.m; save(); renderDlMode(); applyEcho();
+  flash(set.dlMode === 'echo' ? 'Echo lang: die Wiederholungen klingen lange nach.' : 'Delay kurz: 2–3 klare Wiederholungen, links – rechts.'); };
+$('echoT').onclick = e => { const b = e.target.closest('button'); if(!b) return; echoBeats = +b.dataset.b; set.dlBeats = echoBeats; save(); document.querySelectorAll('#echoT button').forEach(x => x.classList.toggle('on', x === b)); applyEcho(); };
+// Vollbild: nur das Pult, Bildschirm bleibt an. Wo echtes Vollbild nicht erlaubt ist (Claude-Ansicht), wird wenigstens alles andere ausgeblendet.
+let wakeL = null;
+async function fsWake(on){ try { if(on && !wakeL && navigator.wakeLock){ wakeL = await navigator.wakeLock.request('screen'); wakeL.addEventListener('release', () => { wakeL = null; }); } else if(!on && wakeL){ await wakeL.release(); wakeL = null; } } catch(e){} }
+function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+function setFs(on){ document.body.classList.toggle('fs', on); $('bFull').classList.toggle('on', on); $('bFull').textContent = on ? '⛶ Vollbild aus' : '⛶ Vollbild'; fsWake(on); }
+async function toggleFull(){
+  const on = !document.body.classList.contains('fs');
+  if(on){ setFs(true); const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen;
+    try { if(f) await f.call(r, { navigationUI:'hide' }); else throw 0; } catch(e){ flash('Echtes Vollbild erlaubt diese Ansicht nicht – das Pult ist trotzdem aufgeräumt. In Chrome (GitHub) geht es ganz.'); } }
+  else { setFs(false); if(fsEl()) try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch(e){} }
+}
+$('bFull').onclick = toggleFull;
+document.addEventListener('fullscreenchange', () => { if(!fsEl() && document.body.classList.contains('fs')) setFs(false); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && document.body.classList.contains('fs')) fsWake(true); });
 $('iEcho').oninput = e => { echoLvl = +e.target.value; applyEcho(); };
 $('iHall').oninput = e => { audio(); hallLvl = +e.target.value; applyEcho(); };
 hold($('bEchoOut'), () => echoOut(true), () => echoOut(false));
-$('echoDst').addEventListener('click', e => { const b = e.target.closest('button[data-ed]'); if(!b) return; if(echoOutOn) echoOut(false); set.echoDst = b.dataset.ed; save(); applyEcho(); flash(`Echo und Hall wirken jetzt auf ${b.dataset.ed === 'saal' ? 'den ganzen Saal' : 'Deck ' + b.dataset.ed}.`); });
+$('echoDst').addEventListener('click', e => { const b = e.target.closest('button[data-ed]'); if(!b) return; if(echoOutOn) echoOut(false); set.echoDst = b.dataset.ed; save(); applyEcho(); flash(`Delay und Hall wirken jetzt auf ${b.dataset.ed === 'saal' ? 'den ganzen Saal' : 'Deck ' + b.dataset.ed}.`); });
 
 /* ================= Handy als Kopfhörer =================
    Das Tablet ist Pult und Saal. Das Handy (mit dem Bluetooth-Kopfhörer) spielt nur die Vorhör-Mischung.
@@ -1985,8 +2137,8 @@ function noteChange(el){
   if(id === 'iBpm'){ const v = +el.value; showChg(v === set.bpm ? `Tempo ${v} BPM` : `Tempo gleitet ${set.bpm} → ${v} BPM (Schritte à 2 BPM, je auf dem Takt)`, playing ? (hpOk() ? 'both' : 'air') : 'none'); return; }
   if(id === 'iHpVol'){ showChg('Kopfhörer-Lautstärke', hpOk() ? 'hp' : 'none'); return; }   // eigene Anzeige in setHpSrc
   const d = deckOfEl(el), nm = nameOfEl(el);
-  if((id === 'iEcho' || id === 'iHall' || id === 'bEchoOut' || el.closest('#echoT')) && DK[set.echoDst]){ const e = DK[set.echoDst]; showChg(`Deck ${e.id} · ${nm}`, inAir(e) && playing ? 'air' : 'none'); return; }
-  if(SAAL_ONLY.test(id) || el.closest('#xfBtns,#trBtns,#echoT')){
+  if((id === 'iEcho' || id === 'iHall' || id === 'bEchoOut' || el.closest('#echoT,#dlMode')) && DK[set.echoDst]){ const e = DK[set.echoDst]; showChg(`Deck ${e.id} · ${nm}`, inAir(e) && playing ? 'air' : 'none'); return; }
+  if(SAAL_ONLY.test(id) || el.closest('#xfBtns,#trBtns,#echoT,#dlMode')){
     const to = /^fa[AB]$/.test(id) ? (inAir(d) || (d.sec && playing && (d.id === 'A' ? xfPos < 0.95 : xfPos > 0.05)) ? 'air' : 'none') : playing ? 'air' : 'none';
     showChg((d ? `Deck ${d.id} · ` : 'Summe · ') + nm, to); return; }
   if(d) showChg(`Deck ${d.id} · ${nm}`, destOf(d));
@@ -2036,9 +2188,26 @@ $('iVol').oninput = e => { $('oVol').textContent = Math.round(e.target.value*100
 $('iHpVol').oninput = e => { set.hpVol = +e.target.value; $('oHpVol').textContent = Math.round(set.hpVol*100) + ' %'; linkMix(); save(); };
 $('bMidi').onclick = () => midiConnect();
 $('bKbRec').onclick = () => { audio(); kbArm(); };
-$('kbMode').addEventListener('click', e => { const s2 = e.target.closest('button[data-ks]'); if(s2){ set.kbSplit = s2.dataset.ks === 'split'; save(); renderKb(); return; } const b = e.target.closest('button[data-kb]'); if(!b) return; set.kbMode = b.dataset.kb; save(); renderKb(); });
+$('kbMode').addEventListener('click', e => { const s2 = e.target.closest('button[data-ks]'); if(s2){ set.kbInst = s2.dataset.ks; save(); renderKb(); decks.forEach(renderHarm); return; } const b = e.target.closest('button[data-kb]'); if(!b) return; set.kbMode = b.dataset.kb; save(); renderKb(); });
 $('midiMap').addEventListener('click', e => { const b = e.target.closest('button[data-ml]'); if(!b) return; if(b.dataset.ml === 'reset'){ set.midiMap = null; midiLearn = -1; save(); renderMidi(); return; }
   const i = +b.dataset.ml; midiLearn = midiLearn === i ? -1 : i; renderMidi(); if(midiLearn >= 0 && !MA) flash('Erst „MiniLab verbinden“ tippen.'); });
+// ---------- Sicherung ----------
+async function backupSave(){
+  save(); const live = JSON.parse(localStorage.getItem('me2.live.v1') || '{}'), d = new Date();
+  const txt = JSON.stringify({ app:'musical-evolution-2', v:1, date:d.toISOString(), live }), stamp = d.toISOString().slice(0, 10);
+  const name = `Musical-Evolution-Sicherung-${stamp}.json`, dl = window.claude ? await window.claude.use('downloads') : null;
+  if(dl){ try { await dl.save({ filename:name, data:txt }); return true; } catch(e){ try { await dl.save({ filename:name.replace('.json', '.txt'), data:txt }); return true; } catch(e2){ throw e2; } } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type:'application/json' })); a.download = name; a.click(); return true;
+}
+$('bBackup').onclick = async () => { try { await backupSave(); $('bkSt').textContent = '✓ Sicherung gespeichert (' + charts.length + ' Platten in den Charts, ' + (model.n || 0) + ' Platten ausgewertet).'; } catch(e){ $('bkSt').textContent = 'Nicht gespeichert: ' + (e && e.message || e); } };
+let restorePending = null;
+$('bRestore').onclick = () => { if(restorePending){ try { localStorage.setItem('me2.live.v1', JSON.stringify(restorePending)); } catch(e){ $('bkSt').textContent = 'Konnte nicht schreiben: ' + e.message; return; } location.reload(); return; } $('fRestore').click(); };
+$('fRestore').onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if(!f) return;
+  try { const j = JSON.parse(await f.text()); const live = j && j.app === 'musical-evolution-2' ? j.live : j; if(!live || typeof live !== 'object' || !live.set) throw new Error('keine Sicherung dieses Pults');
+    restorePending = live; $('bRestore').textContent = '⚠ Wirklich ersetzen? Nochmal tippen';
+    $('bkSt').textContent = `Sicherung vom ${j.date ? new Date(j.date).toLocaleString('de-DE') : '?'}: ${(live.charts || []).length} Platten in den Charts, ${live.model && live.model.n || 0} ausgewertet. Sie ersetzt den jetzigen Stand; das Pult lädt danach neu.`;
+    setTimeout(() => { restorePending = null; $('bRestore').textContent = '📂 Sicherung laden …'; }, 15000);
+  } catch(err){ $('bkSt').textContent = 'Datei nicht lesbar: ' + err.message; } };
 $('bOffline').onclick = async e => { const b = e.target, old = b.textContent;
   try { let html; try { html = await (await fetch(location.href)).text(); if(!/Musical Evolution/.test(html)) throw 0; } catch(_){ html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; }
     const dl = window.claude ? await window.claude.use('downloads') : null;
@@ -2062,6 +2231,7 @@ document.addEventListener('keydown', e => {
   else if(k === 'ArrowLeft' || k === 'ArrowRight'){ e.preventDefault(); audio(); auto = null; renderSwitch(); setXf(xfPos + (k === 'ArrowLeft' ? -0.05 : 0.05)); }
   else if(['7','8','9','0'].includes(k)){ if(!e.repeat) rollStart(d, ROLLS[['7','8','9','0'].indexOf(k)][1]); }
   else if(k === 'o' || k === 'O'){ if(!e.repeat) echoOut(true); }
+  else if(k === 'f' || k === 'F'){ if(!e.repeat) toggleFull(); }
   else if('zxcZXC'.includes(k) && k.length === 1){ const b = { z:'lo', x:'mid', c:'hi' }[k.toLowerCase()]; audio(); d.kill[b] = !d.kill[b]; applyEq(d, b); linkMix(); showChg(`Deck ${d.id} · Kill ${{ lo:'Bass', mid:'Mitte', hi:'Höhen' }[b]}`, destOf(d)); }
   else if('qweasdQWEASD'.includes(k) && k.length === 1){ const id = MUTE_TR['qweasd'.indexOf(k.toLowerCase())]; toggleMute(d, id); showChg(`Deck ${d.id} · ${nameOf(id)}`, destOf(d)); }
 });
@@ -2075,7 +2245,7 @@ $('iBpm').value = set.bpm; $('oBpm').textContent = set.bpm; gbar = 240/set.bpm; 
 $('sStyle').value = set.style; $('cAuto').checked = set.autoInst;
 $('iLat').value = set.hpLat; $('oLat').textContent = set.hpLat + ' ms'; $('iHpVol').value = set.hpVol; $('oHpVol').textContent = Math.round(set.hpVol*100) + ' %'; setHpSrc(set.hpSrc || 'B', false);
 decks.forEach(renderDeck); ['A','B'].forEach(id => $('cue' + id).classList.toggle('on', DK[id].cue));
-renderTrans(); renderStates(); renderCrate(); renderHist(); renderTaste(); decks.forEach(renderEnv); applyEcho(); save();
+renderTrans(); renderStates(); renderCrate(); renderHist(); renderTaste(); decks.forEach(renderEnv); echoBeats = set.dlBeats || 0.5; document.querySelectorAll('#echoT button').forEach(x => x.classList.toggle('on', +x.dataset.b === echoBeats)); renderDlMode(); applyEcho(); save();
 { const q = new URLSearchParams(location.search).get('hp'); if(q && /^\d{4}$/.test(q)) lsSet('me2.joincode', q);
   if(q || lsGet('me2.role') === 'cue'){ role = 'cue'; document.body.classList.add('cuemode'); renderCue(); } }
 startNet(); renderMidi(); renderKb(); if(set.midiOn) midiConnect(true);
