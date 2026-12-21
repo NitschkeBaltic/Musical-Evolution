@@ -51,6 +51,7 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 #bIamHp{display:none}@media(max-width:760px){#bIamHp{display:inline-flex}}
 .hpx{display:grid;gap:8px;padding:10px;border-radius:12px;background:#141418;border:1px solid #3a3a42}
 .hph{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a9a6a0;gap:6px}
+.led.code{background:#2a2a31;color:var(--gold);font-size:15px;letter-spacing:.08em;font-family:ui-monospace,monospace}
 .led{font-size:12px;padding:2px 8px;border-radius:8px;background:#3a3a42;color:#cfccc6;font-weight:600;white-space:nowrap}.led.ok{background:var(--gold);color:#222}
 .hpsrc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.hpsrc button{min-height:44px;font-weight:600;white-space:nowrap;padding:0 4px;font-size:14px}
 .mx .hpsrc button.on{background:var(--gold);border-color:var(--gold);color:#222;font-weight:800}
@@ -68,6 +69,8 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 .hpcon ol{margin:0;padding-left:18px;display:grid;gap:4px}.hpcode{display:flex;gap:12px;align-items:center}
 .hpcode b{font-size:30px;letter-spacing:.12em;font-family:ui-monospace,monospace;color:var(--deckink)}.hpcode svg{width:110px;height:110px;background:#fff;border-radius:8px}
 .pm{display:grid;gap:8px;padding:10px;border-radius:12px;background:#141418;border:1px solid var(--gold)}
+.pmt{display:flex;gap:4px}.pmt button{flex:1;min-height:34px}.pmt button.on{background:var(--gold);border-color:var(--gold);color:#222;font-weight:700}
+.pc.ch{grid-template-columns:28px 22px minmax(0,1fr) auto}.pc .rk{font-size:18px;text-align:center;color:var(--deckink)}.pc em{font-style:normal;font-size:12px;color:#a9a6a0;text-align:center}.pc em.up{color:var(--ok)}.pc em.dn{color:#ff8a7a}.pc em.nw{color:var(--gold);font-size:10px}
 .pmh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#a9a6a0}.pmh label{display:flex;gap:6px;align-items:center;flex:1}
 .pmh select{flex:1;min-height:36px;border-radius:8px;background:#2a2a31;color:var(--deckink);border:1px solid #3a3a42;padding:0 6px;font-size:14px}
 .pmh button{min-height:36px;font-size:13px;padding:0 10px}.pmn{margin:0;font-size:12px;color:#cfccc6}.pmn .warn{color:#ff8a7a;font-weight:700}
@@ -158,7 +161,8 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
 .st button small{font-size:10px;color:#a9a6a0}
 .st button.off{background:transparent;color:#77746f;text-decoration:line-through}
 .st input{writing-mode:vertical-lr;direction:rtl;width:28px;height:84px;accent-color:var(--deckink)}
-.st output{font-size:11px;color:#a9a6a0}.st .sv{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%}.st .sv button{min-height:30px;padding:0;font-size:15px;min-width:0}.st .sv button:disabled{opacity:.25}
+.st output{font-size:11px;color:#a9a6a0}.vm{display:flex;gap:4px;align-items:center;font-size:11px;color:#a9a6a0;flex-wrap:wrap}.vm span{margin-right:4px}.vm button{min-height:28px;padding:0 10px;font-size:12px}.vm button.on{background:var(--deckink);color:#222;border-color:var(--deckink)}
+.st .sv{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%}.st .sv button{min-height:30px;padding:0;font-size:15px;min-width:0}.st .sv button:disabled{opacity:.25}
 .st.absent>input,.st.absent>output{opacity:.35}.st.absent button{border-style:dashed;opacity:.85}.st.absent button small{color:var(--gold)}
 .rf{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;font-size:12px;color:#a9a6a0}
 .rf .seg button{min-width:42px;touch-action:none}.rf .seg button.on{background:var(--gold);color:#222}
@@ -264,7 +268,7 @@ details p{font-size:14px;max-width:72ch}
     <summary>Labor – Geschmack, Richtung, offline</summary>
     <p class="sub" id="tasteInfo"></p>
     <div id="tasteBars"></div>
-    <label>Startmaterial <select id="sStyle"><option value="mix">Techno &amp; Electro</option><option value="techno">Techno</option><option value="electro">Electro</option><option value="break">Breakbeat/IDM</option><option value="balkan">Balkan-Beats</option><option value="grunge">Grunge-Groove (Rock-Rhythmus + Melodie)</option></select></label>
+    <label>Startmaterial <select id="sStyle"><option value="mix">Techno &amp; Electro</option><option value="techno">Techno</option><option value="electro">Electro</option><option value="break">Breakbeat/IDM</option><option value="balkan">Balkan-Beats</option><option value="minimal">Berlin Minimal</option><option value="grunge">Grunge-Groove (Rock-Rhythmus + Melodie)</option></select></label>
     <label>Fremdheit <input id="iF" type="range" min="0" max="1" step="0.05"><output id="oF" class="mono"></output></label>
     <label>Schrittweite <input id="iS" type="range" min="0" max="1" step="0.05"><output id="oS" class="mono"></output></label>
     <label><input type="checkbox" id="cAuto"> Instrumente nach gelernter Hördauer automatisch rausnehmen – Achtung: dann ändert sich der Saal ohne dein Zutun</label>
@@ -301,8 +305,8 @@ const TR = [
   { id:'lead',  name:'Lead',       mel:true,   col:'#ec5ba8' },
 ];
 const MEL = ['bass','gtr','lead'], DRUM = ['kick','snare','hat','perc'];
-const STYLE_N = { techno:'Techno', electro:'Electro', break:'Breakbeat/IDM', grunge:'Grunge-Groove', balkan:'Balkan-Beats', mix:'Techno & Electro' };
-const GENRES = [['frei','frei – nach deinem Geschmack'], ['techno','Techno'], ['electro','Electro'], ['break','Breakbeat/IDM'], ['grunge','Grunge-Groove'], ['balkan','Balkan-Beats']];
+const STYLE_N = { techno:'Techno', electro:'Electro', break:'Breakbeat/IDM', grunge:'Grunge-Groove', balkan:'Balkan-Beats', minimal:'Berlin Minimal', mix:'Techno & Electro' };
+const GENRES = [['frei','frei – nach deinem Geschmack'], ['techno','Techno'], ['electro','Electro'], ['break','Breakbeat/IDM'], ['grunge','Grunge-Groove'], ['balkan','Balkan-Beats'], ['minimal','Berlin Minimal']];
 // Wertebereiche der Klang-Gene: [min, max, logarithmisch]
 const PR = {
   kick:  { f0:[38,65], f1:[90,360,1], sw:[0.015,0.14,1], dec:[0.12,0.8,1], click:[0,0.8] },
@@ -378,6 +382,8 @@ function genome(style){
   if(style === 'break'){ g.bpm = rnd()<0.25 ? rr(84,95) : rr(132,172); g.bars = pick([1,2,2]); g.swing = rr(0,0.2); }
   if(style === 'balkan'){ g.bpm = rr(116,132); g.bars = 2; g.swing = rr(0,0.06); g.master.grit = rr(0,0.15);
     g.scale = { root:28 + rint(12), deg:pick([[0,100,400,500,700,800,1000],[0,200,300,500,700,800,1100],[0,100,400,500,700,800,1100]]) }; }   // Hijaz, harmonisch Moll, doppelt harmonisch
+  if(style === 'minimal'){ g.bpm = rr(120,126); g.bars = 4; g.swing = rr(0.02,0.09); g.master.grit = rr(0,0.08);
+    g.scale = { root:28 + rint(10), deg:pick([[0,200,300,500,700,800,1000],[0,200,300,500,700,900,1000],[0,200,300,500,700,800,1000]]) }; }   // Moll, Dorisch
   if(style === 'grunge'){ g.bpm = rr(92,128); g.bars = pick([2,2,4]); g.swing = rr(0,0.04); g.master.grit = rr(0.05,0.25); g.chord = pick([[0,700,1200],[0,700,1200],[0,700,1200],[0,700],[0,500,1200]]); }
   for(const t of TR) g.tracks[t.id] = newTrack(t.id);
   const N = g.bars*16;
@@ -410,6 +416,21 @@ function genome(style){
     Object.assign(T.bass.p, { saw:rr(0.7,1), q:rr(6,14), env:rr(1200,4000), dec:rr(0.08,0.25), cut:rr(150,500), sub:rr(0,0.3) }); T.bass.drive = rr(0.15,0.5);
     if(rnd() < 0.75){ const l = on('lead'), e2 = euc(3 + rint(4), 16, rint(16)); each((i,j) => { if(e2[j]) l[i] = ST(rr(0.55,0.85), 4 + rint(7), 1); }); T.lead.p.wave = rr(1.5,2.99); T.lead.send = rr(0.2,0.45); }
     if(rnd() < 0.6){ const p = on('perc'), e3 = euc(2 + rint(4), 16, rint(16)); T.perc.p.tuned = 1; each((i,j) => { if(e3[j]) p[i] = ST(rr(0.4,0.7), rint(6)); }); }
+  }
+  if(style === 'minimal'){   // Berlin Minimal (à la Kalkbrenner): gerade Kick, Offbeat-Hats, leiser Rim/Clap, warmer rollender Bass, einfache melancholische Melodie über vier Takte
+    const prog = pick([[0,0,5,3],[0,5,3,4],[0,3,5,4],[0,0,3,3],[0,5,0,4]]);
+    const k = on('kick'); each((i,j) => { if(j%4 === 0) k[i] = ST(1); }); T.kick.vol = rr(0.85,0.95);
+    const s = on('snare'), clap = rnd() < 0.5; Object.assign(T.snare.p, clap ? { clap:1, nf:rr(1600,2600), dec:rr(0.12,0.2) } : { clap:0, tf:rr(380,560), tone:rr(0.6,0.9), snap:rr(0.2,0.4), nf:rr(3000,5000), dec:rr(0.05,0.09) });
+    each((i,j) => { if(j === 4 || j === 12) s[i] = ST(rr(0.55,0.7)); }); T.snare.vol = rr(0.45,0.6); T.snare.send = rr(0.2,0.35);
+    const hh = on('hat'); each((i,j) => { if(j%4 === 2) hh[i] = ST(rr(0.7,0.85), 0, rnd() < 0.5 ? 2 : 1); else if(rnd() < 0.45) hh[i] = ST(rr(0.18,0.3)); }); T.hat.vol = rr(0.5,0.65);
+    if(rnd() < 0.6){ const pc = on('perc'), e = euc(2 + rint(3), 16, rint(16)); Object.assign(T.perc.p, { tuned:1, dec:rr(0.04,0.09) }); each((i,j,b) => { if(e[j]) pc[i] = ST(rr(0.4,0.6), prog[b] + pick([0,2,4]), 1); }); T.perc.vol = rr(0.35,0.5); T.perc.send = rr(0.3,0.5); }
+    const bs = on('bass'), pat = pick([[2,3],[2],[1,2,3],[2,3,6+0]]);   // rollend: Offbeats der Viertel
+    each((i,j,b) => { const r = j%4; if(r === 2 || (pat.includes(3) && r === 3 && rnd() < 0.7) || (pat.includes(1) && r === 1 && rnd() < 0.5)) bs[i] = ST(r === 2 ? 0.85 : 0.6, prog[b] + (rnd() < 0.15 ? 7 : 0), 1); });
+    Object.assign(T.bass.p, { saw:rr(0.08,0.3), sub:rr(0.6,0.85), cut:rr(280,620), env:rr(80,500), q:rr(0.7,2.5), dec:rr(0.15,0.32) }); Object.assign(T.bass, { drive:rr(0,0.12), crush:0, vol:rr(0.75,0.9) });
+    const l = on('lead'), n = g.scale.deg.length, mot = [], len = pick([4,5,6,8]);   // ein Motiv aus Akkordtönen, Takte 1–3 gleich, Takt 4 als Antwort
+    let j0 = pick([0,2,4]); for(let k2=0;k2<len && j0 < 16;k2++){ mot.push([j0, pick([0,2,4,4,7,2]), pick([2,2,3,4,6])]); j0 += pick([2,2,3,4]); }
+    for(let b=0;b<g.bars;b++){ const last = b === g.bars - 1; mot.forEach(([j, dd, ln], k2) => { if(last && k2 >= mot.length - 2 && rnd() < 0.7) return; l[b*16 + j] = ST(rr(0.6,0.85), n + prog[b] + dd + (last && k2 === mot.length - 3 ? pick([1,-1]) : 0), Math.min(ln, 16 - j)); }); }
+    Object.assign(T.lead.p, { horn:0, r:pick([1,2,2,3]), i:rr(0.4,1.6), cut:rr(1500,4200), dec:rr(0.3,0.8), wave:rr(0.2,1.6) }); Object.assign(T.lead, { vol:rr(0.65,0.8), send:rr(0.35,0.55), drive:0, pan:rr(-0.2,0.2) });
   }
   if(style === 'balkan'){   // Balkan-Beats: Humpa – Bass auf den Schlägen, „pa“ auf den Offbeats, Bläser oder Klarinette spielen die Melodie
     const n = g.scale.deg.length, five = g.scale.deg.indexOf(700), q = five - n;
@@ -854,30 +875,31 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { style:'mix', F:0.3, S:0.45, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal' };
+const set = { style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{} };
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
 const DK = { A:mkDeck('A'), B:mkDeck('B') }, decks = [DK.A, DK.B];
-let AC = null, M = null, model = newModel(), wCache = null, crate = [], pool = [], hist = [], mean = 0, childN = 0;
+let AC = null, M = null, model = newModel(), wCache = null, crate = [], pool = [], hist = [], charts = [], mean = 0, childN = 0;
 let playing = false, anchor = 0, gbar = 240/126, xfPos = 0, auto = null, startedAt = 0, wake = null;
 const W = () => model.n >= 8 ? (wCache ||= weights(model)) : null;
 const other = d => d.id === 'A' ? DK.B : DK.A;
 let airLast = 'A';
 const onAir = () => { const a = deckGain(DK.A), b = deckGain(DK.B); if(Math.abs(a - b) > 0.02) airLast = a > b ? 'A' : 'B'; return DK[airLast]; };   // das Deck, das im Saal führt
 const deckGain = d => (d.id === 'A' ? Math.cos(xfPos*Math.PI/2) : Math.sin(xfPos*Math.PI/2))*d.fader*d.fader;
-function save(){ try { localStorage.setItem('me2.live.v1', JSON.stringify({ set, crate:crate.map(c => c.g), pool, hist, model:{ ...model, feat:FEAT_N }, mean, nextId:NEXT_ID, decks:decks.map(d => ({ phase:d.phase, mutes:[...d.mutes], genre:d.genre || 'frei' })) })); } catch(e){} }
+function save(){ try { localStorage.setItem('me2.live.v1', JSON.stringify({ set, crate:crate.map(c => c.g), pool, hist, charts, model:{ ...model, feat:FEAT_N }, mean, nextId:NEXT_ID, decks:decks.map(d => ({ phase:d.phase, mutes:[...d.mutes], genre:d.genre || 'frei', varMode:d.varMode || 'beides' })) })); } catch(e){} }
 function load(){
   try { const s = JSON.parse(localStorage.getItem('me2.live.v1') || 'null');
     if(s){ for(const k of Object.keys(set)) if(s.set && s.set[k] !== undefined) set[k] = s.set[k];
-      crate = (s.crate || []).map(g => ({ g })); pool = s.pool || []; hist = s.hist || []; mean = s.mean || 0; NEXT_ID = Math.max(NEXT_ID, s.nextId || 1);
+      crate = (s.crate || []).map(g => ({ g })); pool = s.pool || []; hist = s.hist || []; charts = Array.isArray(s.charts) ? s.charts : []; mean = s.mean || 0; NEXT_ID = Math.max(NEXT_ID, s.nextId || 1);
       if(s.model && s.model.b){ const d = FEAT_N.length + 1, m = s.model;
         if(m.b.length === d) model = m;
         else if(m.b.length < d && m.feat && m.feat.every((k, i) => FEAT_N[i] === k) || m.b.length === d - 2){   // neue Merkmale hinten anfügen, Gelerntes behalten
           const nb = Array(d).fill(0), nA = Array.from({ length:d }, (_, i) => Array.from({ length:d }, (_, j) => i === j ? 1.5 : 0));
           for(let i=0;i<m.b.length;i++){ nb[i] = m.b[i]; for(let j=0;j<m.b.length;j++) nA[i][j] = m.A[i][j]; } model = { n:m.n, A:nA, b:nb }; } }
       if(!s.set || !s.set.v3) set.autoInst = false;
-      if(!s.set || !s.set.v4){ set.hpAuto = false; set.v4 = true; }   // neu: Pult ändert den Saal nicht mehr von selbst
-      if(s.decks) s.decks.forEach((x, i) => { decks[i].phase = PH[x.phase] ? x.phase : 'peak'; decks[i].mutes = new Set(x.mutes || []); decks[i].genre = GENRES.some(g => g[0] === x.genre) ? x.genre : 'frei'; });
+      if(!s.set || !s.set.v4){ set.hpAuto = false; set.v4 = true; }
+      if(!s.set || !s.set.v5){ set.F = Math.min(set.F, 0.18); set.S = Math.min(set.S, 0.3); set.v5 = true; }   // alles entwickelt sich langsamer   // neu: Pult ändert den Saal nicht mehr von selbst
+      if(s.decks) s.decks.forEach((x, i) => { decks[i].phase = PH[x.phase] ? x.phase : 'peak'; decks[i].mutes = new Set(x.mutes || []); decks[i].genre = GENRES.some(g => g[0] === x.genre) ? x.genre : 'frei'; decks[i].varMode = ['lauf','klang','beides'].includes(x.varMode) ? x.varMode : 'beides'; });
       return; }
     const favs = JSON.parse(localStorage.getItem('me2.favs.v1') || '[]'); for(const f of favs) pool.push({ g:f.g, s:2 });
     NEXT_ID = Math.max(NEXT_ID, ...favs.map(f => f.g.id + 1), 1);
@@ -939,7 +961,7 @@ function parentPick(){ const P = pool.slice(-30).filter(x => x.s > 0.2); if(!P.l
   const mx = Math.max(...P.map(x => x.s)), w = P.map(x => Math.exp((x.s - mx)/1.0)); let r = rnd()*w.reduce((a,b) => a + b, 0);
   for(let i=0;i<P.length;i++){ r -= w[i]; if(r <= 0) return P[i].g; } return P[0].g; }
 function oneChild(){ const a = parentPick(); childN++;
-  if(!a || childN % 7 === 0){ const fresh = genome(set.style); if(!a) return fresh; const c = crossover(a, fresh, (a.gen || 0) + 1); c.ops.unshift('Wildling'); return mutate(c, Math.min(1, set.F + 0.3), 1); }
+  if(!a || childN % 15 === 0){ const fresh = genome(set.style); if(!a) return fresh; const c = crossover(a, fresh, (a.gen || 0) + 1); c.ops.unshift('Wildling'); return mutate(c, Math.min(1, set.F + 0.3), 1); }
   const b = parentPick(); const c = b && b !== a && rnd() < 0.55 ? crossover(a, b, Math.max(a.gen || 0, b.gen || 0) + 1) : derive(a, (a.gen || 0) + 1);
   return mutate(c, set.F, set.S); }
 function newChild(){ const w = W(); if(!w || rnd() < 0.25) return oneChild(); return [oneChild(), oneChild(), oneChild()].sort((x,y) => predict(w, y) - predict(w, x))[0]; }
@@ -964,20 +986,52 @@ function genreChild(genre){   // Nachwuchs mit starker Genre-Richtung
   return mutate(c, set.F*0.3, set.S*0.25);
 }
 const saalRef = d => { const a = onAir(); return (a !== d ? a : d).sec; };   // „die aktuelle Platte im Saal“
+function groove(g){ const T = g.tracks, N = g.bars*g.spb, q = g.spb/4, dens = id => T[id].on ? T[id].steps.filter(Boolean).length/N : 0;
+  const kick4 = T.kick.on ? T.kick.steps.filter((x, i) => x && i % q === 0 && Math.floor(i/q) % 1 === 0).length/(g.bars*4) : 0;
+  const hoff = T.hat.on ? T.hat.steps.filter((x, i) => x && i % q === Math.round(q/2)).length/(g.bars*4) : 0;
+  const back = T.snare.on ? T.snare.steps.filter((x, i) => x && (i % g.spb === 4*q/4*1 || i % g.spb === 12*q/4)).length/(g.bars*2) : 0;
+  return [clamp(kick4, 0, 1), clamp(dens('kick')*4, 0, 1), clamp(hoff, 0, 1), clamp(dens('hat')*2, 0, 1), clamp(back, 0, 1), clamp((g.swing || 0)*5, 0, 1), clamp(dens('bass')*2, 0, 1), humpa(g)]; }
+function scaleSim(a, b){ const A = new Set(a.scale.deg), B = new Set(b.scale.deg), inter = [...A].filter(x => B.has(x)).length, uni = new Set([...A, ...B]).size;
+  const minor = s => s.scale.deg.includes(300) && !s.scale.deg.includes(400); return 0.6*inter/uni + 0.4*(minor(a) === minor(b) ? 1 : 0); }
+function fitOf(g, ref){   // passt die Platte zur Saal-Platte? Energie, Klangfarbe, Groove, Tonleiter
+  if(!ref) return 0.5; const x = groove(g), y = groove(ref);
+  const gr = 1 - x.reduce((s, v, i) => s + Math.abs(v - y[i]), 0)/x.length;
+  return 0.25*(1 - Math.abs(energy(g) - energy(ref))) + 0.3*timbreSim(g, ref) + 0.3*gr + 0.15*scaleSim(g, ref); }
 function suggest(d, n = 5){
   const genre = d.genre || 'frei', ref = saalRef(d), w = W(), C = [];
-  for(let i=0;i<16;i++) C.push(genre === 'frei' || rnd() > 0.85 ? oneChild() : genreChild(genre));
+  for(let i=0;i<24;i++) C.push(genre === 'frei' || rnd() > 0.85 ? oneChild() : genreChild(genre));
   const pr = C.map(g => w ? predict(w, g) : 0), lo = Math.min(...pr), hi = Math.max(...pr, lo + 1e-6);
-  const sc = C.map((g, i) => { const taste = w ? (pr[i] - lo)/(hi - lo) : 0.5, fitE = ref ? 1 - Math.abs(energy(g) - energy(ref.g)) : 0.5, fitT = ref ? timbreSim(g, ref.g) : 0.5;
-    const inG = genre !== 'frei' && g.style === genre ? 1 : 0;
-    return { g, taste, fit:(fitE + fitT)/2, s:1.0*taste + 1.4*(fitE + fitT)/2 + 1.6*inG + rnd()*0.25 }; }).sort((a, b) => b.s - a.s);
+  const sc = C.map((g, i) => { const taste = w ? (pr[i] - lo)/(hi - lo) : 0.5, fit = fitOf(g, ref && ref.g);
+    const inG = genre !== 'frei' ? (g.style === genre ? 1 : 0) : (ref && g.style === ref.raw.style ? 0.4 : 0);
+    return { g, taste, fit, s:1.0*taste + 2.2*fit + 1.6*inG + rnd()*0.2 }; }).sort((a, b) => b.s - a.s);
   const out = []; for(const x of sc){ if(out.length >= n) break; if(out.some(y => y.g.style === x.g.style && timbreSim(y.g, x.g) > 0.97)) continue; out.push(x); }
   d.cands = out; d.candRef = ref ? ref.raw.id : 0; d.candGenre = genre; return out;
 }
+/* ================= Charts: Platten, die du lange laufen lässt oder likest, steigen auf – langsam ================= */
+function chartsUpdate(s, par, v){
+  const key = s.chartKey || s.raw.id; let e = charts.find(x => x.key === key);
+  for(const x of charts) x.score *= 0.985;   // langsames Vergessen
+  if(!e && (v >= 1.2 || s.sig.like)){ e = { key, score:0, plays:0, likes:0, rank:null, prev:null, first:Date.now() }; charts.push(e); }
+  if(e){ e.g = clone(par); e.style = par.style || s.raw.style; e.score = Math.max(0, e.score + v); e.plays++; e.likes += s.sig.like || 0; e.last = Date.now(); e.mins = (e.mins || 0) + s.air/60; }
+  charts.sort((a, b) => b.score - a.score); charts = charts.filter(x => x.score > 0.05).slice(0, 30);
+  charts.forEach((x, i) => { x.prev = x.rank; x.rank = i + 1; });
+}
+function improve(g0){   // „verbessert“: leichte Varianten, die dir laut Geschmack besser gefallen und gleich klingen
+  const w = W(); let best = null, bs = -1e9;
+  for(let i=0;i<14;i++){ const c = mutate(derive(g0, (g0.gen || 0) + 1), set.F*0.6, set.S*0.5); c.style = g0.style; if(timbreSim(c, g0) < 0.85) continue;
+    const sc = (w ? predict(w, c) : 0) + rnd()*0.1; if(sc > bs){ bs = sc; best = c; } }
+  best = best || mutate(derive(g0, (g0.gen || 0) + 1), 0.1, 0.1); best.ops.push('Aufgefrischt aus den Charts'); return best; }
+function chartRows(d, air){
+  if(!charts.length) return '<p class="pmn">Noch keine Charts. Platten, die du lange laufen lässt oder likest, steigen hier ein – und wandern langsam auf und ab.</p>';
+  return charts.map((e, i) => { const mv = e.prev == null ? '<em class="nw">neu</em>' : e.rank < e.prev ? '<em class="up">▲</em>' : e.rank > e.prev ? '<em class="dn">▼</em>' : '<em>–</em>';
+    return `<div class="pc ch"><b class="rk">${e.rank}</b>${mv}<div class="pi"><b>#${e.g.id} · ${esc(STYLE_N[e.style] || '')}</b><small>${e.plays}× gespielt · ${Math.round(e.mins || 0)} Min${e.likes ? ' · ' + '♥'.repeat(Math.min(3, e.likes)) : ''}</small></div>
+      <div class="pb"><button data-ch="${i}" class="ld" ${air ? 'disabled' : ''}>${air ? '🔒' : 'Laden'}</button><button data-ch="${i}" data-a="imp" ${air ? 'disabled' : ''} title="mit verbesserten Instrumenten laden">✨</button></div></div>`; }).join(''); }
 function openMenu(d, fresh){ d.menuOpen = true; $('pm' + d.id).hidden = false; $('ld' + d.id).classList.add('on'); renderMenu(d, fresh); }
 function closeMenu(d){ d.menuOpen = false; $('pm' + d.id).hidden = true; $('ld' + d.id).classList.remove('on'); }
 function renderMenu(d, fresh){
-  const ref = saalRef(d), genre = d.genre || 'frei';
+  const ref = saalRef(d), genre = d.genre || 'frei', tab = d.menuTab || 'sug';
+  $('mt' + d.id).innerHTML = `<button data-t="sug" class="${tab === 'sug' ? 'on' : ''}">Vorschläge</button><button data-t="ch" class="${tab === 'ch' ? 'on' : ''}">Charts${charts.length ? ' (' + charts.length + ')' : ''}</button>`;
+  if(tab === 'ch'){ const air = !!(d.sec && playing && inAir(d)); $('pn' + d.id).innerHTML = air ? `<span class="warn">🔒 Deck ${d.id} läuft im Saal – lade in Deck ${other(d).id}.</span>` : 'Deine Charts. ✨ lädt die Platte mit verbesserten Instrumenten.'; $('pl' + d.id).innerHTML = chartRows(d, air); return; }
   if(fresh || !d.cands || d.cands.length < 2 || d.candGenre !== genre || (ref ? ref.raw.id : 0) !== d.candRef) suggest(d);
   $('gn' + d.id).value = genre;
   const air = !!(d.sec && playing && inAir(d));
@@ -1002,7 +1056,7 @@ async function loadDeck(d, item, keepEdits){
   const now = AC.currentTime; if(!anchor){ anchor = now + 0.12; gbar = 240/set.bpm; startedAt = anchor; }
   const T = Math.max(anchor, gridAfter(now + 0.06));
   if(!keepEdits){ d.song = S2; d.phase = 'intro'; if(d.vars) for(const id in d.vars) if(!d.vars[id].judged) judgeVar(d, id, (T - d.vars[id].t)/gbar >= 8); d.vars = {}; d.undo = {}; }
-  const s = { raw:item.g, g, stems:r.stems, dur:r.dur, norm:r.norm, t0:anchor, start:T, loadT:T, rvol:Object.fromEntries(TR.map(t => [t.id, g.tracks[t.id].vol])), edits:{}, mt:{}, air:0, sig:{ like:0, cross:false, cued:!!item.cued } };
+  const s = { raw:item.g, chartKey:item.chartKey || (keepEdits && d.sec ? d.sec.chartKey : 0) || item.g.id, g, stems:r.stems, dur:r.dur, norm:r.norm, t0:anchor, start:T, loadT:T, rvol:Object.fromEntries(TR.map(t => [t.id, g.tracks[t.id].vol])), edits:{}, mt:{}, air:0, sig:{ like:0, cross:false, cued:!!item.cued } };
   if(keepEdits && d.sec){ s.edits = d.sec.edits; s.sig = d.sec.sig; s.air = d.sec.air; s.mt = d.sec.mt; s.raw = d.sec.raw; }
   s.nodes = placeSec(d, s, T);
   const old = d.sec; d.sec = s;
@@ -1048,7 +1102,7 @@ async function addInst(d, id){ const s = d.sec; if(!s) return; await setPart(d, 
    ↻ schlägt für ein Instrument eine neue Variante vor – mal nah am Original, mal deutlich anders, immer in Tonart und Stil der Platte.
    ↶ holt die vorige zurück. Gelernt wird, wie weit die Varianten gehen sollen (pro Instrument) und welche Klänge dir gefallen. */
 const MEL_ID = id => id === 'lead' || id === 'bass';
-function varyPart(s, id, dist){
+function varyPart(s, id, dist, mode = 'lauf'){
   const g = s.g, tr = g.tracks[id], N = g.bars*g.spb, n = g.scale.deg.length, q = g.spb/4, mel = MEL_ID(id) || (id === 'perc' && tr.p.tuned > 0.5);
   let st = clone(tr.steps), p = clone(tr.p);
   if(dist >= 5 && rnd() < 0.55){ const dn = genome(s.raw.style && STYLE_N[s.raw.style] ? s.raw.style : 'techno'), dt = dn.tracks[id];   // ganz neue Stimme im Stil der Platte
@@ -1073,12 +1127,28 @@ function varyPart(s, id, dist){
     () => { const k = full().length/g.bars, e = euc(clamp(Math.round(k + pick([-1,0,1])), 1, g.spb), g.spb, rint(g.spb));                            // gleiche Dichte, neues Muster
       if(id !== 'kick') for(let b=0;b<g.bars;b++) for(let j=0;j<g.spb;j++) st[b*g.spb + j] = e[j] ? ST(rr(0.55,0.95), mel ? rint(5) : 0, 1) : null; },
   ];
-  const ops = mel ? opsM : opsR;
-  for(let k=0;k<dist;k++) pick(ops)();
-  if(!st.some(Boolean)) st[0] = ST(0.9, 0, 1);
-  if(dist >= 3 && rnd() < 0.35){ const keys = Object.keys(PR[id] || {}); if(keys.length){ const k = pick(keys), [a, b, lg] = PR[id][k]; p[k] = clamp(lg ? p[k]*Math.exp(gauss()*0.3) : p[k] + gauss()*(b - a)*0.12, a, b); } }   // Klang leicht verschieben
+  const ops = mel ? opsM : opsR, sig = x => x.map(e => e ? `${e.d}|${e.l}|${e.r || 1}|${Math.round(e.v*4)}` : '').join(','), s0 = sig(tr.steps);
+  const diff = () => { const a = tr.steps, n2 = st.length; let c = 0; for(let i=0;i<n2;i++){ const x = a[i], y = st[i]; if(!!x !== !!y || x && y && (x.d !== y.d || x.l !== y.l || (x.r || 1) !== (y.r || 1))) c++; } return c; };
+  if(mode !== 'klang'){   // Lauf: so lange verändern, bis man es hört (mindestens zwei Stellen, bei großem Abstand mehr)
+    const need = Math.min(N/2, Math.max(2, dist*(mel ? 1 : 2))); let guard = 0;
+    for(let k=0;k<dist;k++) pick(ops)();
+    while(diff() < need && guard++ < 40) pick(ops)();
+    if(!st.some(Boolean)) st[0] = ST(0.9, 0, 1);
+    if(sig(st) === s0) pick(ops)(); }
+  else st = clone(tr.steps);
+  if(mode !== 'lauf') p = varyKlang(s, id, p, dist);
   return { steps:st, p };
 }
+function varyKlang(s, id, p, dist){   // Klang: Regler des Instruments verschieben – klein: 2 Regler leicht, groß: Klang eines anderen Instruments derselben Art
+  p = clone(p); const R = PR[id] || {}, keys = Object.keys(R);
+  if(dist >= 5 && rnd() < 0.5){ const dn = genome(s.raw.style && STYLE_N[s.raw.style] ? s.raw.style : 'techno'); const q = clone(dn.tracks[id].p); for(const k of Object.keys(q)) if(rnd() < 0.7) p[k] = q[k]; }
+  const n = Math.min(keys.length, 1 + Math.ceil(dist/2)), amt = 0.08 + dist*0.06;
+  for(const k of keys.sort(() => rnd() - 0.5).slice(0, n)){ const [a, b, lg] = R[k]; p[k] = clamp(lg ? p[k]*Math.exp(gauss()*amt*1.6 + (rnd() < 0.5 ? -amt : amt)) : p[k] + ((rnd() < 0.5 ? -1 : 1)*amt + gauss()*amt*0.5)*(b - a), a, b); }
+  if(id === 'snare' && dist >= 4 && rnd() < 0.4) p.clap = p.clap > 0.5 ? 0 : 1;
+  if(id === 'lead' && dist >= 4 && rnd() < 0.35) p.wave = rr(0, 2.99);
+  if(id === 'perc' && dist >= 4 && rnd() < 0.3) p.tuned = p.tuned > 0.5 ? 0 : 1;
+  return p; }
+const VAR_M = { lauf:'neuer Lauf', klang:'neuer Klang', beides:'neuer Lauf und Klang' };
 const VAR_T = d => ['nah dran', 'nah dran', 'leicht anders', 'anders', 'deutlich anders', 'ganz neu', 'ganz neu'][d] || 'anders';
 function varPref(id){ return (set.varPref ||= {})[id] ||= { m:2.5, n:0 }; }
 function judgeVar(d, id, kept){   // Variante bewertet: behalten (lange gehört) oder schnell verworfen
@@ -1092,8 +1162,8 @@ async function varyInst(d, id){
   if(old && !old.judged) judgeVar(d, id, (now - old.t)/gbar >= 8);
   const P = varPref(id), dist = clamp(Math.round(P.m + gauss()*1.3), 1, 6);
   const prev = { steps:clone(s.g.tracks[id].steps), p:clone(s.g.tracks[id].p) };
-  const pt = varyPart(s, id, dist);
-  const ok = await setPart(d, id, pt, `Deck ${d.id}: ${nameOf(id)} – neue Variante (${VAR_T(dist)}). ↶ holt die vorige zurück.`);
+  const mode = d.varMode || 'beides', pt = varyPart(s, id, dist, mode === 'beides' ? (rnd() < 0.5 ? 'lauf' : 'beides') : mode);
+  const ok = await setPart(d, id, pt, `Deck ${d.id}: ${nameOf(id)} – ${VAR_M[mode]} (${VAR_T(dist)}). ↶ holt die vorige zurück.`);
   if(ok){ (d.undo ||= {})[id] = [...(d.undo[id] || []).slice(-7), prev]; d.vars[id] = { dist, t:AC.currentTime, judged:false }; renderDeck(d); }
 }
 async function undoInst(d, id){
@@ -1124,7 +1194,7 @@ function finish(s){
     par.ops.push('Deine Mischung: ' + what.join(', ')); }
   const rm = Object.entries(s.mt).filter(([id, t]) => t > 0.5*s.air && s.raw.tracks[id] && s.raw.tracks[id].on).map(([id]) => id);
   if(rm.length && onTracks(s.raw).length > rm.length){ mk(); rm.forEach(id => par.tracks[id].on = false); par.ops.push('Ohne ' + rm.map(nameOf).join(', ') + ' (von dir entfernt)'); }
-  learn(model, par, v - mean); mean = 0.92*mean + 0.08*v; wCache = null;
+  learn(model, par, v - mean); mean = 0.92*mean + 0.08*v; wCache = null; chartsUpdate(s, par, v);
   pool.push({ g:par, s:v }); if(pool.length > 40) pool.shift();
   hist.push({ id:s.raw.id, v, like:s.sig.like > 0, cross:s.sig.cross }); if(hist.length > 64) hist.shift();
   save(); renderHist(); renderTaste(); renderCrate();
@@ -1215,14 +1285,23 @@ function nope(d){ if(!d.sec) return; d.sec.sig.cross = true; const b = $(`no${d.
    Vor dem Einblenden spielt das Deck den gewählten Teil in Schleife (Vorhören, Startpunkt). Sobald es im Saal hörbar wird, läuft das Stück von dort an durch.
    Am Ende läuft das Outro in Schleife weiter – nichts bricht ab. Die Knöpfe Intro … Outro springen taktgenau zu einem Teil. */
 const PH_COL = { intro:'#7aa2ff', build:'#e8b931', peak:'#ff5f57', down:'#9a7bff', outro:'#5d6b8a' };
-const PLAN_T = () => { const pk = () => pick([16, 32, 32]); return [['intro',16],['build',8],['peak',pk()],['down',16],['build',8],['peak',pk()],['outro',16]]; };
+const PLAN_T = () => {   // etwa 6–9 Minuten; lange Peaks wandeln sich alle 16–32 Takte leicht (Variante 1, 2 …)
+  const pk = () => { const n = pick([2,3,3]), o = []; for(let k=0;k<n;k++) o.push(['peak', pick([16,32]), k]); return o; };
+  return [['intro',pick([16,32,32])],['build',16],...pk(),['down',pick([16,32])],['build',pick([8,16])],...pk(),['outro',pick([16,32])]]; };
 function newSong(raw, root){ return { plan:PLAN_T(), i:0, t:0, started:false, ended:false, root, shapes:{}, raw, busy:false, nextT:null, nextI:0 }; }
 const barStart = now => anchor + Math.floor((now - anchor)/gbar + 1e-6)*gbar;
-function secGen(d, ph){ const S = d.song, g = clone(S.shapes[ph] ||= shape(S.raw, ph, set.bpm, S.root)); g.bpm = set.bpm;
+function secBase(S, ph, vr){   // Grundform eines Teils; Varianten eines Teils verändern eine Spur behutsam und bleiben für das Stück gleich
+  const base = S.shapes[ph] ||= shape(S.raw, ph, set.bpm, S.root); if(!vr) return base; const key = ph + ':' + vr;
+  if(!S.shapes[key]){ let g = clone(base); for(let k=1;k<=vr;k++){ const cand = ['hat','perc','lead','bass','snare'].filter(id => g.tracks[id].on && g.tracks[id].steps.some(Boolean)); if(!cand.length) break;
+      const id = pick(cand), pt = varyPart({ g, raw:S.raw }, id, 2, 'lauf'); g.tracks[id].steps = pt.steps; }
+    S.shapes[key] = g; }
+  return S.shapes[key]; }
+function secGen(d, ph, vr){ const S = d.song, g = clone(secBase(S, ph, vr)); g.bpm = set.bpm;
   for(const [id, e] of Object.entries(d.sec ? d.sec.edits : {})){ if(!g.tracks[id]) continue; if(e.add && e.add.steps.length === g.bars*g.spb) Object.assign(g.tracks[id], { on:true, steps:clone(e.add.steps), p:clone(e.add.p), vol:e.add.vol }); if(e.env) g.tracks[id].env = { ...e.env }; if(e.vol != null) g.tracks[id].vol = e.vol; }
   return g; }
-async function playSection(d, ph, when){   // einen Teil rendern und taktgenau umschalten – ohne Bewertung, die Platte bleibt dieselbe
-  const tk = d.tok, S = d.song, tg = tempoGen, ed0 = JSON.stringify(d.sec ? d.sec.edits : {}), g = secGen(d, ph); let r;
+async function playSection(d, ent, when){   // einen Teil rendern und taktgenau umschalten – ohne Bewertung, die Platte bleibt dieselbe
+  const ph = Array.isArray(ent) ? ent[0] : ent, vr = Array.isArray(ent) ? ent[2] || 0 : 0;
+  const tk = d.tok, S = d.song, tg = tempoGen, ed0 = JSON.stringify(d.sec ? d.sec.edits : {}), g = secGen(d, ph, vr); let r;
   try { r = await renderStems(g); } catch(e){ return null; }
   if(tk !== d.tok || S !== d.song || !d.sec || !playing || tg !== tempoGen || tempoBusy) return null;
   const T = Math.max(when(), gridAfter(AC.currentTime + 0.06)), old = d.sec;
@@ -1240,14 +1319,14 @@ function songTick(d, now){
   const bars = S.plan[S.i][1], end = S.t + bars*gbar;
   if(S.i >= S.plan.length - 1){ if(now >= end && !S.ended){ S.ended = true; flash(`Deck ${d.id}: Platte ist zu Ende – das Outro läuft in Schleife weiter.`); } return; }
   if(now >= end - Math.min(6, bars*gbar/2)){ S.busy = true; const ni = S.i + 1;
-    playSection(d, S.plan[ni][0], () => end).then(T => { S.busy = false; if(T != null){ S.nextI = ni; S.nextT = T; } }); }
+    playSection(d, S.plan[ni], () => end).then(T => { S.busy = false; if(T != null){ S.nextI = ni; S.nextT = T; } }); }
 }
 function setPhase(d, p){   // zu einem Teil springen (vor dem Einblenden: Startpunkt wählen)
   d.phase = p; if(!d.sec || !playing || !d.song){ renderDeck(d); return; }
   const S = d.song; if(S.busy){ flash('Einen Moment – der nächste Teil wird gerade vorbereitet.'); return; }
   let i = S.plan.findIndex((x, k) => x[0] === p && k > (S.started ? S.i : -1)); if(i < 0) i = S.plan.findIndex(x => x[0] === p);
   S.busy = true; S.nextT = null; renderDeck(d);
-  playSection(d, p, () => gridAfter(AC.currentTime + 0.06, S.started ? set.quant : 1)).then(T => { S.busy = false; if(T == null) return; S.ended = false;
+  playSection(d, S.plan[i], () => gridAfter(AC.currentTime + 0.06, S.started ? set.quant : 1)).then(T => { S.busy = false; if(T == null) return; S.ended = false;
     if(S.started){ S.nextI = i; S.nextT = T; } else S.i = i; });
 }
 function songInfo(d, now){
@@ -1256,7 +1335,7 @@ function songInfo(d, now){
   let left = 0; const cur = S.plan[S.i]; left += Math.max(0, S.t + cur[1]*gbar - now); for(let k=S.i+1;k<S.plan.length;k++) left += S.plan[k][1]*gbar;
   if(S.ended) return { txt:'Ende – Outro läuft in Schleife. Zeit zu wechseln!', left:0, warn:2 };
   const inBar = Math.min(cur[1], Math.floor((now - S.t)/gbar) + 1), mm = `${Math.floor(left/60)}:${String(Math.floor(left % 60)).padStart(2,'0')}`;
-  return { txt:`${PH[cur[0]].n} ${Math.max(1, inBar)}/${cur[1]} · noch ${mm}`, left, warn:left < 32*gbar ? 1 : 0 };
+  return { txt:`${PH[cur[0]].n}${cur[2] ? ' ' + 'I'.repeat(cur[2] + 1) : ''} ${Math.max(1, inBar)}/${cur[1]} · noch ${mm}`, left, warn:left < 32*gbar ? 1 : 0 };
 }
 function songPos(d, now){ const S = d.song; if(!S || !S.started) return null; const tot = S.plan.reduce((a, x) => a + x[1], 0); let b = 0; for(let k=0;k<S.i;k++) b += S.plan[k][1];
   return clamp((b + Math.min(S.plan[S.i][1], Math.max(0, (now - S.t)/gbar)))/tot, 0, 1); }
@@ -1347,9 +1426,9 @@ function renderDeck(d){
     el.innerHTML = `<div class="dkh"><b>Deck ${d.id}</b><span class="state" id="st${d.id}"></span></div><div class="dkn" id="nm${d.id}"></div>
       <div class="dkc"><canvas id="cv${d.id}"></canvas></div><div class="sbar" id="sb${d.id}" aria-hidden="true"></div><div class="dkf"><span class="mono" id="ph${d.id}"></span><span id="bz${d.id}"></span></div>
       <div class="btns"><button class="lk" id="lk${d.id}">♥ Gefällt</button><button class="no" id="no${d.id}" title="gefällt mir nicht">✕ Weg</button><button id="ld${d.id}" title="Platte für dieses Deck aussuchen">📀 Platten</button></div>
-      <div class="pm" id="pm${d.id}" hidden><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
+      <div class="pm" id="pm${d.id}" hidden><div class="seg pmt" id="mt${d.id}"></div><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
         <p class="pmn" id="pn${d.id}"></p><div class="pml" id="pl${d.id}"></div></div>
-      <div class="en" id="en${d.id}"></div><div class="strips" id="sp${d.id}"></div>
+      <div class="en" id="en${d.id}"></div><div class="vm" id="vm${d.id}"></div><div class="strips" id="sp${d.id}"></div>
       <div class="adsr"><div class="adh"><span>Hüllkurve</span><div class="seg" id="es${d.id}"></div><button class="sm" id="er${d.id}" title="Hüllkurve des Instruments zurücksetzen">Neutral</button></div>
         <div class="adb"><div class="adsl" id="esl${d.id}"></div><canvas id="ec${d.id}" aria-label="Form der Hüllkurve Deck ${d.id}"></canvas></div><div class="adn" id="en2${d.id}"></div></div>
       <div class="rf"><span>Roll</span><div class="seg">${ROLLS.map(([l, f]) => `<button data-roll="${f}" data-dk="${d.id}">${l}</button>`).join('')}</div></div>`;
@@ -1357,7 +1436,11 @@ function renderDeck(d){
     $(`lk${d.id}`).onclick = () => like(d); $(`no${d.id}`).onclick = () => nope(d); $(`ld${d.id}`).onclick = () => d.menuOpen ? closeMenu(d) : openMenu(d);
     $(`pc${d.id}`).onclick = () => closeMenu(d); $(`pr${d.id}`).onclick = () => renderMenu(d, true);
     $(`gn${d.id}`).onchange = e => { d.genre = e.target.value; save(); renderMenu(d, true); };
-    $(`pl${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if(!b) return; const i = +b.dataset.c, c = d.cands[i]; if(!c) return;
+    $(`mt${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(b){ d.menuTab = b.dataset.t; renderMenu(d); } });
+    $(`pl${d.id}`).addEventListener('click', e => { const cb = e.target.closest('button[data-ch]');
+      if(cb){ const en = charts[+cb.dataset.ch]; if(!en) return; if(!playing){ flash('Erst ▶ Start drücken.'); return; } if(inAir(d)){ flash(`Deck ${d.id} läuft im Saal – gesperrt.`); return; }
+        const g = cb.dataset.a === 'imp' ? improve(en.g) : clone(en.g); closeMenu(d); loadDeck(d, { g, cued:true, chartKey:en.key }); flash(`Deck ${d.id} lädt Platz ${en.rank}${cb.dataset.a === 'imp' ? ' – verbessert' : ''} zum Vorhören.`); return; }
+      const b = e.target.closest('button[data-c]'); if(!b) return; const i = +b.dataset.c, c = d.cands[i]; if(!c) return;
       if(b.dataset.a === 'no'){ learn(model, c.g, -0.5 - mean); wCache = null; d.cands.splice(i, 1); if(d.cands.length < 3) d.cands.push(...suggest({ ...d, cands:null }, 2)); renderMenu(d); save(); return; }
       if(!playing){ flash('Erst ▶ Start drücken.'); return; }
       if(inAir(d)){ flash(`Deck ${d.id} läuft im Saal – gesperrt.`); return; }
@@ -1365,6 +1448,7 @@ function renderDeck(d){
     $(`en${d.id}`).onclick = e => { const b = e.target.closest('button'); if(b) setPhase(d, b.dataset.p); };
     $(`sp${d.id}`).addEventListener('click', e => { const v = e.target.closest('button[data-v]'), u = e.target.closest('button[data-u]'); if(v){ audio(); varyInst(d, v.dataset.v); return; } if(u){ undoInst(d, u.dataset.u); return; }
       const b = e.target.closest('button[data-m]'); if(!b) return; const id = b.dataset.m; if(d.sec && !d.sec.stems.has(id)) addInst(d, id); else toggleMute(d, id); });
+    $(`vm${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-vm]'); if(!b) return; d.varMode = b.dataset.vm; save(); renderDeck(d); flash(`Deck ${d.id}: ↻ ändert jetzt ${b.dataset.vm === 'lauf' ? 'nur den Lauf' : b.dataset.vm === 'klang' ? 'nur den Klang' : 'Lauf und Klang'}.`); });
     $(`sp${d.id}`).addEventListener('input', e => { const id = e.target.dataset.f; if(id) setVol(d, id, +e.target.value); });
     $(`sp${d.id}`).addEventListener('dblclick', e => { const id = e.target.dataset && e.target.dataset.f; if(id && d.sec){ setVol(d, id, d.sec.rvol[id]); e.target.value = d.sec.rvol[id]; } });
     el.querySelectorAll('[data-roll]').forEach(b => hold(b, () => rollStart(d, +b.dataset.roll), rollEnd));
@@ -1372,6 +1456,7 @@ function renderDeck(d){
   $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
   $('bz' + d.id).textContent = d.busy ? 'lädt …' : '';
   $('en' + d.id).innerHTML = Object.entries(PH).map(([k, p]) => `<button data-p="${k}" class="${d.phase === k ? 'on' : ''}" style="border-bottom:3px solid ${PH_COL[k]}">${p.n}</button>`).join(''); renderSong(d);
+  $('vm' + d.id).innerHTML = `<span>↻ ändert</span>` + [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
   $('sp' + d.id).innerHTML = MUTE_TR.map(id => { const tr = g && g.tracks[id], has = tr && tr.on && s.stems.has(id), x = dur(id);
     const lab = d.adding === id ? 'kommt …' : s && !has ? '+ dazu' : d.autoMuted.has(id) ? 'auto raus' : x && x.n ? '≈ ' + Math.round(x.m) + ' T' : '';
     return `<div class="st${has ? '' : ' absent'}"><button data-m="${id}" class="${d.mutes.has(id) ? 'off' : ''}" aria-pressed="${!d.mutes.has(id)}"><span><i style="background:${TR.find(t => t.id === id).col}"></i></span>${nameOf(id)}${lab ? `<small>${lab}</small>` : ''}</button>
@@ -1485,21 +1570,21 @@ function loadScript(src){ return new Promise((res, rej) => { const s = document.
 async function peerLib(){ if(window.Peer) return true; try { await loadScript(PEER_JS); return !!window.Peer; } catch(e){ return false; } }
 const peerOpts = () => Object.assign({ debug:0 }, window.ME2_PEER_OPTS || {});
 function wireConn(c){
-  c.on('data', x => { if(x && HANDLERS[x.t]) HANDLERS[x.t]({ data:x.d, peer:c.peer }); });
+  c.lastSeen = Date.now(); c.on('data', x => { c.lastSeen = Date.now(); try { if(x && HANDLERS[x.t]) HANDLERS[x.t]({ data:x.d, peer:c.peer }); } catch(e){ reportErr(e); } });
   const upd = () => { NET.conns = NET.conns.filter(k => k.open || k === c && c.open); if(role === 'pult') onPeerCount(NET.conns.filter(k => k.open).length); else { renderCue(); } };
-  c.on('open', () => { if(!NET.conns.includes(c)) NET.conns.push(c); upd(); if(role === 'cue'){ ping(); setTimeout(ping, 300); setTimeout(ping, 800); } });
+  c.on('open', () => { if(!NET.conns.includes(c)) NET.conns.push(c); NET.st = ''; upd(); if(role === 'cue'){ ping(); setTimeout(ping, 300); setTimeout(ping, 800); } });
   c.on('close', () => { NET.conns = NET.conns.filter(k => k !== c); upd(); }); c.on('error', () => {});
 }
 async function peerHost(){   // Tablet: unter dem Code erreichbar sein
-  if(NET.peer || NET.kind === 'room') return; NET.kind = 'peer'; NET.st = 'Verbinde …'; renderHp();
+  if(NET.peer || NET.kind === 'room') return; NET.kind = 'peer'; NET.st = 'Verbinde …';
+  NET.code = lsGet('me2.code') || String(1000 + Math.floor(Math.random()*9000)); lsSet('me2.code', NET.code); renderHp();
   if(!await peerLib()){ NET.st = 'Die Verbindungs-Bibliothek ließ sich nicht laden (kein Internet?).'; NET.kind = ''; renderHp(); return; }
-  NET.code = lsGet('me2.code') || String(1000 + Math.floor(Math.random()*9000)); lsSet('me2.code', NET.code);
   const p = NET.peer = new Peer('me2live-' + NET.code, peerOpts());
   p.on('open', () => { NET.st = ''; NET.tries = 0; renderHp(); });
   p.on('connection', c => { if(role === 'pult') wireConn(c); });
   p.on('disconnected', () => { setTimeout(() => { try { if(!p.destroyed) p.reconnect(); } catch(e){} }, 2000); });
   p.on('error', e => { if(e.type === 'unavailable-id'){ p.destroy(); NET.peer = null; NET.kind = '';
-      if(++NET.tries > 2){ lsSet('me2.code', null); NET.tries = 0; } setTimeout(peerHost, 2500); NET.st = 'Code ist noch belegt – versuche es gleich wieder …'; }
+      if(++NET.tries > 15){ lsSet('me2.code', null); NET.tries = 0; } setTimeout(peerHost, 3000); NET.st = 'Der Code ist vom letzten Öffnen noch belegt – wird gleich wieder frei …'; }
     else if(e.type !== 'peer-unavailable') NET.st = 'Verbindungsdienst nicht erreichbar (' + e.type + ').'; renderHp(); });
 }
 async function peerJoin(code){   // Handy: mit dem Code des Tablets verbinden
@@ -1507,17 +1592,45 @@ async function peerJoin(code){   // Handy: mit dem Code des Tablets verbinden
   NET.code = code; lsSet('me2.joincode', code); NET.kind = 'peer'; NET.st = 'Verbinde …'; renderCue();
   if(!await peerLib()){ NET.st = 'Die Verbindungs-Bibliothek ließ sich nicht laden (kein Internet?).'; renderCue(); return; }
   const go = () => { const c = NET.peer.connect('me2live-' + code, { reliable:true }); wireConn(c); };
-  if(NET.peer && !NET.peer.destroyed){ NET.conns.forEach(c => c.close()); NET.conns = []; if(NET.peer.open) go(); return; }
+  if(NET.peer && !NET.peer.destroyed){ NET.conns.forEach(c => { try { c.close(); } catch(e){} }); NET.conns = []; if(NET.peer.open) go(); else if(NET.peer.disconnected) NET.peer.reconnect(); return; }
   const p = NET.peer = new Peer(peerOpts());
-  p.on('open', id => { myPeer = id; NET.st = ''; go(); });
+  p.on('open', id => { myPeer = id; NET.st = ''; if(!NET.conns.some(c => c.open)) go(); });
   p.on('error', e => { NET.st = e.type === 'peer-unavailable' ? 'Unter diesem Code ist kein Tablet erreichbar. Läuft das Pult und ist der Code richtig?' : 'Verbindungsproblem (' + e.type + ').'; renderCue(); });
   p.on('disconnected', () => { setTimeout(() => { try { if(!p.destroyed) p.reconnect(); } catch(e){} }, 2000); });
 }
-setInterval(() => { if(role === 'cue' && NET.kind === 'peer' && NET.code && !NET.conns.some(c => c.open) && NET.peer && NET.peer.open) peerJoin(NET.code); }, 6000);
+// Wächter: hält die Verbindung am Leben – unabhängig davon, warum sie abriss (Bildschirm aus, Funkloch, Vermittlung neu gestartet)
+function netWatch(){
+  if(NET.kind !== 'peer') return; const p = NET.peer, now = Date.now();
+  try {
+    if(role === 'pult'){
+      if(!p || p.destroyed){ NET.peer = null; NET.kind = ''; peerHost(); return; }
+      if(p.disconnected) p.reconnect();
+      for(const c of NET.conns) if(c.open && now - (c.lastSeen || 0) > 12000){ try { c.close(); } catch(e){} }   // Handy antwortet nicht mehr
+      const n = NET.conns.filter(c => c.open && now - (c.lastSeen || 0) <= 12000).length; if(n !== cuePeers) onPeerCount(n);
+    } else if(role === 'cue' && NET.code){
+      if(!p || p.destroyed){ NET.peer = null; peerJoin(NET.code); return; }
+      if(p.disconnected){ p.reconnect(); return; }
+      const c = NET.conns.find(k => k.open);
+      if(!c){ if(p.open) peerJoin(NET.code); return; }
+      if(now - (c.lastSeen || 0) > 12000){ try { c.close(); } catch(e){} NET.conns = []; peerJoin(NET.code); }   // Tablet schweigt: neu verbinden
+    }
+  } catch(e){ reportErr(e); }
+}
+setInterval(netWatch, 3000);
+// Handy: nach dem Aufwecken Ton und Bildschirmsperre wiederherstellen
+document.addEventListener('visibilitychange', () => { if(document.hidden || role !== 'cue') return;
+  try { if(AC && AC.state !== 'running') AC.resume(); if(navigator.wakeLock && LK.tapped) navigator.wakeLock.request('screen').then(w => wake = w).catch(() => {}); } catch(e){}
+  ping(); netWatch(); renderCue(); });
+// Fehler sichtbar machen statt still zu scheitern
+const ERRS = [];
+function reportErr(e){ const m = (e && (e.message || e.reason && e.reason.message || e.reason)) || String(e); ERRS.push(new Date().toLocaleTimeString() + ' ' + m); if(ERRS.length > 20) ERRS.shift();
+  try { if(role === 'cue'){ NET.st = 'Interner Fehler: ' + m; renderCue(); } else flash('Interner Fehler (das Pult läuft weiter): ' + m); } catch(_){} }
+window.addEventListener('error', e => reportErr(e.error || e.message));
+window.addEventListener('unhandledrejection', e => reportErr(e.reason));
 async function startNet(){
   let r = null; try { r = window.claude ? await window.claude.use('room') : null; } catch(e){ r = null; }
   if(r){ RM = r; useRoom(); }
-  else if(role === 'pult'){ if(lsGet('me2.hp') === '1') peerHost(); }
+  else if(role === 'pult') peerHost();   // außerhalb von Claude: sofort unter dem Code erreichbar
   else if(lsGet('me2.joincode')) peerJoin(lsGet('me2.joincode'));
   renderHp(); if(role === 'cue') renderCue();
 }
@@ -1593,7 +1706,7 @@ function renderCue(){
   if(peerMode && !$('iCode').value && NET.code) $('iCode').value = NET.code;
   const on = decks.filter(d => d.cue && d.sec), busy = decks.some(d => LK.busy[d.id]), big = $('cueBig');
   const X = LK.lastMix || {};
-  big.textContent = !linked ? (peerMode ? 'Code vom Tablet eingeben' : 'Warte auf das Pult …') : !fresh || !X.p ? 'Verbunden – Pult spielt noch nicht' :
+  big.textContent = !linked ? (peerMode ? (NET.code && LK.last ? 'Verbindung unterbrochen – verbinde neu …' : 'Code vom Tablet eingeben') : 'Warte auf das Pult …') : !fresh || !X.p ? 'Verbunden – Pult spielt noch nicht' :
     busy ? 'Loop wird berechnet …' : X.src === 'saal' ? 'Saal' : X.src ? 'Deck ' + X.src : 'Nichts im Ohr';
   big.className = 'cuebig' + (linked && X.src === 'saal' ? ' saal' : linked && on.length ? ' ok' : '');
   $('cueNx').textContent = !linked || !fresh || !X.p ? '' : (X.src === 'saal' ? 'was das Publikum hört (ohne Echo)' : X.src && LK.names && LK.names[X.src] ? `${LK.names[X.src]} · ${X.same ? '= Saal' : 'Publikum hört es nicht'}` : '') + (X.nx ? ' · ' + X.nx : '');
@@ -1602,7 +1715,8 @@ function renderCue(){
 setInterval(renderCue, 1000);
 
 /* --- Panel am Tablet --- */
-function renderHpBtn(){ const l = $('hpLed'); if(!l) return; l.classList.toggle('ok', hpOk()); l.textContent = hpOk() ? '✓ verbunden' : 'nicht verbunden'; $('bHpCon').textContent = $('hpp').hidden ? (hpOk() ? '⚙' : '⚙ verbinden') : '✕'; renderHpSrc(); }
+function renderHpBtn(){ const l = $('hpLed'); if(!l) return; l.classList.toggle('ok', hpOk()); l.classList.toggle('code', !hpOk() && NET.kind === 'peer' && !!NET.code);
+  l.textContent = hpOk() ? '✓ verbunden' : NET.kind === 'peer' && NET.code ? `Code ${NET.code}` : NET.kind === 'room' ? 'nicht verbunden' : 'nicht verbunden'; $('bHpCon').textContent = $('hpp').hidden ? (hpOk() ? '⚙' : '⚙ verbinden') : '✕'; renderHpSrc(); }
 async function renderHp(){
   renderHpBtn(); const p = $('hpp'); if(p.hidden) return;
   const ok = hpOk(), room = NET.kind === 'room', ids = decks.filter(d => d.cue).map(d => d.id);
