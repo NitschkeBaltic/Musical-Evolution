@@ -428,31 +428,209 @@ function riff(steps, bars, spb){
   for(let b=0;b<bars;b++) for(let j=0;j<spb;j++) steps[b*spb + j] = one[j] ? clone(one[j]) : null;
   if(bars > 1){ const last = (bars - 1)*spb, j = spb - 4 + rint(4); steps[last + j] = ST(1, pick([1,2,3,4,-1]), spb - j); for(let k=j+1;k<spb;k++) steps[last + k] = null; }
 }
-/* ----- Harmonie: der Lead spielt zum Bass ----- */
+/* ================= Musiklehre: Harmonie-Gerüst, Bass, Lead =================
+   Akkordfolge je Platte (ein Akkord je Takt) · Bass als Ostinato auf den Akkord-Grundtönen mit Annäherungstönen ·
+   Lead aus einem Motiv: Gerüsttöne (Akkordtöne) auf den Schwerpunkten, dazwischen Durchgangs- und Wechseltöne,
+   Sprung → Schritt zurück, ein Höhepunkt je Phrase, Satz (a a' b Schluss) bzw. Periode (offen / geschlossen), Register C4–C6. */
+const PREFS = () => window.__me2set || (window.__me2set = {});   // Einstellungen und Gelerntes aus dem Pult (dort als set)
 const centsOf = (g, d) => { const deg = g.scale.deg, n = deg.length, o = Math.floor(d/n); return 1200*o + deg[d - o*n]; };
 const CONS = new Set([0,300,400,500,700,800,900]);
 const ivOf = (g, d, bd) => ((Math.round((centsOf(g, d) - centsOf(g, bd))/100)*100 % 1200) + 1200) % 1200;
+const midiOfDeg = (g, d, oct) => g.scale.root + 12*oct + centsOf(g, d)/100;
+const PROGS = {   // Akkord-Grundtöne in Cent über dem Grundton der Leiter – ein Akkord je Takt
+  techno:[['Orgelpunkt',[0]],['i – VI',[0,800]],['i – VII',[0,1000]],['i – iv',[0,500]],['Orgelpunkt',[0,0]]],
+  electro:[['i – iv',[0,500]],['i – VII',[0,1000]],['i – VI',[0,800]],['i – v',[0,700]],['i – VI – VII – i',[0,800,1000,0]]],
+  break:[['i – VI',[0,800]],['i – iv',[0,500]],['i – VII – VI – VII',[0,1000,800,1000]],['Andalusische Kadenz',[0,1000,800,700]],['i – III – VII – iv',[0,300,1000,500]]],
+  minimal:[['i – VI – III – VII',[0,800,300,1000]],['i – iv – VI – v',[0,500,800,700]],['Lamento (i – VII – VI – V)',[0,1000,800,700]],['i – i – VI – VI',[0,0,800,800]],['Folia (i – V – i – VII)',[0,700,0,1000]]],
+};
+const RN = c => ({ 0:'i', 200:'ii', 300:'III', 400:'III', 500:'iv', 700:'v', 800:'VI', 900:'VI', 1000:'VII', 1100:'VII' })[c] || '?';
 function bassAt(g, i){ const b = g.tracks.bass; if(!b || !b.steps || !b.steps.some(Boolean)) return 0; const N = b.steps.length;
   for(let k=0;k<N;k++){ const s = b.steps[((i - k) % N + N) % N]; if(s) return s.d; } return 0; }
+function chordAt(g, i){ const sp = g.spb || 16; if(g.prog && g.prog.length) return g.prog[Math.floor(i/sp) % g.prog.length]; return bassAt(g, i); }   // Grundton-Stufe des Akkords an Stelle i
+function chordTones(g, r){   // Akkordtöne (Stufen) über dem Grundton r: Dreiklang aus der Leiter, bei kleinen Leitern nach Intervall
+  const n = g.scale.deg.length; if(n >= 6) return [r, r + 2, r + 4];
+  const o = [r]; for(let k=1;k<n;k++){ const iv = ivOf(g, r + k, r); if(iv === 300 || iv === 400 || iv === 700) o.push(r + k); } return o; }
+function isChordTone(g, d, r){ const n = g.scale.deg.length; return chordTones(g, r).some(x => ((d - x) % n + n) % n === 0); }
+function nearChord(g, d, r, dir = 0){ for(const k of dir > 0 ? [0,1,2,-1,3,-2] : dir < 0 ? [0,-1,-2,1,-3,2] : [0,1,-1,2,-2,3,-3]) if(chordTones(g, r).some(x => (((d + k) - x) % g.scale.deg.length + g.scale.deg.length) % g.scale.deg.length === 0)) return d + k; return d; }
 function nearCons(g, d, bd){ for(const k of [0,1,-1,2,-2,3,-3]) if(CONS.has(ivOf(g, d + k, bd))) return d + k; return d; }
-function harmonizeLead(g, steps){   // betonte und lange Töne auf Akkordtöne über dem Bass, harte Reibungen weg; kurze Durchgänge bleiben
-  const b = g.tracks.bass; if(!b || !b.steps || !b.steps.some(Boolean) || !steps) return steps; const q = Math.max(1, (g.spb || 16)/4), sc = b.steps.length/steps.length;
-  steps.forEach((s, i) => { if(!s) return; const bd = bassAt(g, Math.floor(i*sc)), iv = ivOf(g, s.d, bd);
-    if(CONS.has(iv)) return; if(i % q === 0 || s.l >= 3 || ((iv === 100 || iv === 1100 || iv === 600) && s.l >= 2)) s.d = nearCons(g, s.d, bd); });
-  return steps; }
-function composeLead(g){   // Motiv statt Zufall: ruhige Rhythmuszellen, schrittweise Melodie, Akkordtöne auf den Schlägen, Antwort im letzten Takt
-  const sp = g.spb || 16, N = g.bars*sp, n = g.scale.deg.length, q = sp/4, u = sp/16;
-  const cells = [[[0,4]],[[0,4]],[[0,2],[2,2]],[[2,2]],[[0,3],[3,1]],[],[],[[0,1],[2,2]],[[0,2]],[[1,1],[2,2]]];   // [16tel im Viertel, Länge]
-  const motif = () => { let o; for(let t=0;t<20;t++){ o = []; for(let b4=0;b4<4;b4++) for(const [j, l] of pick(cells)) o.push([b4*q + j*u, l*u]); if(o.length >= 3 && o.length <= 6) break; } return o; };
-  const st = Array(N).fill(null), lay = (bar, mot, end) => { let d = nearCons(g, n + rint(3), bassAt(g, bar*sp));
-    mot.forEach(([j, l], k) => { const i = bar*sp + j, nx = mot[k + 1] ? mot[k + 1][0] : sp, last = k === mot.length - 1;
-      if(k){ d += rnd() < 0.65 ? pick([1,-1]) : pick([2,-2,3,-3]); d = clamp(d, n - 2, 2*n + 2); }
-      if(j % q === 0 || last) d = nearCons(g, d, bassAt(g, i));
-      if(end && last){ const r = Math.round(d/n)*n; d = nearCons(g, Math.abs(r - d) <= 2 ? r : d, bassAt(g, i)); }
-      st[i] = ST(k ? rr(0.6,0.82) : rr(0.82,0.95), d, Math.max(1, last ? Math.min(sp - j, Math.max(l, 4*u)) : Math.min(l, nx - j))); }); };
-  const A = motif(), B = motif();
-  for(let b=0;b<g.bars;b++){ const last = b === g.bars - 1 && g.bars > 1; lay(b, g.bars >= 4 && b === 3 ? B : A, last); }
-  return harmonizeLead(g, st); }
+function progFor(g, style){
+  const L = PROGS[style]; if(!L) return null; const deg = g.scale.deg;
+  const ok = L.map(([nm, ch]) => [nm, ch.map(c => deg.indexOf(c))]).filter(([, ds]) => ds.every(x => x >= 0)); if(!ok.length) return { name:'Orgelpunkt', deg:[0] };
+  const [nm, ds] = banditPick(ok.map(o => ['Folge ' + o[0], o]), style)[1]; return { name:nm, deg:ds }; }
+function fitRegister(g, st, lo = 60, hi = 84){   // Lead ins Register C4–C6 legen: ganze Oktaven verschieben, Ausreißer falten
+  const n = g.scale.deg.length, ns = st.filter(Boolean); if(!ns.length) return st; const m = x => midiOfDeg(g, x.d, OCT.lead);
+  for(let k=0;k<4;k++){ const mx = Math.max(...ns.map(m)), mn = Math.min(...ns.map(m)), mid = (mx + mn)/2;
+    if(mid > (lo + hi)/2 + 6) ns.forEach(x => x.d -= n); else if(mid < (lo + hi)/2 - 6) ns.forEach(x => x.d += n); else break; }
+  ns.forEach(x => { let g2 = 0; while(m(x) > hi + 2 && g2++ < 4) x.d -= n; while(m(x) < lo - 2 && g2++ < 8) x.d += n; }); return st; }
+function harmonizeLead(g, steps){   // Gerüsttöne (Schwerpunkte, lange Töne) auf Akkordtöne, harte Reibungen weg; kurze Durchgänge bleiben
+  if(!steps) return steps; const hasH = (g.prog && g.prog.length) || (g.tracks.bass && g.tracks.bass.steps && g.tracks.bass.steps.some(Boolean)); if(!hasH) return fitRegister(g, steps);
+  const q = Math.max(1, (g.spb || 16)/4), sc = g.prog ? 1 : (g.tracks.bass.steps.length/steps.length);
+  steps.forEach((s, i) => { if(!s) return; const r = g.prog ? chordAt(g, i) : bassAt(g, Math.floor(i*sc)), iv = ivOf(g, s.d, r);
+    if(i % (2*q) === 0 || s.l >= 3){ if(!isChordTone(g, s.d, r)) s.d = nearChord(g, s.d, r); }
+    else if(!CONS.has(iv) && (i % q === 0 || ((iv === 100 || iv === 1100 || iv === 600) && s.l >= 2))) s.d = nearCons(g, s.d, r); });
+  return fitRegister(g, steps); }
+
+/* ----- Bass: Ostinato je Genre auf den Akkord-Grundtönen ----- */
+const BASS_PAT = {   // [16tel, Rolle, Länge, Stärke] – R Grundton, O Oktave, 5 Quinte, 3 Terz, ~ Annäherung an den nächsten Akkord
+  techno:[['Offbeat',[[2,'R',1,0.9],[6,'R',1,0.85],[10,'R',1,0.9],[14,'R',1,0.85]]],
+    ['Rollend',[[1,'R',1,0.5],[2,'R',1,0.9],[3,'R',1,0.6],[5,'R',1,0.5],[6,'R',1,0.9],[7,'R',1,0.6],[9,'R',1,0.5],[10,'R',1,0.9],[11,'R',1,0.6],[13,'R',1,0.5],[14,'R',1,0.9],[15,'~',1,0.6]]],
+    ['Galopp',[[2,'R',1,0.9],[3,'R',1,0.6],[6,'R',1,0.9],[7,'R',1,0.6],[10,'R',1,0.9],[11,'R',1,0.6],[14,'O',1,0.85],[15,'~',1,0.6]]],
+    ['Offbeat mit Oktave',[[2,'R',1,0.9],[6,'O',1,0.8],[10,'R',1,0.9],[14,'O',1,0.8]]]],
+  electro:[['Tresillo',[[0,'R',2,1],[3,'R',1,0.8],[6,'O',1,0.9],[8,'R',2,0.95],[11,'5',1,0.8],[14,'~',2,0.85]]],
+    ['Synkope',[[0,'R',1,1],[3,'O',1,0.8],[5,'R',1,0.7],[8,'R',1,0.95],[10,'O',1,0.8],[13,'R',1,0.75],[15,'~',1,0.7]]],
+    ['Acid-Sechzehntel',[[0,'R',1,1],[2,'R',1,0.7],[3,'O',1,0.9],[6,'R',1,0.7],[7,'5',1,0.8],[10,'R',1,0.8],[11,'O',1,0.9],[14,'~',1,0.8]]]],
+  minimal:[['Rollend',[[2,'R',1,0.85],[3,'R',1,0.6],[6,'R',1,0.85],[7,'R',1,0.6],[10,'R',1,0.85],[11,'R',1,0.6],[14,'R',1,0.85],[15,'~',1,0.6]]],
+    ['3 gegen 4',[[0,'R',1,0.9],[3,'R',1,0.7],[6,'O',1,0.75],[9,'R',1,0.7],[12,'5',1,0.75],[14,'~',1,0.6]]],
+    ['Offbeat warm',[[2,'R',2,0.85],[6,'R',2,0.8],[10,'R',2,0.85],[14,'~',2,0.8]]]],
+};
+function fifthOf(g, r){ const n = g.scale.deg.length; for(let k=1;k<n;k++) if(ivOf(g, r + k, r) === 700) return r + k; for(let k=1;k<n;k++) if(ivOf(g, r + k, r) === 800 || ivOf(g, r + k, r) === 600) return r + k; return r; }
+function bassReg(g, r){ return centsOf(g, r) > 700 ? r - g.scale.deg.length : r; }   // Grundton tief halten
+function bassNote(g, role, b, bars){ const n = g.scale.deg.length, sp = g.spb || 16, r = chordAt(g, b*sp), rb = bassReg(g, r), nx = chordAt(g, ((b + 1) % bars)*sp);
+  if(role === 'O') return rb + n; if(role === '5') return bassReg(g, fifthOf(g, r)); if(role === '3') return rb + chordTones(g, 0)[1];
+  if(role === '~'){ if(nx === r) return bassReg(g, fifthOf(g, r)); return bassReg(g, nx) + (rnd() < 0.7 ? -1 : 1); }   // Schritt in den nächsten Akkord
+  return rb; }
+function composeBass(g, style, patName){
+  const sp = g.spb || 16, N = g.bars*sp, st = Array(N).fill(null), L = BASS_PAT[style];
+  if(!L){ if(style === 'break'){ const k = g.tracks.kick.steps; for(let i=0;i<N;i++) if(k[i] && rnd() < 0.85){ const b = Math.floor(i/sp), last = i % sp >= 12 && !k.slice(i + 1, (b + 1)*sp).some(Boolean); st[i] = ST(0.85, bassNote(g, last ? '~' : (i % sp === 0 ? 'R' : pick(['R','R','O','5'])), b, g.bars), 1 + rint(2)); } }
+    return { st, name:'folgt der Kick' }; }
+  const [nm, pat] = patName ? (L.find(x => x[0] === patName) || pick(L)) : banditPick(L.map(x => ['Bass ' + x[0], x]), style)[1];
+  for(let b=0;b<g.bars;b++) for(const [j, role, l, v] of pat){ const i = b*sp + j*sp/16; st[i] = { ...ST(v*rr(0.92,1.05), bassNote(g, role, b, g.bars), l*sp/16), acc:style === 'electro' && v >= 0.95 }; }
+  return { st, name:nm }; }
+
+/* ----- Lead: Motiv, Phrase, Form ----- */
+const LEAD_P = {
+  techno:{ cells:[[[0,2]],[[2,2]],[],[[0,1],[2,1]],[[0,3]],[],[[1,1],[2,2]]], min:2, max:4, lo:60, hi:77, form:'hook' },
+  electro:{ cells:[[[0,1],[3,1]],[[2,2]],[[0,2],[3,1]],[[1,1],[3,1]],[],[[0,1],[2,1],[3,1]]], min:4, max:7, lo:62, hi:81, form:'period', arp:0.5 },
+  minimal:{ cells:[[[0,4]],[[2,6]],[[0,3]],[],[[0,2],[2,2]],[]], min:2, max:4, lo:60, hi:79, form:'satz' },
+  break:{ cells:[[[0,1],[2,1]],[[1,1],[3,1]],[[0,2],[2,1],[3,1]],[[0,3],[3,1]],[]], min:4, max:8, lo:62, hi:84, form:'satz' },
+  _:{ cells:[[[0,4]],[[0,2],[2,2]],[[2,2]],[[0,3],[3,1]],[],[[0,1],[2,2]],[[0,2]]], min:3, max:6, lo:60, hi:81, form:'period' },
+};
+const leadProf = g => LEAD_P[g.style] || LEAD_P._;
+function gramIv(){   // gelernte Intervalle (aus deinen Einspielungen und gemochten Melodien) mit dem Lehrbuch mischen
+  const G = PREFS().melGram, base = { '-4':0.3, '-3':0.6, '-2':1.6, '-1':4, '0':1, '1':4, '2':1.6, '3':0.6, '4':0.4, '5':0.15, '-5':0.1 };
+  if(!G || !G.n) return base; const w = Math.min(0.65, G.n/120), t = Object.values(G.iv).reduce((a, b) => a + b, 0) || 1, o = {};
+  for(const k of new Set([...Object.keys(base), ...Object.keys(G.iv)])) o[k] = (1 - w)*(base[k] || 0) + w*12*(G.iv[k] || 0)/t; return o; }
+const wpick = obj => { let r = rnd()*Object.values(obj).reduce((a, b) => a + b, 0); for(const [k, v] of Object.entries(obj)){ r -= v; if(r <= 0) return +k; } return 1; };
+function motifRhythm(g, P, b){   // Rhythmus, der die Lücken des Basses füllt (Hoquetus) und zu deinem gelernten Rhythmus passt
+  const sp = g.spb || 16, q = sp/4, u = sp/16, bs = g.tracks.bass && g.tracks.bass.on ? g.tracks.bass.steps : null, G = PREFS().melGram; let best = null, bs2 = -1e9;
+  for(let t=0;t<8;t++){ let o = []; for(let k=0;k<30 && !(o.length >= P.min && o.length <= P.max);k++){ o = []; for(let b4=0;b4<4;b4++) for(const [j, l] of pick(P.cells)) o.push([b4*q + j*u, l*u]); }
+    let sc = rnd()*0.8; for(const [j] of o){ if(bs && bs[b*sp + j]) sc -= 0.5; if(G && G.n) sc += 0.6*(G.on[Math.round(j/u) % 16] || 0)/Math.max(1, Math.max(...G.on)); }
+    if(sc > bs2){ bs2 = sc; best = o; } }
+  return best; }
+function motifPitches(g, P, rhy, b, start){   // Kontur (Bogen), Gerüsttöne auf Schwerpunkten, Sprung → Schritt zurück
+  const sp = g.spb || 16, q = sp/4, n = g.scale.deg.length, IV = gramIv(), out = [], peak = Math.max(1, Math.round(rhy.length*rr(0.45,0.75)));
+  let d = start, last = 0;
+  rhy.forEach(([j, l], k) => { const i = b*sp + j, r = chordAt(g, i);
+    if(k){ let step = Math.abs(last) >= 3 ? 1 : Math.max(1, Math.abs(wpick(IV)) || 1), dir = Math.abs(last) >= 3 ? -Math.sign(last) : k < peak ? 1 : k === peak ? (rnd() < 0.5 ? 1 : -1) : -1;
+      if(rnd() < 0.18) dir = -dir; if(P.arp && rnd() < P.arp){ const ct = chordTones(g, r); const cur = ((d - r) % n + n) % n, idx = ct.findIndex(x => ((x - r) % n + n) % n > cur); step = idx >= 0 && dir > 0 ? ct[idx] - r - cur : 2; }
+      const nd = d + dir*step; last = nd - d; d = nd; }
+    if(j % (2*q) === 0 || l >= 3*sp/16) d = nearChord(g, d, r, last);
+    out.push({ j, l, d, v:k === 0 ? rr(0.85,0.95) : k === peak ? rr(0.82,0.92) : rr(0.6,0.8) }); });
+  return out; }
+function layMotif(g, st, b, mot, shift = 0, end = null){   // Motiv in Takt b legen; shift = diatonische Sequenz; end: 'offen' (Halbschluss) | 'zu' (Grundton)
+  const sp = g.spb || 16, n = g.scale.deg.length;
+  mot.forEach((m, k) => { const i = b*sp + m.j, r = chordAt(g, i), nx = mot[k + 1] ? mot[k + 1].j : sp; let d = m.d + shift;
+    if(m.j % (sp/2) === 0) d = nearChord(g, d, r);
+    const last = k === mot.length - 1; let l = Math.max(1, Math.min(m.l, nx - m.j));
+    if(last && end){ const tgt = end === 'zu' ? 0 : fifthOf(g, 0); let best = d, bd = 99; for(let o=-2;o<=3;o++){ const c = tgt + o*n; if(Math.abs(c - d) < bd){ bd = Math.abs(c - d); best = c; } } d = best; l = Math.max(l, Math.min(sp - m.j, sp/2)); }
+    st[i] = ST(m.v, d, l); }); }
+function composeLead(g, opt = {}){
+  const sp = g.spb || 16, N = g.bars*sp, n = g.scale.deg.length, P = leadProf(g), st = Array(N).fill(null);
+  const mid = (P.lo + P.hi)/2 - 3; let start = n; for(let k=0;k<30 && midiOfDeg(g, start, OCT.lead) < mid - 6;k++) start++; for(let k=0;k<30 && midiOfDeg(g, start, OCT.lead) > mid + 6;k++) start--;
+  start = nearChord(g, start, chordAt(g, 0));
+  const A = opt.motif || motifPitches(g, P, motifRhythm(g, P, 0), 0, start), B = g.bars;
+  const sh = b => (g.prog && g.prog.length ? chordAt(g, b*sp) - chordAt(g, 0) : 0);
+  const form = opt.form || P.form;
+  if(B === 1) layMotif(g, st, 0, A);
+  else if(form === 'hook'){ for(let b=0;b<B;b++) layMotif(g, st, b, b === B - 1 && B >= 3 ? A.slice(0, Math.max(1, A.length - 1)) : A, 0, b === B - 1 && B >= 3 ? 'zu' : null); }
+  else if(form === 'period' || B === 2){ for(let b=0;b<B;b++){ const half = b % 2 === 0; layMotif(g, st, b, A, sh(b), half ? 'offen' : 'zu'); } }
+  else {   // Satz: Gedanke – Sequenz – Fortspinnung (Abspaltung) – Schluss
+    for(let b=0;b<B;b++){ const k = b % 4;
+      if(k === 0) layMotif(g, st, b, A, sh(b));
+      else if(k === 1) layMotif(g, st, b, A, sh(b) || (rnd() < 0.5 ? 1 : 0));
+      else if(k === 2){ const fr = A.slice(0, Math.max(2, Math.ceil(A.length/2))), w = fr[fr.length - 1].j + fr[fr.length - 1].l, half = sp/2;
+        const f2 = fr.map(m => ({ ...m, j:Math.floor(m.j*half/Math.max(half, w)), l:Math.max(1, Math.floor(m.l*half/Math.max(half, w))) }));
+        layMotif(g, st, b, [...f2, ...f2.map(m => ({ ...m, j:m.j + half, d:m.d + (rnd() < 0.5 ? 1 : -1) }))], sh(b)); }
+      else { const cad = motifPitches(g, P, motifRhythm(g, P, b), b, A[0].d + 1); layMotif(g, st, b, cad.length > 3 ? cad.slice(0, 3) : cad, 0, 'zu'); } } }
+  return harmonizeLead(g, fitRegister(g, st, P.lo, P.hi)); }
+/* ----- Arrangement einer neuen Platte: Folge, Bass, Lead ----- */
+function arrange(g, style){
+  if(!PROGS[style]) return g; const pr = progFor(g, style); if(!pr) return g;
+  const want = Math.min(4, Math.max(g.bars, pr.deg.length)); if(want > g.bars) tileBars(g, want);
+  g.prog = Array.from({ length:g.bars }, (_, b) => pr.deg[b % pr.deg.length]); g.progName = pr.name.replace(/^Folge /, ''); g.tech = { prog:'Folge ' + g.progName };
+  const T = g.tracks; if(T.bass.on){ const r = composeBass(g, style); T.bass.steps = r.st; g.tech.bass = 'Bass ' + r.name; }
+  if(T.perc.on && T.perc.p.tuned > 0.5) T.perc.steps.forEach((s, i) => { if(s) s.d = nearChord(g, s.d, chordAt(g, i)); });
+  if(T.lead.on) T.lead.steps = composeLead(g);
+  return g; }
+function progLabel(g){ if(!g || !g.prog || !g.prog.length) return ''; const seq = []; for(const r of g.prog){ const c = RN(g.scale.deg[((r % g.scale.deg.length) + g.scale.deg.length) % g.scale.deg.length]); if(seq[seq.length - 1] !== c) seq.push(c); } return seq.join(' – '); }
+
+/* ----- Lernen je Technik (Thompson-Sampling): was du behältst, likest, lange hörst, wird öfter gewählt ----- */
+function techStat(key){ return ((PREFS().techPref ||= {})[key] ||= { a:1, b:1 }); }
+function betaS(a, b){ const ga = k => { let s = 0; for(let i=0;i<3;i++) s -= Math.log(rnd() + 1e-9); return s*k/3; }; const x = ga(a), y = ga(b); return x/(x + y + 1e-9); }   // grobe Beta-Ziehung, reicht zum Auswählen
+function techScore(style, name){ const s = techStat(style + ':' + name), t = techStat('*:' + name); return betaS(s.a + 0.5*(t.a - 1), s.b + 0.5*(t.b - 1)); }
+function banditPick(items, style){ let best = items[0], bs = -1; for(const it of items){ const sc = techScore(style, it[0]); if(sc > bs){ bs = sc; best = it; } } return best; }
+function techReward(style, name, good, w = 1){ for(const k of [style + ':' + name, '*:' + name]){ const s = techStat(k); if(good) s.a += w; else s.b += w; if(s.a + s.b > 60){ s.a *= 0.9; s.b *= 0.9; } } }
+
+/* ----- ↻ mit Techniken der Motivarbeit statt Zufall ----- */
+const QUOTES = [   // gemeinfreie Melodien als Zitat: [Stufe, Länge in 16teln]
+  ['Zitat: Ode an die Freude (Beethoven)', [[2,4],[2,4],[3,4],[4,4],[4,4],[3,4],[2,4],[1,4],[0,4],[0,4],[1,4],[2,4],[2,6],[1,2],[1,8]]],
+  ['Zitat: In der Halle des Bergkönigs (Grieg)', [[0,2],[1,2],[2,2],[3,2],[4,2],[2,2],[4,4]]],
+  ['Zitat: Korobeiniki (Volksweise)', [[4,4],[1,2],[2,2],[3,4],[2,2],[1,2],[0,4],[0,2],[2,2],[4,4],[3,2],[2,2],[1,6],[2,2],[3,4],[4,4],[2,4],[0,4],[0,8]]],
+  ['Zitat: Frère Jacques (Volkslied)', [[0,4],[1,4],[2,4],[0,4],[0,4],[1,4],[2,4],[0,4],[2,4],[3,4],[4,8],[2,4],[3,4],[4,8]]],
+];
+const notesOf = st => st.map((x, i) => x ? { i, ...x } : null).filter(Boolean);
+function barMotif(g, st, b = 0){ const sp = g.spb || 16; return notesOf(st).filter(x => Math.floor(x.i/sp) === b).map(x => ({ j:x.i - b*sp, l:x.l || 1, d:x.d, v:x.v })); }
+const LEAD_T = {
+  'Sequenz': (g, st) => { const k = pick([1,-1,2,-2]); st.forEach(x => { if(x) x.d += k; }); return [st, `Sequenz ${k > 0 ? 'aufwärts' : 'abwärts'}`]; },
+  'Umkehrung': (g, st) => { const sp = g.spb || 16; for(let b=0;b<g.bars;b++){ const ns = notesOf(st).filter(x => Math.floor(x.i/sp) === b); if(!ns.length) continue; const d0 = ns[0].d; ns.forEach(x => { st[x.i].d = 2*d0 - x.d; }); } return [st, 'Umkehrung']; },
+  'Augmentation': (g, st) => { const sp = g.spb || 16, N = st.length, m = barMotif(g, st, 0); if(!m.length) return null; const o = Array(N).fill(null), span = Math.min(N, 2*sp);
+    for(let base=0; base<N; base+=span) m.forEach(x => { const i = base + 2*x.j; if(i < Math.min(N, base + span)) o[i] = ST(x.v, x.d, Math.min(8, 2*x.l)); }); return [o, 'Augmentation (doppelt so lang, ruhiger)']; },
+  'Diminution': (g, st) => { const sp = g.spb || 16, N = st.length, m = barMotif(g, st, 0); if(!m.length) return null; const o = Array(N).fill(null);
+    for(let b=0;b<g.bars;b++) for(const h of [0, 1]) m.forEach(x => { const i = b*sp + h*sp/2 + Math.floor(x.j/2); if(!o[i]) o[i] = ST(x.v, x.d + (h && b % 2 ? 1 : 0), Math.max(1, Math.floor(x.l/2))); }); return [o, 'Diminution (halb so lang, verdoppelt)']; },
+  'Abspaltung': (g, st) => { const sp = g.spb || 16, N = st.length, m = barMotif(g, st, 0); if(m.length < 2) return null; const fr = m.slice(0, Math.max(2, Math.ceil(m.length/2))), w = fr[fr.length - 1].j + 1, o = Array(N).fill(null), sq = [0, 1, 0, -1];
+    let k = 0; for(let i0=0; i0<N; i0+=sp/2){ fr.forEach(x => { const i = i0 + Math.min(x.j - fr[0].j, sp/2 - 1); if(i < N && !o[i]) o[i] = ST(x.v, x.d + sq[k % 4], Math.max(1, Math.min(x.l, sp/2 - (x.j - fr[0].j)))); }); k++; } return [o, 'Abspaltung (Motivkopf in Sequenz)']; },
+  'Verschiebung': (g, st) => { const k = pick([2, 1, 4, -2]), N = st.length; return [st.map((_, i) => st[((i - k) % N + N) % N]), `rhythmische Verschiebung um ${Math.abs(k) === 4 ? 'ein Viertel' : Math.abs(k) === 2 ? 'ein Achtel' : 'ein Sechzehntel'}`]; },
+  'Neue Antwort': (g, st) => { const sp = g.spb || 16, b = g.bars - 1, P = leadProf(g); if(g.bars === 1){ const m = barMotif(g, st, 0).filter(x => x.j < sp/2); for(let i=sp/2;i<sp;i++) st[i] = null; const cad = motifPitches(g, P, motifRhythm(g, P, 0).filter(([j]) => j >= sp/2), 0, m.length ? m[m.length - 1].d : g.scale.deg.length); layMotif(g, st, 0, cad, 0, 'zu'); return [st, 'neue Antwort (Schluss)']; }
+    for(let i=b*sp;i<(b + 1)*sp;i++) st[i] = null; const prev = notesOf(st).pop(); const cad = motifPitches(g, P, motifRhythm(g, P, b), b, prev ? prev.d : g.scale.deg.length); layMotif(g, st, b, cad.slice(0, 4), 0, 'zu'); return [st, 'neue Antwort im letzten Takt']; },
+  'Neuer Rhythmus': (g, st) => { const sp = g.spb || 16, P = leadProf(g), ds = notesOf(st).map(x => x.d); if(!ds.length) return null; const o = Array(st.length).fill(null); let k = 0;
+    for(let b=0;b<g.bars;b++) for(const [j, l] of motifRhythm(g, P, b)){ o[b*sp + j] = ST(rr(0.6,0.88), ds[k % ds.length], l); k++; } return [o, 'neuer Rhythmus, gleiche Töne']; },
+  'Neue Töne': (g, st) => { const sp = g.spb || 16, P = leadProf(g), o = Array(st.length).fill(null); let start = null;
+    for(let b=0;b<g.bars;b++){ const m = barMotif(g, st, b); if(!m.length) continue; const ps = motifPitches(g, P, m.map(x => [x.j, x.l]), b, start ?? m[0].d + pick([1,-1,2])); ps.forEach(x => { o[b*sp + x.j] = ST(x.v, x.d, x.l); }); start = ps[0].d; } return [o, 'neue Töne, gleicher Rhythmus']; },
+  'Verzierung': (g, st) => { const N = st.length; let c = 0; notesOf(st).forEach(x => { if((x.l || 1) >= 2 && x.i > 0 && !st[x.i - 1] && rnd() < 0.6){ st[x.i - 1] = ST(x.v*0.7, x.d + (rnd() < 0.7 ? 1 : -1), 1); c++; }
+      else if((x.l || 1) >= 4 && rnd() < 0.5){ for(let k=1;k<Math.min(4, x.l);k++) if(x.i + k < N) st[x.i + k] = ST(x.v*0.75, x.d + (k % 2), 1); st[x.i].l = 1; c++; } }); return c ? [st, g.style === 'balkan' ? 'Verzierung (Vorschlag, Triller – wie auf der Klarinette)' : 'Verzierung (Vorschläge)'] : null; },
+  'Neues Motiv': g => [composeLead(g), 'neues Motiv'],
+  'Zitat': g => { if(g.scale.deg.length < 7) return null; const [nm, q] = pick(QUOTES), sp = g.spb || 16, N = g.bars*sp, n = g.scale.deg.length, o = Array(N).fill(null); let i = 0, k = 0;
+    while(i < N){ const [d, l] = q[k % q.length]; o[i] = ST(k % q.length === 0 ? 0.9 : rr(0.65,0.85), n + d, Math.min(l, N - i)); i += l; k++; if(k % q.length === 0 && i % sp) i = Math.ceil(i/sp)*sp; }
+    return [fitRegister(g, o), nm]; },
+};
+const LEAD_TIER = [['Sequenz','Verschiebung','Verzierung','Neue Antwort'], ['Umkehrung','Augmentation','Diminution','Abspaltung','Neuer Rhythmus','Neue Töne'], ['Neues Motiv','Zitat']];
+const BASS_T = {
+  'Neues Ostinato': (g, st, s) => { const L = BASS_PAT[g.style]; if(!L) return null; const r = composeBass(g, g.style, pick(L.filter(x => 'Bass ' + x[0] !== (g.tech || {}).bass))[0]); return [r.st, 'neues Ostinato: ' + r.name]; },
+  'Oktavsprünge': (g, st) => { const n = g.scale.deg.length, sp = g.spb || 16; let c = 0; notesOf(st).forEach(x => { if(x.i % (sp/4) && rnd() < 0.35){ st[x.i].d = x.d + (x.d >= bassReg(g, chordAt(g, x.i)) + n ? -n : n); c++; } }); return c ? [st, 'Oktavsprünge'] : null; },
+  'Annäherung': (g, st) => { const sp = g.spb || 16; let c = 0; for(let b=0;b<g.bars;b++){ const i = b*sp + sp - 1 - (rnd() < 0.5 ? 1 : 0); if(i < st.length){ st[i] = ST(0.7, bassNote(g, '~', b, g.bars), 1); c++; } } return c ? [st, 'Annäherungstöne zum nächsten Akkord'] : null; },
+  'Orgelpunkt': (g, st) => { notesOf(st).forEach(x => { st[x.i].d = bassReg(g, chordAt(g, x.i)); }); return [st, 'Orgelpunkt (nur Grundtöne)']; },
+  'Quinte': (g, st) => { const sp = g.spb || 16; let c = 0; notesOf(st).forEach(x => { if(x.i % (sp/4) && rnd() < 0.3){ st[x.i].d = bassReg(g, fifthOf(g, chordAt(g, x.i))); c++; } }); return c ? [st, 'Quinten im Bass'] : null; },
+  'Synkopen': (g, st) => { const N = st.length; let c = 0; notesOf(st).forEach(x => { if(x.i % 4 === 2 && !st[x.i - 1] && rnd() < 0.5){ st[x.i - 1] = st[x.i]; st[x.i] = null; c++; } }); return c ? [st, 'vorgezogene Synkopen'] : null; },
+};
+const BASS_TIER = [['Oktavsprünge','Annäherung','Quinte'], ['Synkopen','Orgelpunkt','Annäherung'], ['Neues Ostinato']];
+function techVariant(s, id, dist){   // eine Technik wählen (nach deinem Geschmack, mit etwas Neugier) und anwenden
+  const g = s.g, style = g.style || (s.raw && s.raw.style) || '_', TT = id === 'lead' ? LEAD_T : BASS_T, tiers = id === 'lead' ? LEAD_TIER : BASS_TIER;
+  const t = dist <= 2 ? [0] : dist <= 4 ? [0, 1] : [1, 2], names = [...new Set(t.flatMap(k => tiers[k]))];
+  for(let tries=0; tries<6; tries++){ const nm = banditPick(names.map(x => [x]), style)[0], r = TT[nm](g, clone(g.tracks[id].steps), s);
+    if(r && r[0] && r[0].some(Boolean)){ let st = r[0]; if(id === 'lead') st = harmonizeLead(g, st); return { steps:st, tech:nm, label:r[1] }; }
+    names.splice(names.indexOf(nm), 1); if(!names.length) break; }
+  return null; }
+/* ----- Melodie-Grammatik: was du einspielst und magst, prägt neue Melodien ----- */
+function learnGram(g, steps, w = 1){ if(!steps) return; const G = (PREFS().melGram ||= { iv:{}, on:Array(16).fill(0), n:0 }), ns = notesOf(steps), sp = g.spb || 16; if(ns.length < 2) return;
+  for(let k=1;k<ns.length;k++){ const iv = clamp(ns[k].d - ns[k - 1].d, -7, 7); G.iv[iv] = (G.iv[iv] || 0) + w; }
+  ns.forEach(x => { const p = Math.round((x.i % sp)*16/sp) % 16; G.on[p] += w; }); G.n += w*ns.length/4;
+  if(G.n > 400){ for(const k in G.iv) G.iv[k] *= 0.8; G.on = G.on.map(v => v*0.8); G.n *= 0.8; } }
+/* ----- Leitmotiv über die Teile: Aufbau = Motivkopf, Break = vergrößert ----- */
+function phaseMotif(g, phase){ const T = g.tracks.lead; if(!T || !T.on || !T.steps || !T.steps.some(Boolean)) return;
+  const sp = g.spb || 16;
+  if(phase === 'build'){ T.steps = T.steps.map((x, i) => x && (i % sp) < sp/2 ? x : null); if(!T.steps.some(Boolean)) T.steps[0] = ST(0.8, g.scale.deg.length, 4); }
+  if(phase === 'down'){ const r = LEAD_T.Augmentation(g, clone(T.steps)); if(r) T.steps = r[0].map(x => x ? { ...x, v:x.v*0.85 } : null); } }
+
 function fillTrack(g, id){   // Muster für eine neu eingeschaltete Spur
   const N = g.bars*g.spb, s = Array(N).fill(null), e = euc(2 + rint(6), g.spb, rint(g.spb));
   if(id === 'gtr') riff(s, g.bars, g.spb);
@@ -558,6 +736,7 @@ function genome(style){
     if(g.bars > 1){ const last = (g.bars - 1)*16; const x = l.slice(last).find(Boolean); if(x) x.d = clamp(x.d - 2, 0, n*2); }
     Object.assign(T.lead.p, { wave:rr(1,2.6), r:pick([0.5,1,2]), i:rr(0,1.2), cut:rr(1200,3200), dec:rr(0.4,1) }); Object.assign(T.lead, { vol:rr(0.6,0.8), send:rr(0.25,0.45), drive:rr(0.2,0.5) });
   }
+  try { arrange(g, style); } catch(e){ console.error(e); }
   applyPrefs(g);
   return g;
 }
@@ -947,6 +1126,7 @@ function shape(g0, phase, bpm, root){
     if(!T.lead.on && !T.perc.on){ T.lead.on = true; T.lead.steps = fillTrack(g, 'lead'); } }
   if(phase === 'outro'){ kick(); off('lead'); if(rnd() < 0.5) off('perc'); }
   if(!onTracks(g).some(t => T[t.id].steps.some(Boolean))) kick();
+  try { phaseMotif(g, phase); } catch(e){}
   if(T.lead.on && T.lead.steps) harmonizeLead(g, T.lead.steps);
   return g;
 }
@@ -964,7 +1144,8 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
+const set = { techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
+window.__me2set = set;
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
 const DK = { A:mkDeck('A'), B:mkDeck('B') }, decks = [DK.A, DK.B];
@@ -1164,7 +1345,11 @@ function toggleHold(id){
   if(pt && dst.sec && dst.song && !inAir(dst)) holdInto(dst, src, id, pt);
 }
 function holdFit(g, src, ids){   // gehaltene Spuren klingen nur dann gleich, wenn Groove und Tonleiter mitkommen
-  g.swing = src.swing; if(ids.some(id => MEL.includes(id) || id === 'perc')){ g.scale = clone(src.scale); if(ids.includes('gtr')) g.chord = clone(src.chord); } return g; }
+  g.swing = src.swing; if(ids.some(id => MEL.includes(id) || id === 'perc')){ g.scale = clone(src.scale); if(ids.includes('gtr')) g.chord = clone(src.chord);
+    if(src.prog && src.prog.length){ g.prog = clone(src.prog); g.progName = src.progName; try {   // gleiche Akkordfolge – was nicht gehalten wird, spielt sie mit
+      if(!ids.includes('bass') && g.tracks.bass.on && g.tracks.bass.steps.some(Boolean)){ const st0 = g.style; g.tracks.bass.steps = composeBass(g, BASS_PAT[st0] || st0 === 'break' ? st0 : 'techno').st; }
+      if(!ids.includes('lead') && g.tracks.lead.on && g.tracks.lead.steps.some(Boolean)) g.tracks.lead.steps = composeLead(g); } catch(e){ console.error(e); } }
+    else { delete g.prog; } } return g; }
 function holdInto(d, src, id, pt, n = 0){   // gehaltene Spur in die schon geladene Platte des anderen Decks übernehmen
   const S = d.song; if(!S || !d.sec || src.sec == null) return;
   if(S.busy){ if(n < 20) setTimeout(() => holdInto(d, src, id, pt, n + 1), 400); return; }
@@ -1246,6 +1431,8 @@ async function addInst(d, id){ const s = d.sec; if(!s) return; await setPart(d, 
 const MEL_ID = id => id === 'lead' || id === 'bass';
 function varyPart(s, id, dist, mode = 'lauf'){
   const g = s.g, tr = g.tracks[id], N = g.bars*g.spb, n = g.scale.deg.length, q = g.spb/4, mel = MEL_ID(id) || (id === 'perc' && tr.p.tuned > 0.5);
+  if((id === 'lead' || id === 'bass') && mode !== 'klang'){ let tv = null; try { tv = techVariant(s, id, dist); } catch(e){ console.error(e); }
+    if(tv) return { steps:tv.steps, p:mode !== 'lauf' ? varyKlang(s, id, clone(tr.p), dist) : clone(tr.p), tech:tv.tech, label:tv.label }; }
   let st = clone(tr.steps), p = clone(tr.p);
   if(dist >= 5 && rnd() < 0.55){ const dn = genome(s.raw.style && STYLE_N[s.raw.style] ? s.raw.style : 'techno'), dt = dn.tracks[id];   // ganz neue Stimme im Stil der Platte
     const src = dt.on && dt.steps.some(Boolean) ? dt.steps : fillTrack(dn, id); st = Array.from({ length:N }, (_, i) => { const x = src[(Math.floor(i/g.spb)*dn.spb + i % g.spb) % src.length]; return x ? clone(x) : null; });
@@ -1343,6 +1530,8 @@ function judgeVar(d, id, kept){   // Variante bewertet: behalten (lange gehört)
   const v = d.vars && d.vars[id]; if(!v || v.judged) return; v.judged = true; const P = varPref(id);
   if(kept){ P.m += 0.3*(v.dist - P.m); } else { P.m += 0.15*(P.m - v.dist); } P.m = clamp(P.m, 1, 6); P.n++;
   if(d.sec && d.sec.g.tracks[id]) prefLearn(id, trackFeat(d.sec.g, id), kept, 1);
+  if(v.tech && d.sec) techReward(d.sec.raw.style || d.sec.g.style || '_', v.tech, kept);
+  if(kept && id === 'lead' && d.sec) learnGram(d.sec.g, d.sec.g.tracks.lead.steps, 1);
   if(v.preset){ const pp = ((set.presetPref ||= {})[id] ||= {}); pp[v.preset] = Math.max(0, (pp[v.preset] || 0) + (kept ? 1 : -0.5)); }
   if(d.sec){ const g = clone(d.sec.g); learn(model, g, (kept ? 0.4 : -0.35) - mean); wCache = null; } save();
 }
@@ -1356,8 +1545,8 @@ async function varyInst(d, id){
   let pt = null, best = -1e9;
   for(let k=0;k<5;k++){ const c = varyPart(s, id, dist, mode === 'beides' ? (rnd() < 0.5 ? 'lauf' : 'beides') : mode), tg = { ...s.g, tracks:{ ...s.g.tracks, [id]:{ ...tr, steps:c.steps, p:c.p } } };
     const sc = prefScore(id, trackFeat(tg, id)) + rnd()*explore; if(sc > best){ best = sc; pt = c; } }
-  const ok = await setPart(d, id, pt, `Deck ${d.id}: ${nameOf(id)} – ${VAR_M[mode]} (${VAR_T(dist)})${IP.np >= 3 ? ', nach deinem Geschmack ausgesucht' : ''}. ↶ holt die vorige zurück.`);
-  if(ok){ (d.undo ||= {})[id] = [...(d.undo[id] || []).slice(-7), prev]; d.vars[id] = { dist, t:AC.currentTime, judged:false }; renderDeck(d); }
+  const ok = await setPart(d, id, pt, `Deck ${d.id}: ${nameOf(id)} – ${pt.label ? pt.label + (mode !== 'lauf' ? ' + neuer Klang' : '') : VAR_M[mode] + ' (' + VAR_T(dist) + ')'}${IP.np >= 3 ? ' · nach deinem Geschmack ausgesucht' : ''}. ↶ holt die vorige zurück.`);
+  if(ok){ (d.undo ||= {})[id] = [...(d.undo[id] || []).slice(-7), prev]; d.vars[id] = { dist, t:AC.currentTime, judged:false, tech:pt.tech }; renderDeck(d); }
 }
 async function densInst(d, id, dir){
   const s = d.sec; if(!s || !playing){ flash('Erst ▶ Start drücken.'); return; } if(!s.stems.has(id)){ if(dir > 0) muteOrAdd(d, id); return; } if(d.adding) return;
@@ -1393,6 +1582,7 @@ function placeSec(d, sec, T){
 }
 function finish(s){
   const bars = s.air/gbar; if(bars < 1 && !s.sig.cross && !s.sig.like) return;   // nur Gehörtes zählt
+  if(!s.sig.cross && bars >= 16) for(const nm of Object.values(s.raw.tech || {})) techReward(s.raw.style || '_', nm, true, 0.5);
   const v = s.sig.cross ? -3 : 0.2 + 0.7*Math.log2(1 + bars/8) + Math.min(s.sig.like, 3)*1.2 + (s.sig.cued ? 0.6 : 0);
   let par = s.raw; const mk = () => { if(par === s.raw){ par = clone(s.raw); par.id = newId(); par.parents = [s.raw.id]; par.gen = (s.raw.gen || 0) + 1; par.ops = []; } };
   const ed = Object.entries(s.edits);
@@ -1525,9 +1715,11 @@ function like(d){ if(!d.sec) return; d.sec.sig.like++; const b = $(`lk${d.id}`);
   if(!(mine[0] && mine[0].h === h)){ v.h = h; v.name = `Meine Platte ${++set.mineN}`; mine.unshift(v); if(mine.length > 40) mine.pop(); } else v.name = mine[0].name;
   s.likedV = v; chartsLike(s, v);
   for(const id of s.stems.keys()) if(MUTE_TR.includes(id) && !d.mutes.has(id)) prefLearn(id, trackFeat(s.g, id), true, 1.5);
+  const sty = s.raw.style || s.g.style || '_'; for(const x of Object.values(d.vars || {})) if(x.tech && !x.judged) techReward(sty, x.tech, true, 1.5);
+  for(const nm of Object.values(s.raw.tech || {})) techReward(sty, nm, true, 1); if(s.g.tracks.lead.on) learnGram(s.g, s.g.tracks.lead.steps, 2);
   learn(model, v.g, 1.2 - mean); wCache = null; save(); renderCrate();
   flash(`♥ ${v.name}: genau diese Fassung steht jetzt in den Charts und unter 📀 → „Meine“.`); }
-function nope(d){ if(!d.sec) return; d.sec.sig.cross = true; const b = $(`no${d.id}`); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 350);
+function nope(d){ if(!d.sec) return; d.sec.sig.cross = true; for(const nm of Object.values(d.sec.raw.tech || {})) techReward(d.sec.raw.style || '_', nm, false, 1); const b = $(`no${d.id}`); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 350);
   if(inAir(d)) flash(`Gemerkt: #${d.sec.raw.id} gefällt dir nicht. Blende über, wenn du so weit bist.`); else { openMenu(d, true); flash(`Deck ${d.id}: such dir eine andere Platte aus.`); } }
 /* ================= Platten als Stücke =================
    Eine Platte ist ein Stück von etwa 4 Minuten: Intro, Aufbau, Peak, Break, Aufbau, Peak, Outro.
@@ -1813,7 +2005,7 @@ function kbFinish(cancel){
   (async () => { for(const id of ids){ const mel = MEL_ID(id) || id === 'perc', steps = Array(N).fill(null), ns = R.notes.filter(e => e.id === id);
       for(const e of ns){ const i = ((Math.round((e.t - s.t0)/sd) % N) + N) % N, l = mel ? clamp(Math.round(((e.off ?? R.T1) - e.t)/sd), 1, 8) : 1;
         if(!steps[i] || steps[i].v < e.st.v) steps[i] = { ...e.st, l }; }
-      const tr = d.sec.g.tracks[id], prev = { steps:clone(tr.steps), p:clone(tr.p) };
+      const tr = d.sec.g.tracks[id], prev = { steps:clone(tr.steps), p:clone(tr.p) }; if(MEL_ID(id) || id === 'gtr') learnGram(g, steps, 3);
       const ok = await setPart(d, id, { steps, p:clone(tr.p) }, `Deck ${d.id} · ${nameOf(id)} eingespielt (${ns.length} Noten) – ↶ holt die vorige zurück.`);
       if(ok){ (d.undo ||= {})[id] = [...(d.undo[id] || []).slice(-7), prev]; renderDeck(d); } } })();
 }
@@ -1955,15 +2147,16 @@ function harmNow(d, now){
   const tb = g.tracks.bass; let dg = null;
   if(tb && tb.on && s.stems.has('bass') && !d.mutes.has('bass')) for(let k=0;k<N;k++){ const st = tb.steps[((i - k) % N + N) % N]; if(st){ dg = st.d; break; } }
   const root = dg != null ? midiOf(g, dg, 'bass') : Math.round(g.scale.root), ln = g.scale.deg.length;
-  let ch = null; if(dg != null && ln >= 6){ const a = midiOf(g, dg, 'lead'), b = midiOf(g, dg + 2, 'lead'), c = midiOf(g, dg + 4, 'lead'), t = ((b - a) % 12 + 12) % 12, f = ((c - a) % 12 + 12) % 12;
+  let ch = null; const cr = g.prog && g.prog.length ? chordAt(g, i) : dg;
+  if(cr != null){ const ct = chordTones(g, cr); if(ct.length >= 3){ const ms = ct.slice(0, 3).map(x => midiOf(g, x, 'lead')), a = ms[0], t = ((ms[1] - a) % 12 + 12) % 12, f = ((ms[2] - a) % 12 + 12) % 12;
     const q = t === 4 && f === 7 ? '-Dur' : t === 3 && f === 7 ? '-Moll' : t === 3 && f === 6 ? ' vermindert' : t === 4 && f === 8 ? ' übermäßig' : '';
-    ch = (q ? nn(a) + q : '') + ` (${nn(a)} ${nn(b)} ${nn(c)})`; }
+    ch = (q ? nn(a) + q : '') + ` (${ms.map(nn).join(' ')})`; } }
   const sc = g.scale.deg.map(c => nn(Math.round(g.scale.root + c/100))).join(' ');
-  return { bass:dg != null ? nn(root) : null, ch, sc, key:nn(Math.round(g.scale.root)) };
+  return { bass:dg != null ? nn(root) : null, ch, sc, key:nn(Math.round(g.scale.root)), prog:progLabel(g) };
 }
 function renderHarm(d){ const el = $('hm' + d.id); if(!el) return; const h = AC && d.sec ? harmNow(d, AC.currentTime) : null;
   const T = d.sec ? kbTarget() : null, kb = T && T.d === d ? `<span>🎹 Tastatur: ${set.kbInst === 'split' ? 'Bass | Lead' : nameOf(T.id)}</span>` : '';
-  const html = !h ? '' : `<span>Bass jetzt <b>${h.bass || '–'}</b></span>${h.ch ? `<span>Akkord <b>${h.ch}</b></span>` : `<span>Grundton <b>${h.key}</b></span>`}<span><small>Leiter</small> ${h.sc}</span>${kb}`;
+  const html = !h ? '' : `<span>Bass jetzt <b>${h.bass || '–'}</b></span>${h.ch ? `<span>Akkord <b>${h.ch}</b></span>` : `<span>Grundton <b>${h.key}</b></span>`}${h.prog ? `<span><small>Folge</small> ${h.prog}</span>` : ''}<span><small>Leiter</small> ${h.sc}</span>${kb}`;
   if(el._h !== html){ el._h = html; el.innerHTML = html; } }
 let harmT = 0;
 function stripLights(now){   // der Rhythmus jedes Instruments leuchtet senkrecht an seinem Regler
@@ -1995,6 +2188,8 @@ function renderTaste(){
   if(model.n < 6){ $('tasteInfo').textContent = `Noch zu wenig gehört (${model.n} Loops). Ab etwa 8 wählt ein Modell aus der Kiste und sortiert den Nachwuchs vor.`; $('tasteBars').innerHTML = ''; return; }
   const w = weights(model).slice(1), mx = Math.max(...w.map(Math.abs), 1e-6), list = FEAT_N.map((k, i) => [k, w[i]]).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 8);
   $('tasteInfo').textContent = `${model.n} gespielte Loops ausgewertet. Rechts: zieht dich an, links: lässt dich kalt.`;
+  const tp = Object.entries(set.techPref || {}).filter(([k, v]) => k.startsWith('*:') && v.a + v.b >= 4).map(([k, v]) => [k.slice(2), v.a/(v.a + v.b)]).sort((a, b) => b[1] - a[1]);
+  if(tp.length) $('tasteInfo').textContent += ` Techniken, die du magst: ${tp.slice(0, 4).map(x => x[0]).join(', ')}${tp.length > 5 ? ' · eher nicht: ' + tp.slice(-2).map(x => x[0]).join(', ') : ''}.`;
   $('tasteBars').innerHTML = list.map(([k, v]) => `<div class="fb"><span>${esc(k)}</span><div><s style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${(Math.abs(v)/mx*50).toFixed(1)}%;background:${v >= 0 ? 'var(--ok)' : 'var(--acc)'}"></s></div></div>`).join('');
 }
 
