@@ -56,7 +56,10 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 .hpsrc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.hpsrc button{min-height:44px;font-weight:600;white-space:nowrap;padding:0 4px;font-size:14px}
 .mx .hpsrc button.on{background:var(--gold);border-color:var(--gold);color:#222;font-weight:800}
 .mx .hpsrc #hpSaal.on{background:var(--ok);border-color:var(--ok);color:#0d2b1f}
-.hpsel{display:grid;gap:4px}.hpm{min-height:40px;font-weight:700}.hpm.on{background:#c0392b;border-color:#c0392b;color:#fff}.hpm.big{min-height:64px;font-size:20px;width:100%;margin:8px 0}#limT.hot{color:#ff8a7a;font-weight:700}.hpsel>span{font-size:11px;color:#a9a6a0;text-align:center;letter-spacing:.04em}
+.hpsel{display:grid;gap:4px}.mx .hpmix{grid-template-columns:auto 1fr 74px}.mx .hpmix.dim{opacity:.4}
+.phx{display:grid;gap:5px;padding:6px 2px}.phl{display:grid;grid-template-columns:14px 1fr 112px;gap:8px;align-items:center;font-size:12px;color:#cfccc6}.phl span{font-size:11px;text-align:right;color:#a9a6a0;white-space:nowrap}.phl.air b{color:var(--ok)}
+.phr{display:flex;gap:2px;height:16px}.phr i{flex:1;border-radius:2px;background:#34343c}.phr i.g{margin-left:4px}.phr i.d{opacity:.45}.phr i.c{box-shadow:0 0 0 2px #fff inset}.phr.idle i{background:#2a2a31!important;box-shadow:none}.phl span.soon{color:var(--gold);font-weight:700}
+.hpm{min-height:40px;font-weight:700}.hpm.on{background:#c0392b;border-color:#c0392b;color:#fff}.hpm.big{min-height:64px;font-size:20px;width:100%;margin:8px 0}#limT.hot{color:#ff8a7a;font-weight:700}.hpsel>span{font-size:11px;color:#a9a6a0;text-align:center;letter-spacing:.04em}
 .mx .hpsrc button{min-height:50px;font-size:15px}
 .mx .hpsrc button.hint:not(.on){outline:2px dashed var(--gold);outline-offset:-4px;animation:hint 2.4s ease-in-out 2}
 @keyframes hint{50%{outline-color:transparent}}
@@ -267,7 +270,10 @@ body.vlab .pult{display:none}body:not(.vlab) .wrap.vl{display:none}
       <div class="mm"><div class="meter"><i id="mtM"></i></div><span id="limT">Limiter</span></div>
     </div>
     <div class="chf"><div><div class="meter"><i id="mtA"></i></div><input id="faA" type="range" min="0" max="1" step="0.01" value="1" aria-label="Kanalfader A"></div><div><input id="faB" type="range" min="0" max="1" step="0.01" value="1" aria-label="Kanalfader B"><div class="meter"><i id="mtB"></i></div></div></div>
-    <div class="hpsel"><span>🎧 Im Ohr</span><div class="hpsrc" role="group" aria-label="Was im Kopfhörer zu hören ist"><button id="cueA">Deck A</button><button id="hpSaal">Saal</button><button id="cueB">Deck B</button></div><button id="hpMute" class="hpm" title="Kopfhörer stumm / wieder an (Taste H)">🔇 Ohr stumm</button></div>
+    <div class="hpsel"><span>🎧 Im Ohr</span><div class="hpsrc" role="group" aria-label="Was im Kopfhörer zu hören ist"><button id="cueA">Deck A</button><button id="hpSaal">Saal</button><button id="cueB">Deck B</button></div><label class="tpr hpmix" title="Mischung im Kopfhörer: links nur das vorgehörte Deck, rechts nur der Saal – dazwischen beides, um die Beats übereinander zu prüfen">Vorhören <input id="iHpMix" type="range" min="0" max="1" step="0.01" value="0" aria-label="Kopfhörer-Mischung Vorhören bis Saal"><output id="oHpMix" class="mono">Saal 0 %</output></label><button id="hpMute" class="hpm" title="Kopfhörer stumm / wieder an (Taste H)">🔇 Ohr stumm</button></div>
+    <div class="phx" aria-label="Phrasen der Decks" title="Phrase = 16 Takte (bzw. bis zum Teilwechsel). Übergänge klingen am besten, wenn sie auf dem Phrasenanfang beginnen.">
+      <div class="phl"><b>A</b><div class="phr" id="phrA"></div><span class="mono" id="phtA"></span></div>
+      <div class="phl"><b>B</b><div class="phr" id="phrB"></div><span class="mono" id="phtB"></span></div></div>
     <div class="xf"><b>A</b><input id="iXf" type="range" min="0" max="1" step="0.005" value="0" aria-label="Crossfader"><b>B</b></div>
     <div class="swr"><button id="bSwitch">⇄ Übergang</button><button id="bEchoOut" title="halten (Taste O): das Deck im Saal hallt als Echo aus – Übergangs-Trick">Echo-Out</button></div>
     <p class="swh" id="swHint" aria-live="polite"></p>
@@ -1272,11 +1278,24 @@ function trackChain(c, tr, id, bus, dl, rv){
   if(tr.drive > 0.02){ const w = c.createWaveShaper(); w.curve = driveCurve(1 + tr.drive*12); w.oversample = '2x'; node.connect(w); node = w; }
   if(tr.crush > 0.05){ const w = c.createWaveShaper(); w.curve = crushCurve(Math.round(14 - tr.crush*11)); node.connect(w); node = w; }
   const v = c.createGain(); v.gain.value = tr.vol*(TRIM[id] || 1)*(tr.mk || 1); node.connect(v);   // mk: Pegelabgleich nach Varianten
-  const pn = c.createStereoPanner(); pn.pan.value = tr.pan; v.connect(pn); pn.connect(bus);
+  let duck = null; if(id === 'bass'){ const lc = biq(c,'highpass',32,0.7); duck = c.createGain(); v.connect(lc); lc.connect(duck); }   // Bass weicht der Kick aus (Sidechain), Tiefstes Rumpeln weg
+  const pn = c.createStereoPanner(); pn.pan.value = id === 'bass' || id === 'kick' ? 0 : tr.pan; (duck || v).connect(pn); pn.connect(bus);
+  if(id === 'hat' || id === 'perc' || id === 'lead'){   // Breite nur oberhalb ~350 Hz: verzögerte Kopie auf der Gegenseite (Haas) – unten bleibt alles Mono
+    const hp = biq(c,'highpass',350,0.7), dly = c.createDelay(0.05), wg = c.createGain(), wp = c.createStereoPanner();
+    dly.delayTime.value = id === 'lead' ? 0.016 : id === 'hat' ? 0.009 : 0.012; wg.gain.value = id === 'lead' ? 0.38 : 0.5; wp.pan.value = (tr.pan || 0) >= 0 ? -0.9 : 0.9;
+    v.connect(hp); hp.connect(dly); dly.connect(wg); wg.connect(wp); wp.connect(bus); }
   const sr = c.createGain(); sr.gain.value = tr.send; v.connect(sr); sr.connect(rv);
   if(id !== 'kick' && id !== 'bass'){ const sd = c.createGain(); sd.gain.value = tr.send*0.6; v.connect(sd); sd.connect(dl); }
-  return { inp, inpB: inpB || inp };
+  return { inp, inpB: inpB || inp, duck };
 }
+const SC_DEPTH = { techno:0.32, minimal:0.4, electro:0.3, break:0.38, balkan:0.36, grunge:0.38 };
+function duckBass(g, opt, duck, t0, loops, stepDur, L){   // Sidechain: bei jedem Kick-Schlag kurz −8…−10 dB, dann schnell zurück
+  const K = g.tracks.kick; if(!duck || !K || !K.on || !K.steps || (opt.mute && opt.mute.includes('kick'))) return;
+  const D = SC_DEPTH[g.style] ?? 0.36, hits = [];
+  for(let pass=0;pass<loops + 1;pass++) K.steps.forEach((s, i) => { if(s && s.v > 0.25) hits.push(Math.max(0, t0 + pass*L + i*stepDur + (i % 2 ? g.swing*stepDur : 0) + s.m*stepDur*0.5)); });
+  hits.sort((a, b) => a - b); const p = duck.gain; p.setValueAtTime(1, 0);
+  hits.forEach((t, k) => { const gap = (hits[k + 1] ?? t + 4*stepDur) - t, tau = Math.min(stepDur*0.55, gap/5);
+    p.setValueAtTime(1, Math.max(0, t - 0.003)); p.linearRampToValueAtTime(D, t + 0.005); p.setTargetAtTime(1, t + 0.012, tau); }); }
 function adsr(p, t, dur, E){
   const a = Math.max(0.001, E.a), d = Math.max(0.005, E.d), s = clamp(E.s, 0, 1), r = Math.max(0.005, E.r);
   p.setValueAtTime(0, t);
@@ -1299,7 +1318,7 @@ function schedulePart(c, g, opt, t0, loops, dest){
   rv.buffer = ir; const rvg = c.createGain(); rvg.gain.value = 0.45; rv.connect(rvg); rvg.connect(bus);
   for(const T of TR){
     const tr = g.tracks[T.id]; if(!tr.on || (opt.only && opt.only !== T.id) || (opt.mute && opt.mute.includes(T.id))) continue;
-    const ch = trackChain(c, tr, T.id, bus, dl, rv), x = { c, p:tr.p, out:ch.inp, outB:ch.inpB, noise:nb, rng, g, ks:new Map() };
+    const ch = trackChain(c, tr, T.id, bus, dl, rv); duckBass(g, opt, ch.duck, t0, loops, stepDur, L); const x = { c, p:tr.p, out:ch.inp, outB:ch.inpB, noise:nb, rng, g, ks:new Map() };
     const E = envOf(tr), useE = !envNeutral(E), mel = T.mel, steps = tr.arp && tr.arp.mode !== 'off' && arpOK(T.id, tr) ? arpSteps(g, T.id, tr.steps, tr.arp) : tr.steps;
     for(let pass=0;pass<loops;pass++) steps.forEach((s, i) => { if(!s) return;
       const tt = Math.max(0, t0 + pass*L + i*stepDur + (i % 2 ? g.swing*stepDur : 0) + s.m*stepDur*0.5);
@@ -1310,10 +1329,22 @@ function schedulePart(c, g, opt, t0, loops, dest){
   return L;
 }
 function masterComp(c){ const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.12; comp.knee.value = 6; comp.connect(c.destination); return comp; }
+function kCoef(){ const sr = SR, w = f => 2*Math.PI*f/sr;
+  { var A = Math.pow(10, 3.999843/40), c0 = Math.cos(w(1681.974)), al = Math.sin(w(1681.974))/(2*0.7071752), sA = 2*Math.sqrt(A)*al;
+    var a0 = (A + 1) - (A - 1)*c0 + sA, sh = [A*((A + 1) + (A - 1)*c0 + sA)/a0, -2*A*((A - 1) + (A + 1)*c0)/a0, A*((A + 1) + (A - 1)*c0 - sA)/a0, 2*((A - 1) - (A + 1)*c0)/a0, ((A + 1) - (A - 1)*c0 - sA)/a0]; }
+  const c1 = Math.cos(w(38.13547)), a1 = Math.sin(w(38.13547))/(2*0.5003270), b0 = 1 + a1;
+  return [sh, [(1 + c1)/2/b0, -(1 + c1)/b0, (1 + c1)/2/b0, -2*c1/b0, (1 - a1)/b0]]; }
+function kMS(buf, n){   // mittlere Leistung nach Gehör (K-Gewichtung): Sub zählt weniger, Präsenz mehr
+  const F = kMS.F ||= kCoef(); let tot = 0;
+  for(let ch=0;ch<2;ch++){ let a = buf.getChannelData(ch), x;
+    for(const [b0, b1, b2, a1, a2] of F){ const o = new Float32Array(n); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for(let i=0;i<n;i++){ x = a[i]; const y = b0*x + b1*x1 + b2*x2 - a1*y1 - a2*y2; x2 = x1; x1 = x; y2 = y1; y1 = y; o[i] = y; } a = o; }
+    let s = 0; for(let i=0;i<n;i++) s += a[i]*a[i]; tot += s/n; }
+  return tot/2; }
+const K_TARGET = 0.2*0.95;   // Ziel-Lautheit (K-gewichtet), so geeicht, dass die mittlere Lautstärke gleich bleibt
 function normalize(buf, n, opt){
-  let peak = 1e-9, sq = 0;
-  for(let ch=0;ch<2;ch++){ const a = buf.getChannelData(ch); for(let i=0;i<n;i++){ const v = a[i]; sq += v*v; if(Math.abs(v) > peak) peak = Math.abs(v); } }
-  const rms = Math.sqrt(sq/(2*n)) || 1e-9, gain = opt.gain ?? Math.min(0.2/rms, 0.89/peak);   // gleiche Lautheit für fairen Vergleich
+  let peak = 1e-9;
+  for(let ch=0;ch<2;ch++){ const a = buf.getChannelData(ch); for(let i=0;i<n;i++){ const v = Math.abs(a[i]); if(v > peak) peak = v; } }
+  const lk = opt.gain == null ? Math.sqrt(kMS(buf, n)) || 1e-9 : 1, gain = opt.gain ?? Math.min(K_TARGET/lk, 0.89/peak);   // gleiche Lautheit nach Gehör für fairen Vergleich
   for(let ch=0;ch<2;ch++){ const a = buf.getChannelData(ch); for(let i=0;i<buf.length;i++) a[i] *= gain; }
   return gain;
 }
@@ -1362,7 +1393,7 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { usage:null, learnLayout:true, loopLen:'mix', keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
+const set = { usage:null, learnLayout:true, loopLen:'mix', keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:'auto', trans:'stem', mixV:1, quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
 window.__me2set = set;
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
@@ -1373,12 +1404,13 @@ const W = () => model.n >= 8 ? (wCache ||= weights(model)) : null;
 const other = d => d.id === 'A' ? DK.B : DK.A;
 let airLast = 'A';
 const onAir = () => { const a = deckGain(DK.A), b = deckGain(DK.B); if(Math.abs(a - b) > 0.02) airLast = a > b ? 'A' : 'B'; return DK[airLast]; };   // das Deck, das im Saal führt
-const deckGain = d => (d.id === 'A' ? Math.cos(xfPos*Math.PI/2) : Math.sin(xfPos*Math.PI/2))*d.fader*d.fader;
+const deckGain = d => (auto && auto.stem && AC && AC.currentTime >= auto.T - 0.01 ? 1 : d.id === 'A' ? Math.cos(xfPos*Math.PI/2) : Math.sin(xfPos*Math.PI/2))*d.fader*d.fader;
 let saveWarned = false;
 function save(){ try { localStorage.setItem('me2.live.v1', JSON.stringify({ set, mine, crate:crate.map(c => c.g), pool, hist, charts, model:{ ...model, feat:FEAT_N }, mean, nextId:NEXT_ID, decks:decks.map(d => ({ phase:d.phase, mutes:[...d.mutes], genre:d.genre || 'frei', varMode:d.varMode || 'beides' })) })); } catch(e){ if(!saveWarned){ saveWarned = true; flash('⚠ Der Speicher des Browsers ist voll – lösche ein paar „Meine Platten“ oder exportiere sie.'); } } }
 function load(){
   try { const s = JSON.parse(localStorage.getItem('me2.live.v1') || 'null');
     if(s){ for(const k of Object.keys(set)) if(s.set && s.set[k] !== undefined) set[k] = s.set[k];
+      if(!s.set || !s.set.mixV){ set.trans = 'stem'; set.xf = 'auto'; } set.mixV = 1;   // neue Grundeinstellung: Spur für Spur, Länge automatisch
       crate = (s.crate || []).map(g => ({ g })); mine = Array.isArray(s.mine) ? s.mine : []; pool = s.pool || []; hist = s.hist || []; charts = Array.isArray(s.charts) ? s.charts : []; mean = s.mean || 0; NEXT_ID = Math.max(NEXT_ID, s.nextId || 1);
       if(s.model && s.model.b){ const d = FEAT_N.length + 1, m = s.model;
         if(m.b.length === d) model = m;
@@ -1457,9 +1489,9 @@ function eqOut(d, b){ const o = $(`eqo${d.id}_${b}`), sl = $(`eq${d.id}_${b}`); 
   o.textContent = d.kill[b] ? 'aus' : Math.abs(db) < 0.5 ? '0 dB' : (db > 0 ? '+' : '−') + Math.abs(db).toFixed(db > -10 ? 1 : 0) + ' dB'; o.classList.toggle('on', d.kill[b] || Math.abs(db) >= 0.5); }
 function applyFader(d){ if(d.ch){ d.ch.fad.gain.setTargetAtTime(d.fader*d.fader, AC.currentTime, 0.02); fxPost(AC.currentTime, ...xfG()); } }
 function applyCue(d){ if(d.ch) d.ch.cue.gain.setTargetAtTime(d.cue ? 1 : 0, AC.currentTime, 0.02); $('cue' + d.id).classList.toggle('on', d.cue); }
-function applyXf(){ if(!M) return; const t = AC.currentTime, ga = Math.cos(xfPos*Math.PI/2), gb = Math.sin(xfPos*Math.PI/2);
+function applyXf(){ if(!M) return; const t = AC.currentTime, st = auto && auto.stem && t >= auto.T - 0.01, ga = st ? 1 : Math.cos(xfPos*Math.PI/2), gb = st ? 1 : Math.sin(xfPos*Math.PI/2);
   DK.A.ch.xf.gain.setTargetAtTime(ga, t, 0.02); DK.B.ch.xf.gain.setTargetAtTime(gb, t, 0.02); fxPost(t, ga, gb);
-  if(!auto) for(const d of decks) d.ch.bs.gain.setTargetAtTime(0, t, 0.012);
+  if(!auto){ for(const d of decks) d.ch.bs.gain.setTargetAtTime(0, t, 0.012); resetXg(); }
   renderStates(); }
 function setXf(v){ xfPos = clamp(v, 0, 1); $('iXf').value = xfPos; applyXf(); }
 
@@ -1659,8 +1691,8 @@ async function loadDeck(d, item, keepEdits){
 function stemNode(d, sec, id, buf, T, g){   // eine Spur in die Deck-Kette hängen
   const c = AC, off = ((T - sec.t0) % sec.dur + sec.dur) % sec.dur;
   const s = c.createBufferSource(); s.buffer = buf; s.loop = true; const sg = c.createGain(), pre = c.createGain(), a = c.createGain(), lv = c.createGain(), m = c.createGain();
-  const fl = fltNode(d, id); m.gain.value = d.mutes.has(id) ? 0 : 1; s.connect(sg); sg.connect(pre); pre.connect(a); a.connect(lv); lv.connect(fl.f); fl.f.connect(m); m.connect(g); sendsFor(d, id, m, fl); s.start(T, off);
-  return { s, sg, pre, a, lv, m, fl };
+  const fl = fltNode(d, id); m.gain.value = d.mutes.has(id) ? 0 : 1; s.connect(sg); sg.connect(pre); pre.connect(a); a.connect(lv); lv.connect(fl.f); const x = xgNode(d, id); fl.f.connect(x); x.connect(m); m.connect(g); sendsFor(d, id, m, fl); s.start(T, off);
+  return { s, sg, pre, a, lv, m, fl, x };
 }
 function partFor(s, id){   // passende Stimme für ein fehlendes Instrument: aus diesem Teil, aus der Platte oder neu im Stil der Platte
   const g = s.g, N = g.bars*g.spb, ok = st => st && st.length === N && st.some(Boolean);
@@ -1686,7 +1718,7 @@ async function setPart(d, id, pt, msg, opt = {}){   // eine Spur der Platte erse
   if(s.nodes.one[id]){ const o = s.nodes.one[id]; o.sg.gain.setValueAtTime(1, T); o.sg.gain.linearRampToValueAtTime(0, T + 0.01); o.s.stop(T + 0.03); }
   const n = stemNode(d, s, id, r.buf, T, s.nodes.g); n.sg.gain.setValueAtTime(0, T); n.sg.gain.linearRampToValueAtTime(1, T + 0.01);
   if(s.nodes.flt && s.nodes.flt[id]) dropFlt({ flt:{ x:s.nodes.flt[id] } }, T + 0.05);
-  s.nodes.srcs.push(n.s); s.nodes.tg[id] = n.m; s.nodes.sw[id] = n.a; s.nodes.pr[id] = n.pre; s.nodes.lvl[id] = n.lv; s.nodes.one[id] = { s:n.s, sg:n.sg }; (s.nodes.flt ||= {})[id] = n.fl;
+  s.nodes.srcs.push(n.s); s.nodes.tg[id] = n.m; s.nodes.sw[id] = n.a; s.nodes.pr[id] = n.pre; s.nodes.lvl[id] = n.lv; s.nodes.one[id] = { s:n.s, sg:n.sg }; (s.nodes.flt ||= {})[id] = n.fl; (s.nodes.xg ||= {})[id] = n.x;
   s.stems.set(id, r.buf); s.rvol[id] = tr.vol; d.inst[id] = T;
   renderDeck(d); renderEnv(d); renderStates(); linkDeck(d); if(msg) flash(msg); return true;
 }
@@ -2021,13 +2053,13 @@ async function undoInst(d, id){
 
 function placeSec(d, sec, T){
   const c = AC, g = c.createGain(); g.connect(d.ch.inp); g.gain.setValueAtTime(0, T); g.gain.linearRampToValueAtTime(1, T + 0.02);
-  const off = ((T - sec.t0) % sec.dur + sec.dur) % sec.dur, srcs = [], tg = {}, sw = {}, pr = {}, lvl = {}, one = {}, flt = {};
+  const off = ((T - sec.t0) % sec.dur + sec.dur) % sec.dur, srcs = [], tg = {}, sw = {}, pr = {}, lvl = {}, one = {}, flt = {}, xg = {};
   for(const [id, buf] of sec.stems){
     const s = c.createBufferSource(); s.buffer = buf; s.loop = true; const sg = c.createGain(), pre = c.createGain(), a = c.createGain(), lv = c.createGain(), m = c.createGain();
-    const fl = fltNode(d, id); m.gain.value = d.mutes.has(id) ? 0 : 1; s.connect(sg); sg.connect(pre); pre.connect(a); a.connect(lv); lv.connect(fl.f); fl.f.connect(m); m.connect(g); s.start(T, off);
-    sendsFor(d, id, m, fl); srcs.push(s); tg[id] = m; sw[id] = a; pr[id] = pre; lvl[id] = lv; one[id] = { s, sg }; flt[id] = fl;
+    const fl = fltNode(d, id); m.gain.value = d.mutes.has(id) ? 0 : 1; s.connect(sg); sg.connect(pre); pre.connect(a); a.connect(lv); lv.connect(fl.f); const x = xgNode(d, id); fl.f.connect(x); x.connect(m); m.connect(g); s.start(T, off);
+    sendsFor(d, id, m, fl); srcs.push(s); tg[id] = m; sw[id] = a; pr[id] = pre; lvl[id] = lv; one[id] = { s, sg }; flt[id] = fl; xg[id] = x;
   }
-  return { g, srcs, tg, sw, pr, lvl, one, flt };
+  return { g, srcs, tg, sw, pr, lvl, one, flt, xg };
 }
 function finish(s){
   const bars = s.air/gbar; if(bars < 1 && !s.sig.cross && !s.sig.like) return;   // nur Gehörtes zählt
@@ -2057,6 +2089,16 @@ function nextPhrase(X, t){   // nächster Phrasenanfang im Saal-Deck: Teilwechse
   const S = X.song; if(!S || !S.started) return gridAfter(t, set.quant);
   const end = S.t + S.plan[S.i][1]*gbar; let b = S.t; while(b < t - 1e-3) b += 16*gbar;
   return end >= t - 1e-3 ? Math.min(b, end) : b; }
+function phraseOf(d, now){ const S = d.song; if(!S || !d.sec || !S.started) return null; const cur = S.plan[S.i], L = cur[1];
+  let inB = Math.floor((now - S.t)/gbar + 1e-6); if(S.loop) inB = ((inB % L) + L) % L; if(S.ended || inB >= L) return { end:1 };
+  inB = Math.max(0, inB); const p0 = Math.floor(inB/16)*16, len = Math.min(16, L - p0), pos = inB - p0, toPart = p0 + len >= L;
+  const nx = S.loop ? cur : S.plan[S.i + 1]; return { pos, len, rest:len - pos, col:PH_COL[cur[0]], nxt:toPart ? (nx ? (nx[0] === cur[0] ? 'Wechsel' : PH[nx[0]].n) : 'Ende') : 'Phrase' }; }
+const phLast = {};
+function renderPhrase(now){ for(const d of decks){ const el = $('phr' + d.id), tx = $('pht' + d.id); if(!el) continue; const P = playing ? phraseOf(d, now) : null;
+  const key = P ? (P.end ? 'e' : `${P.pos}/${P.len}/${P.col}/${P.nxt}`) : (d.sec ? 'w' : '-') + playing; el.parentNode.classList.toggle('air', inAir(d)); if(phLast[d.id] === key) continue; phLast[d.id] = key;
+  if(!P || P.end){ el.className = 'phr idle'; el.innerHTML = '<i></i>'.repeat(16); tx.className = ''; tx.textContent = !d.sec ? 'leer' : !playing ? '–' : P && P.end ? 'Ende der Platte' : 'wartet · startet mit Intro'; continue; }
+  el.className = 'phr'; el.innerHTML = Array.from({ length:P.len }, (_, k) => `<i class="${k && k % 4 === 0 ? 'g ' : ''}${k < P.pos ? 'd' : k === P.pos ? 'c' : ''}" style="${k <= P.pos ? 'background:' + P.col : ''}"></i>`).join('');
+  tx.className = P.rest <= 4 ? 'soon' : ''; tx.textContent = `${P.pos + 1}/${P.len} · ${P.nxt} in ${P.rest}`; } }
 function barsTo(t){ return Math.max(0, Math.ceil((t - AC.currentTime)/gbar - 1e-3)); }
 function outroIn(X){ const S = X.song; if(!S || !S.started || S.loop) return null; const now = AC.currentTime; let b = 0;
   for(let k=S.i;k<S.plan.length;k++){ if(S.plan[k][0] === 'outro') return k === S.i ? 0 : b; b += k === S.i ? Math.max(0, S.plan[k][1] - Math.floor((now - S.t)/gbar + 1e-6)) : S.plan[k][1]; } return null; }
@@ -2069,13 +2111,31 @@ function renderSwHint(){ const el = $('swHint'), b = $('bSwitch'); if(!el || !b)
   if(S && S.ended){ el.textContent = Y.sec ? `Deck ${X.id} ist am Ende – jetzt überblenden!` : `Deck ${X.id} ist am Ende – lade sofort eine Platte in Deck ${Y.id}!`; el.className = 'swh go'; if(Y.sec) b.classList.add('go'); return; }
   if(o != null && o <= 16){ const n = Math.ceil(o); el.textContent = Y.sec ? (n > 0 ? `Outro von Deck ${X.id} in ${n} Takten – Deck ${Y.id} ist bereit: jetzt tippen, der Übergang startet auf der Phrase.` : `Deck ${X.id} ist im Outro – jetzt überblenden.`) : `Outro von Deck ${X.id} in ${n} Takten – lade jetzt die nächste Platte in Deck ${Y.id}.`; el.className = 'swh go'; if(Y.sec) b.classList.add('go'); return; }
   el.className = 'swh'; el.textContent = Y.sec ? '' : `Deck ${Y.id} ist leer – 📀 Platten.`; }
+/* --- Übergang Spur für Spur (wie DJs mit Stems): erst Hats/Perkussion, dann Snare; Kick + Bass tauschen auf einer Taktgrenze in der Mitte;
+       die alte Melodie geht, bevor die neue kommt – nie zwei Basslinien oder zwei Leads übereinander --- */
+const STEM_X = { Y:{ hat:[0, 0.25], perc:[0.05, 0.3], snare:[0.15, 0.42], kick:'sw', bass:'sw', lead:[0.62, 0.95], gtr:[0.62, 0.95] },
+                 X:{ lead:[0.28, 0.55], gtr:[0.28, 0.55], kick:'sw', bass:'sw', perc:[0.55, 0.9], snare:[0.55, 0.95], hat:[0.6, 1] } };
+function xgNode(d, id){ const x = AC.createGain(); x.gain.value = d.xg && d.xg[id] != null ? d.xg[id] : 1; return x; }
+function setXg(d, id, v, t, hard){ (d.xg ||= {})[id] = v; const n = d.sec && d.sec.nodes.xg && d.sec.nodes.xg[id]; if(!n) return; hard ? n.gain.setValueAtTime(v, t) : n.gain.setTargetAtTime(v, t, 0.04); }
+function stemTarget(role, id, p, sw){ const r = STEM_X[role][id]; if(r === 'sw') return (role === 'Y') === sw ? 1 : 0; if(!r) return 1;
+  const q = clamp((p - r[0])/(r[1] - r[0]), 0, 1), e = q*q*(3 - 2*q); return role === 'Y' ? e : 1 - e; }
+function stemTick(a, t){ const p = clamp((t - a.T)/a.dur, 0, 1), sw = t >= a.swT - 0.002, now = AC.currentTime;
+  if(!a.swDone && a.swT - now < 0.09){ a.swDone = true; for(const id of ['kick','bass']){ setXg(a.Y, id, 1, a.swT, true); setXg(a.X, id, 0, a.swT, true); } }
+  for(const [d, role] of [[a.Y, 'Y'], [a.X, 'X']]) for(const T of TR){ if(STEM_X[role][T.id] === 'sw' && a.swDone && !sw) continue; setXg(d, T.id, stemTarget(role, T.id, p, sw), now); } }
+function resetXg(){ const t = AC.currentTime + 0.15;   /* erst wenn der Crossfader das alte Deck stumm hat */ for(const d of decks) if(d.xg && Object.keys(d.xg).length){ for(const id of Object.keys(d.xg)) setXg(d, id, 1, t, true); d.xg = {}; } }
+function autoBars(X, Y){   // Länge nach der Lehre: so lang wie das Intro der neuen Platte, höchstens bis die alte zu Ende ist
+  const SY = Y.song, intro = SY && !SY.started ? SY.plan[0][1] : 16, o = outroIn(X), SX = X.song;
+  let left = null; if(SX && SX.started && !SX.loop){ const now = AC.currentTime; left = Math.max(0, SX.t + SX.plan[SX.i][1]*gbar - now)/gbar; for(let k=SX.i+1;k<SX.plan.length;k++) left += SX.plan[k][1]; }
+  let b = Math.min(32, intro); if(left != null && left >= 8) b = Math.min(b, Math.floor(left/8)*8); return Math.max(8, b); }
+const xfLabel = () => set.xf === 'auto' ? 'Auto-Länge' : set.xf ? set.xf + ' Takte' : 'Schnitt';
 function doSwitch(rush = false){
   if(!playing){ flash('Erst starten.'); return; }
   if(auto && !rush && AC.currentTime < auto.T - 0.05){ auto.T = gridAfter(AC.currentTime + 0.08, 1); flash('Übergang startet am nächsten Takt.'); renderSwitch(); return; }
   if(auto){ flash('Der Übergang läuft schon.'); return; }
   const X = onAir(), Y = other(X); if(!Y.sec){ flash(Y.busy ? `Deck ${Y.id} lädt noch – gleich bereit.` : `Deck ${Y.id} ist leer – lade erst einen Loop.`); return; }
-  const bars = rush ? 1 : set.xf, T = rush ? gridAfter(AC.currentTime + 0.08, 1) : set.phrase ? nextPhrase(X, AC.currentTime + 0.08) : gridAfter(AC.currentTime + 0.08, set.quant);
-  auto = { X, Y, T, dur:bars*gbar, v0:xfPos, v1:Y.id === 'A' ? 0 : 1, filt:!rush && set.trans === 'filter' && bars > 0, fy0:Y.fader, fy1:Math.max(Y.fader, X.fader, 0.6) };
+  const bars = rush ? 1 : set.xf === 'auto' ? autoBars(X, Y) : set.xf, T = rush ? gridAfter(AC.currentTime + 0.08, 1) : set.phrase ? nextPhrase(X, AC.currentTime + 0.08) : gridAfter(AC.currentTime + 0.08, set.quant);
+  auto = { X, Y, T, bars, dur:bars*gbar, v0:xfPos, v1:Y.id === 'A' ? 0 : 1, filt:!rush && set.trans === 'filter' && bars > 0, stem:!rush && set.trans === 'stem' && bars >= 4, fy0:Y.fader, fy1:Math.max(Y.fader, X.fader, 0.6) };
+  if(auto.stem){ auto.swT = T + Math.round(bars/2)*gbar; for(const T0 of TR) setXg(Y, T0.id, 0, AC.currentTime, true); flash(`Übergang Spur für Spur über ${bars} Takte: Hats → Snare → Kick + Bass tauschen in Takt ${Math.round(bars/2) + 1} → Melodie.`); }
   if(Y.fader < 0.3) flash(`Kanalfader ${Y.id} war unten – der Übergang zieht ihn mit hoch.`);
   if(set.hpAuto && set.hpSrc !== 'saal' && set.hpSrc !== Y.id) setHpSrc(Y.id, false);   // im Ohr: das kommende Deck
   if(bars === 0){ const t = T, ga = Y.id === 'A' ? 1 : 0; DK.A.ch.xf.gain.setValueAtTime(ga, t); DK.B.ch.xf.gain.setValueAtTime(1 - ga, t); fxPost(t, ga, 1 - ga, true); }
@@ -2086,7 +2146,8 @@ function autoTick(t){
   const a = auto, p = a.dur > 0 ? clamp((t - a.T)/a.dur, 0, 1) : 1;
   xfPos = a.v0 + (a.v1 - a.v0)*p; $('iXf').value = xfPos;
   if(a.fy1 > a.fy0){ a.Y.fader = a.fy0 + (a.fy1 - a.fy0)*Math.min(1, p*2); applyFader(a.Y); const fe = $('fa' + a.Y.id); if(fe) fe.value = a.Y.fader; }
-  if(set.swap && a.dur > 0){ const bt = Math.floor((t - a.T)/(gbar/4)) >= Math.floor(a.dur/2/(gbar/4)); const T = AC.currentTime;   // Bass-Tausch auf einem Schlag in der Mitte
+  if(a.stem) stemTick(a, t);
+  if(set.swap && a.dur > 0 && !a.stem){ const bt = Math.floor((t - a.T)/(gbar/4)) >= Math.floor(a.dur/2/(gbar/4)); const T = AC.currentTime;   // Bass-Tausch auf einem Schlag in der Mitte
     a.X.ch.bs.gain.setTargetAtTime(bt ? -40 : 0, T, 0.01); a.Y.ch.bs.gain.setTargetAtTime(bt ? 0 : -40, T, 0.01); }
   if(a.dur > 0) applyXf(); else renderStates();
   if(a.filt){ a.X.filt = 0.85*p; a.Y.filt = -0.85*(1 - p); applyFilt(a.X); applyFilt(a.Y); renderFilt(); }
@@ -2667,7 +2728,7 @@ function renderStates(){ linkMix(); if($('bSwitch')) renderSwitch(); renderView(
   for(const e of [$('dk' + d.id), $('eqh' + d.id)]) if(e){ e.classList.toggle('to-air', x === 'air' || x === 'both'); e.classList.toggle('to-hp', x === 'hp' || x === 'both'); } }
   renderHpBtn(); }
 /* ================= Nutzung lernen: welche Regler du wie oft und in welcher Folge benutzt ================= */
-const UKEY_ID = { iXf:'Crossfader', bSwitch:'Übergang', iHall:'Hall', iEcho:'Delay', faA:'Kanalfader', faB:'Kanalfader', cueA:'Im Ohr', cueB:'Im Ohr', hpSaal:'Im Ohr', hpMute:'Ohr stumm', iBpm:'Tempo', iVol:'Saal-Lautstärke',
+const UKEY_ID = { iXf:'Crossfader', bSwitch:'Übergang', iHall:'Hall', iEcho:'Delay', faA:'Kanalfader', faB:'Kanalfader', cueA:'Im Ohr', cueB:'Im Ohr', hpSaal:'Im Ohr', iHpMix:'Kopfhörer-Mischung', hpMute:'Ohr stumm', iBpm:'Tempo', iVol:'Saal-Lautstärke',
   bEchoOut:'Echo-Out', bRec:'Mitschnitt', bStart:'Start', bStop:'Stopp', iHpVol:'Kopfhörer-Lautstärke' };
 const IPN = { vm:'↻ ändert', klang:'Klang', arp:'Arpeggio', filter:'Instrument-Filter', hall:'Hall', delay:'Delay', raum:'Raum', env:'Hüllkurve' };
 function usageKey(el){ if(!el || !el.closest) return null; let x;
@@ -2703,7 +2764,7 @@ function renderView(){   // Auflegen: beide Decks mit vollem Werkzeug · Labor: 
   for(const d of decks){ const el = $('dk' + d.id); if(el){ el.classList.add('full'); el.classList.toggle('mfocus', mDeck === d); } }
   const v = $('viewSeg'); if(v) v.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === (lab ? 'labor' : 'play'))); }
 function renderSwitch(){ const b = $('bSwitch'), pend = auto && AC && AC.currentTime < auto.T; b.disabled = !playing || (!!auto && !pend); b.classList.toggle('wait', !!pend);
-  b.innerHTML = pend ? `⏳ Übergang zu ${auto.Y.id} in ${barsTo(auto.T)} ${barsTo(auto.T) === 1 ? 'Takt' : 'Takten'} <small>nochmal tippen = nächster Takt</small>` : auto ? 'Übergang läuft …' : `⇄ Übergang zu ${other(onAir()).id} <small>Enter · ${set.xf ? set.xf + ' Takte' : 'Schnitt'}${set.trans === 'filter' ? ' · Filterfahrt' : ''}</small>`; }
+  b.innerHTML = pend ? `⏳ Übergang zu ${auto.Y.id} in ${barsTo(auto.T)} ${barsTo(auto.T) === 1 ? 'Takt' : 'Takten'} <small>nochmal tippen = nächster Takt</small>` : auto ? 'Übergang läuft …' : `⇄ Übergang zu ${other(onAir()).id} <small>Enter · ${xfLabel()}${set.trans === 'filter' ? ' · Filterfahrt' : ''}</small>`; }
 const filtHz = x => x < 0 ? 22000*Math.pow(180/22000, -x) : 20*Math.pow(4000/20, x);
 function renderFilt(){ for(const d of decks){ const el = $('fl' + d.id); if(el) el.value = d.filt; const e2 = $('dfl' + d.id); if(e2 && document.activeElement !== e2) e2.value = d.filt;
   const o = $('flo' + d.id); if(o){ const f = filtHz(d.filt), hz = f >= 1000 ? (f/1000).toFixed(1) + ' kHz' : Math.round(f) + ' Hz'; o.textContent = !d.filt ? 'offen' : (d.filt < 0 ? 'Tiefpass ' : 'Hochpass ') + hz; o.classList.toggle('on', !!d.filt); }
@@ -2745,7 +2806,7 @@ function stripLights(now){   // der Rhythmus jedes Instruments leuchtet senkrech
 (function loop(){
   const now = AC ? AC.currentTime : 0;
   if(performance.now() - harmT > 120){ harmT = performance.now(); decks.forEach(renderHarm); }
-  stripLights(now);
+  stripLights(now); renderPhrase(now);
   for(const d of decks){ const cv = $('cv' + d.id); if(!cv) continue; const [c, w, h] = fit(cv); c.clearRect(0,0,w,h); const s = d.sec;
     if(s){ drawPattern(c, s.g, 8, 8, w - 16, h - 16, d.mutes); const ph = ((now - s.t0) % s.dur + s.dur) % s.dur/s.dur; c.fillStyle = '#fff'; c.fillRect(8 + ph*(w - 16), 8, 2, h - 16); }
     const si = songInfo(d, now), pe = $('ph' + d.id); pe.textContent = si.txt; pe.className = 'mono' + (si.warn === 2 ? ' end' : si.warn ? ' soon' : '');
@@ -2775,10 +2836,10 @@ $('iXf').oninput = e => { audio(); auto = null; renderSwitch(); setXf(+e.target.
 $('bSwitch').onclick = () => doSwitch(false);
 $('viewSeg').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(!b) return; set.view = b.dataset.view; save(); renderView(); scrollTo({ top:0 }); flash(set.view === 'labor' ? '🧪 Labor – die Musik läuft weiter. „🎧 Auflegen“ bringt dich zurück ans Pult.' : '🎧 Auflegen: beide Decks mit vollem Werkzeug.'); });
 function renderTrans(){
-  $('xfBtns').innerHTML = [0,4,8,16,32].map(n => `<button data-xf="${n}" class="${set.xf === n ? 'on' : ''}">${n || 'Schnitt'}</button>`).join('');
-  $('trBtns').innerHTML = [['blend','Blende'],['filter','Filterfahrt']].map(([k, l]) => `<button data-tr="${k}" class="${set.trans === k ? 'on' : ''}">${l}</button>`).join('');
+  $('xfBtns').innerHTML = `<button data-xf="auto" class="${set.xf === 'auto' ? 'on' : ''}" title="so lang wie das Intro der neuen Platte (8–32 Takte)">Auto</button>` + [0,4,8,16,32].map(n => `<button data-xf="${n}" class="${set.xf === n ? 'on' : ''}">${n || 'Schnitt'}</button>`).join('');
+  $('trBtns').innerHTML = [['stem','Spur für Spur'],['blend','Blende'],['filter','Filterfahrt']].map(([k, l]) => `<button data-tr="${k}" class="${set.trans === k ? 'on' : ''}">${l}</button>`).join('');
   $('cPhrase').checked = set.phrase; $('cQuant').checked = set.quant === 4; $('sKey').value = set.keyMode || (set.key === false ? 'frei' : 'camelot'); $('cSwap').checked = set.swap; renderSwitch(); }
-$('xfBtns').onclick = e => { const b = e.target.closest('button'); if(b){ set.xf = +b.dataset.xf; renderTrans(); save(); } };
+$('xfBtns').onclick = e => { const b = e.target.closest('button'); if(b){ set.xf = b.dataset.xf === 'auto' ? 'auto' : +b.dataset.xf; renderTrans(); renderSwitch(); save(); } };
 $('trBtns').onclick = e => { const b = e.target.closest('button'); if(b){ set.trans = b.dataset.tr; renderTrans(); save(); } };
 $('cQuant').onchange = e => { set.quant = e.target.checked ? 4 : 1; save(); };
 $('cPhrase').onchange = e => { set.phrase = e.target.checked; save(); };
@@ -2926,7 +2987,7 @@ function linkMix(){ if(!hpOk()) return; clearTimeout(mixT); mixT = setTimeout(se
 function sendMix(){ if(!hpOk()) return;
   const dd = d => ({ c:d.cue ? 1 : 0, m:[...d.mutes], f:Math.round(d.filt*100)/100, e:[d.eq.lo, d.eq.mid, d.eq.hi].map(x => Math.round(x*100)/100), k:[d.kill.lo, d.kill.mid, d.kill.hi].map(x => x ? 1 : 0), fa:Math.round(d.fader*100)/100, v:d.sec ? deckVer[d.id] : 0,
     lv:d.sec ? Object.fromEntries(Object.entries(d.sec.edits).filter(([, e]) => e.vol != null).map(([id, e]) => [id, Math.round((d.sec.rvol[id] ? e.vol/d.sec.rvol[id] : 1)*100)/100])) : {}, nm:d.sec ? `Loop #${d.sec.raw.id}` : '' });
-  lastMixAt = Date.now(); netSend('me.mix', { p:playing ? 1 : 0, xf:Math.round(xfPos*1000)/1000, lat:set.hpLat, hv:hpMuted ? 0 : set.hpVol, mx:set.hpSrc === 'saal' ? 1 : 0, src:set.hpSrc, same:set.hpSrc !== 'saal' && inAir(DK[set.hpSrc]) ? 1 : 0, nx:hpNextText(), bpm:set.bpm, A:dd(DK.A), B:dd(DK.B) }); }
+  lastMixAt = Date.now(); netSend('me.mix', { p:playing ? 1 : 0, xf:Math.round(xfPos*1000)/1000, lat:set.hpLat, hv:hpMuted ? 0 : set.hpVol, mx:set.hpSrc === 'saal' ? 1 : Math.round((set.hpMix || 0)*100)/100, src:set.hpSrc, same:set.hpSrc !== 'saal' && inAir(DK[set.hpSrc]) ? 1 : 0, nx:hpNextText(), bpm:set.bpm, A:dd(DK.A), B:dd(DK.B) }); }
 let lastMixAt = 0;
 setInterval(() => { if(hpOk()) sendMix(); if(role === 'cue') ping(); }, 2000);
 function ping(){ if(NET.kind) netSend('me.ping', { t0:Date.now() }); }
@@ -3013,6 +3074,9 @@ async function renderHp(){
 $('bHpCon').onclick = () => { const p = $('hpp'); p.hidden = !p.hidden; if(!p.hidden){ if(!NET.kind && !window.claude){ lsSet('me2.hp', '1'); peerHost(); } } renderHp(); };
 $('bIamHp').onclick = becomeCue;
 $('hpSaal').onclick = () => { audio(); setHpSrc('saal', true); };
+$('iHpMix').oninput = e => { audio(); set.hpMix = +e.target.value; hpMixOut(); linkMix(); save(); };
+function hpMixOut(){ const v = set.hpMix || 0, sl = $('iHpMix'), dis = set.hpSrc === 'saal'; if(document.activeElement !== sl) sl.value = v; sl.disabled = dis; sl.parentNode.classList.toggle('dim', dis);
+  $('oHpMix').textContent = dis ? 'nur Saal' : v < 0.03 ? 'nur Deck' : v > 0.97 ? 'nur Saal' : `Saal ${Math.round(v*100)} %`; }
 function hpMute(on){ hpMuted = on ?? !hpMuted; const b = $('hpMute'); b.classList.toggle('on', hpMuted); b.textContent = hpMuted ? '🔈 Ohr wieder an' : '🔇 Ohr stumm'; linkMix(); showChg(hpMuted ? '🎧 Kopfhörer stumm' : '🎧 Kopfhörer wieder an', 'none'); }
 $('hpMute').onclick = () => hpMute();
 $('cueMute').onclick = () => { audio(); LK.mute = !LK.mute; const b = $('cueMute'); b.classList.toggle('on', LK.mute); b.textContent = LK.mute ? '🔈 Wieder an' : '🔇 Stumm'; applyRouting(); };
@@ -3037,7 +3101,7 @@ function hpNextText(){
   return left > 0 ? `In ${left} ${left === 1 ? 'Takt' : 'Takten'}: Deck ${n.id} zum Vorhören` : `Jetzt: Deck ${n.id} zum Vorhören`;
 }
 function renderHpSrc(){
-  for(const x of ['A','B']){ $('cue' + x).classList.toggle('on', set.hpSrc === x); $('cue' + x).classList.toggle('hint', !!(hpHint && hpHint.id === x)); } $('hpSaal').classList.toggle('on', set.hpSrc === 'saal');
+  for(const x of ['A','B']){ $('cue' + x).classList.toggle('on', set.hpSrc === x); $('cue' + x).classList.toggle('hint', !!(hpHint && hpHint.id === x)); } $('hpSaal').classList.toggle('on', set.hpSrc === 'saal'); hpMixOut();
   const el = $('hpNow'); if(!el) return; const src = set.hpSrc, d = DK[src];
   const main = src === 'saal' ? 'Im Ohr: Saal <small>(was das Publikum hört)</small>' : !d.sec ? `Im Ohr: Deck ${src} <small>(leer)</small>` : inAir(d) ? `Im Ohr: Deck ${src} <small>= Saal</small>` : `Im Ohr: Deck ${src} <small>– Publikum hört es nicht</small>`;
   const nx = hpNextText();
@@ -3083,7 +3147,7 @@ function noteChange(el){
   if(role !== 'pult' || !el || !el.closest || !el.closest('.pult, .top')) return;
   if(/^(bStart|bStop|bHpCon|bCueDev|bIamHp|ldA|ldB)$/.test(el.id) || el.closest('#hpp, .pm')) return;
   const id = el.id || '';
-  if(/^cue[AB]$|^hpSaal$|^cHpAuto$/.test(id)) return;
+  if(/^cue[AB]$|^hpSaal$|^cHpAuto$|^iHpMix$/.test(id)) return;
   if(id === 'iBpm'){ const v = +el.value; showChg(v === set.bpm ? `Tempo ${v} BPM` : `Tempo gleitet ${set.bpm} → ${v} BPM (Schritte à 2 BPM, je auf dem Takt)`, playing ? (hpOk() ? 'both' : 'air') : 'none'); return; }
   if(id === 'iHpVol'){ showChg('Kopfhörer-Lautstärke', hpOk() ? 'hp' : 'none'); return; }   // eigene Anzeige in setHpSrc
   const d = deckOfEl(el), nm = nameOfEl(el);
