@@ -109,7 +109,7 @@ header h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:0;font-weight
 .sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;position:relative;gap:1px;background:#141418}.sbar span{display:block;height:100%}
 .sbar i{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;border-radius:2px;display:none}
 .dkf .mono.soon{color:var(--gold);font-weight:700}.dkf .mono.end{color:#ff8a7a;font-weight:700}
-.pm{position:absolute;left:12px;right:12px;z-index:6;max-height:min(70vh,560px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.pm{position:absolute;left:12px;right:12px;z-index:6;max-height:min(70vh,560px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.55)}.pm .pmt{position:sticky;top:-10px;z-index:3;background:#141418;padding:4px 0}
 .pb .ld:disabled{background:#3a3a42;border-color:#3a3a42;color:#a9a6a0;opacity:1}
 @media(min-width:1101px){.mx{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 16px);overflow:auto}}
 .mx .tp,.mx .hpx{padding:8px;gap:6px}.tpb{grid-template-columns:1fr 1fr auto!important;align-items:center}.tpb button{min-height:44px!important;white-space:nowrap;padding:0 8px}.tpb #clock{font-size:18px;min-width:0}
@@ -338,6 +338,7 @@ details p{font-size:14px;max-width:72ch}
     <label>Schrittweite <input id="iS" type="range" min="0" max="1" step="0.05"><output id="oS" class="mono"></output></label>
     <label><input type="checkbox" id="cAuto"> Instrumente nach gelernter Hördauer automatisch rausnehmen – Achtung: dann ändert sich der Saal ohne dein Zutun</label>
     <div class="row"><button id="bOffline">Offline-Version herunterladen (.html)</button></div>
+    <div class="row"><label>Loop-Länge neuer Platten <select id="sLoop"><option value="mix">gemischt (1–8 Takte)</option><option value="kurz">kurz (1–4 Takte)</option><option value="lang">lang (8 Takte)</option></select></label></div>
     <div class="row"><label><input type="checkbox" id="cStable"> Stabiler Ton (größerer Audio-Puffer – keine Aussetzer beim Rechnen; gilt nach Neuladen)</label></div>
     <div class="row"><button id="bBackup">💾 Sicherung speichern</button><button id="bRestore">📂 Sicherung laden …</button><input type="file" id="fPlatte" accept=".json,.txt,application/json,text/plain" hidden><input type="file" id="fRestore" accept=".json,.txt,application/json,text/plain" hidden><span id="bkSt" class="sub">Geschmack, Charts, Lernstand, Einstellungen und MIDI-Belegung in einer Datei – zum Mitnehmen zwischen Claude und GitHub.</span></div>
     <div class="row"><button id="bForget">Geschmack vergessen</button><button id="bNewCrate">Neue Vorschläge</button></div>
@@ -447,10 +448,10 @@ const CONS = new Set([0,300,400,500,700,800,900]);
 const ivOf = (g, d, bd) => ((Math.round((centsOf(g, d) - centsOf(g, bd))/100)*100 % 1200) + 1200) % 1200;
 const midiOfDeg = (g, d, oct) => g.scale.root + 12*oct + centsOf(g, d)/100;
 const PROGS = {   // Akkord-Grundtöne in Cent über dem Grundton der Leiter – ein Akkord je Takt
-  techno:[['Orgelpunkt',[0]],['i – VI',[0,800]],['i – VII',[0,1000]],['i – iv',[0,500]],['Orgelpunkt',[0,0]]],
-  electro:[['i – iv',[0,500]],['i – VII',[0,1000]],['i – VI',[0,800]],['i – v',[0,700]],['i – VI – VII – i',[0,800,1000,0]]],
-  break:[['i – VI',[0,800]],['i – iv',[0,500]],['i – VII – VI – VII',[0,1000,800,1000]],['Andalusische Kadenz',[0,1000,800,700]],['i – III – VII – iv',[0,300,1000,500]]],
-  minimal:[['i – VI – III – VII',[0,800,300,1000]],['i – iv – VI – v',[0,500,800,700]],['Lamento (i – VII – VI – V)',[0,1000,800,700]],['i – i – VI – VI',[0,0,800,800]],['Folia (i – V – i – VII)',[0,700,0,1000]]],
+  techno:[['i – i – VI – VI (8 Takte)',[0,0,0,0,800,800,1000,1000]],['Orgelpunkt',[0]],['i – VI',[0,800]],['i – VII',[0,1000]],['i – iv',[0,500]],['Orgelpunkt',[0,0]]],
+  electro:[['i – iv – i – VII (8 Takte)',[0,0,500,500,0,0,1000,1000]],['i – iv',[0,500]],['i – VII',[0,1000]],['i – VI',[0,800]],['i – v',[0,700]],['i – VI – VII – i',[0,800,1000,0]]],
+  break:[['Andalusisch doppelt (8 Takte)',[0,1000,800,700,0,1000,800,0]],['i – VI',[0,800]],['i – iv',[0,500]],['i – VII – VI – VII',[0,1000,800,1000]],['Andalusische Kadenz',[0,1000,800,700]],['i – III – VII – iv',[0,300,1000,500]]],
+  minimal:[['Folia (8 Takte)',[0,700,0,1000,300,1000,0,700]],['i – VI – III – VII · i – iv – VI – v (8 Takte)',[0,800,300,1000,0,500,800,700]],['i – VI – III – VII',[0,800,300,1000]],['i – iv – VI – v',[0,500,800,700]],['Lamento (i – VII – VI – V)',[0,1000,800,700]],['i – i – VI – VI',[0,0,800,800]],['Folia (i – V – i – VII)',[0,700,0,1000]]],
 };
 const RN = c => ({ 0:'i', 200:'ii', 300:'III', 400:'III', 500:'iv', 700:'v', 800:'VI', 900:'VI', 1000:'VII', 1100:'VII' })[c] || '?';
 function bassAt(g, i){ const b = g.tracks.bass; if(!b || !b.steps || !b.steps.some(Boolean)) return 0; const N = b.steps.length;
@@ -462,9 +463,9 @@ function chordTones(g, r){   // Akkordtöne (Stufen) über dem Grundton r: Dreik
 function isChordTone(g, d, r){ const n = g.scale.deg.length; return chordTones(g, r).some(x => ((d - x) % n + n) % n === 0); }
 function nearChord(g, d, r, dir = 0){ for(const k of dir > 0 ? [0,1,2,-1,3,-2] : dir < 0 ? [0,-1,-2,1,-3,2] : [0,1,-1,2,-2,3,-3]) if(chordTones(g, r).some(x => (((d + k) - x) % g.scale.deg.length + g.scale.deg.length) % g.scale.deg.length === 0)) return d + k; return d; }
 function nearCons(g, d, bd){ for(const k of [0,1,-1,2,-2,3,-3]) if(CONS.has(ivOf(g, d + k, bd))) return d + k; return d; }
-function progFor(g, style){
+function progFor(g, style, maxLen = 4){
   const L = PROGS[style]; if(!L) return null; const deg = g.scale.deg;
-  const ok = L.map(([nm, ch]) => [nm, ch.map(c => deg.indexOf(c))]).filter(([, ds]) => ds.every(x => x >= 0)); if(!ok.length) return { name:'Orgelpunkt', deg:[0] };
+  const ok = L.filter(([, ch]) => ch.length <= maxLen).map(([nm, ch]) => [nm, ch.map(c => deg.indexOf(c))]).filter(([, ds]) => ds.every(x => x >= 0)); if(!ok.length) return { name:'Orgelpunkt', deg:[0] };
   const [nm, ds] = banditPick(ok.map(o => ['Folge ' + o[0], o]), style)[1]; return { name:nm, deg:ds }; }
 function fitRegister(g, st, lo = 60, hi = 84){   // Lead ins Register C4–C6 legen: ganze Oktaven verschieben, Ausreißer falten
   const n = g.scale.deg.length, ns = st.filter(Boolean); if(!ns.length) return st; const m = x => midiOfDeg(g, x.d, OCT.lead);
@@ -552,20 +553,22 @@ function composeLead(g, opt = {}){
   const form = opt.form || P.form;
   if(B === 1) layMotif(g, st, 0, A);
   else if(form === 'hook'){ for(let b=0;b<B;b++) layMotif(g, st, b, b === B - 1 && B >= 3 ? A.slice(0, Math.max(1, A.length - 1)) : A, 0, b === B - 1 && B >= 3 ? 'zu' : null); }
+  else if(form === 'hook' && B >= 8){ for(let b=0;b<B;b++) layMotif(g, st, b, b === 3 || b === 7 ? A.slice(0, Math.max(1, A.length - 1)) : A, b >= 4 && b % 4 === 1 ? 1 : 0, b === 3 ? 'offen' : b === 7 ? 'zu' : null); }
   else if(form === 'period' || B === 2){ for(let b=0;b<B;b++){ const half = b % 2 === 0; layMotif(g, st, b, A, sh(b), half ? 'offen' : 'zu'); } }
   else {   // Satz: Gedanke – Sequenz – Fortspinnung (Abspaltung) – Schluss
-    for(let b=0;b<B;b++){ const k = b % 4;
-      if(k === 0) layMotif(g, st, b, A, sh(b));
-      else if(k === 1) layMotif(g, st, b, A, sh(b) || (rnd() < 0.5 ? 1 : 0));
+    for(let b=0;b<B;b++){ const k = b % 4, nach = B >= 8 && b >= 4;
+      if(k === 0) layMotif(g, st, b, nach ? A.map((m, i) => i === A.length - 1 ? { ...m, d:m.d + 1 } : m) : A, sh(b));
+      else if(k === 1) layMotif(g, st, b, A, sh(b) || (nach ? -1 : rnd() < 0.5 ? 1 : 0));
       else if(k === 2){ const fr = A.slice(0, Math.max(2, Math.ceil(A.length/2))), w = fr[fr.length - 1].j + fr[fr.length - 1].l, half = sp/2;
         const f2 = fr.map(m => ({ ...m, j:Math.floor(m.j*half/Math.max(half, w)), l:Math.max(1, Math.floor(m.l*half/Math.max(half, w))) }));
         layMotif(g, st, b, [...f2, ...f2.map(m => ({ ...m, j:m.j + half, d:m.d + (rnd() < 0.5 ? 1 : -1) }))], sh(b)); }
-      else { const cad = motifPitches(g, P, motifRhythm(g, P, b), b, A[0].d + 1); layMotif(g, st, b, cad.length > 3 ? cad.slice(0, 3) : cad, 0, 'zu'); } } }
+      else { const cad = motifPitches(g, P, motifRhythm(g, P, b), b, A[0].d + 1); layMotif(g, st, b, cad.length > 3 ? cad.slice(0, 3) : cad, 0, B >= 8 && b < 4 ? 'offen' : 'zu'); } } }
   return harmonizeLead(g, fitRegister(g, st, P.lo, P.hi)); }
 /* ----- Arrangement einer neuen Platte: Folge, Bass, Lead ----- */
 function arrange(g, style){
-  if(!PROGS[style]) return g; const pr = progFor(g, style); if(!pr) return g;
-  const want = Math.min(4, Math.max(g.bars, pr.deg.length)); if(want > g.bars) tileBars(g, want);
+  if(!PROGS[style]) return g; const ll = PREFS().loopLen || 'mix', long = ll === 'lang' || (ll === 'mix' && rnd() < 0.3);   // lange Platten: 8 Takte
+  const pr = progFor(g, style, long ? 8 : 4); if(!pr) return g;
+  const want = long ? 8 : Math.min(4, Math.max(g.bars, pr.deg.length)); if(want > g.bars) tileBars(g, want);
   g.prog = Array.from({ length:g.bars }, (_, b) => pr.deg[b % pr.deg.length]); g.progName = pr.name.replace(/^Folge /, ''); g.tech = { prog:'Folge ' + g.progName };
   try { arrangeDrums(g, style); } catch(e){ console.error(e); }
   const T = g.tracks; if(T.bass.on){ const r = composeBass(g, style); T.bass.steps = r.st; g.tech.bass = 'Bass ' + r.name; }
@@ -682,7 +685,12 @@ function arrangeDrums(g, style){
     st.forEach((x, i) => { if(x && id !== 'kick' && x.v < 0.9) x.v *= rr(0.9, 1.08); });   // etwas Leben in der Dynamik
     T.steps = st; g.tech[id] = 'Groove ' + nameOfId(id) + ': ' + nm; }
   interlock(g);
-  if(g.bars >= 2){ const [tn, f] = banditPick(TURN.map(t => [t[0], t]), style)[1]; if(f(g) && tn !== 'ohne Turnaround') g.tech.turn = tn; } }
+  if(g.bars >= 2){ const [tn, f] = banditPick(TURN.map(t => [t[0], t]), style)[1]; if(f(g) && tn !== 'ohne Turnaround') g.tech.turn = tn; }
+  if(g.bars >= 8){ const sp = g.spb || 16, S = g.tracks.snare, H = g.tracks.hat, K = g.tracks.kick, b4 = 4*sp;
+    if(S.on){ S.steps[b4 - 3] = ST(0.3); S.steps[b4 - 1] = ST(0.42); for(let k=0;k<4;k++) S.steps[8*sp - 4 + k] = ST(0.4 + k*0.17); }   // Takt 4: kleiner Fill · Takt 8: Wirbel
+    else if(K.on) K.steps[8*sp - 2] = ST(0.65);
+    if(H.on) for(let i=b4;i<8*sp;i++) if(!H.steps[i] && i % 2 === 1 && rnd() < 0.3 && !(K.on && K.steps[i])) H.steps[i] = ST(0.28);   // zweite Hälfte: leise 16tel – Spannung steigt
+    g.tech.phrase = '8-Takt-Phrase'; } }
 const nameOfId = id => ({ kick:'Kick', snare:'Snare', hat:'Hats', perc:'Perkussion' })[id] || id;
 
 /* ----- ↻ für Schlagzeug: Techniken der Rhythmuslehre ----- */
@@ -1329,7 +1337,7 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
+const set = { loopLen:'mix', keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
 window.__me2set = set;
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
@@ -1500,7 +1508,7 @@ function chartRows(d, air){
   return charts.map((e, i) => { const mv = e.prev == null ? '<em class="nw">neu</em>' : e.rank < e.prev ? '<em class="up">▲</em>' : e.rank > e.prev ? '<em class="dn">▼</em>' : '<em>–</em>';
     return `<div class="pc ch"><b class="rk">${e.rank}</b>${mv}<div class="pi"><b>#${e.g.id} · ${esc(STYLE_N[e.style] || '')}</b><small>${e.plays}× gespielt · ${Math.round(e.mins || 0)} Min${e.likes ? ' · ' + '♥'.repeat(Math.min(3, e.likes)) : ''}</small></div>
       <div class="pb"><button data-ch="${i}" class="ld" ${air ? 'disabled' : ''}>${air ? '🔒' : 'Laden'}</button><button data-ch="${i}" data-a="imp" ${air ? 'disabled' : ''} title="mit verbesserten Instrumenten laden">✨</button></div></div>`; }).join(''); }
-function openMenu(d, fresh){ d.menuOpen = true; $('pm' + d.id).hidden = false; $('ld' + d.id).classList.add('on'); renderMenu(d, fresh); }
+function openMenu(d, fresh){ d.menuOpen = true; const pm = $('pm' + d.id); pm.hidden = false; $('ld' + d.id).classList.add('on'); renderMenu(d, fresh); pm.scrollTop = 0; requestAnimationFrame(() => { const r = pm.getBoundingClientRect(); if(r.top < 0 || r.bottom > innerHeight) pm.scrollIntoView({ block:'nearest', behavior:'smooth' }); }); }
 function closeMenu(d){ d.menuOpen = false; $('pm' + d.id).hidden = true; $('ld' + d.id).classList.remove('on'); }
 function renderMenu(d, fresh){
   const ref = saalRef(d), genre = d.genre || 'frei', tab = d.menuTab || 'sug';
@@ -1508,12 +1516,12 @@ function renderMenu(d, fresh){
   $('pe' + d.id).hidden = tab === 'mine' || tab === 'ch';
   const tgt = c => { const km = set.keyMode || 'camelot'; if(!ref || km !== 'camelot') return camelot(c).code; return camelot(c, camelotRoot(c, camelot(ref.g), c.scale.root)).code; };
   $('mt' + d.id).innerHTML = `<button data-t="sug" class="${tab === 'sug' ? 'on' : ''}">Vorschläge</button><button data-t="ch" class="${tab === 'ch' ? 'on' : ''}">Charts${charts.length ? ' (' + charts.length + ')' : ''}</button><button data-t="pro" class="${tab === 'pro' ? 'on' : ''}">Profi</button><button data-t="mine" class="${tab === 'mine' ? 'on' : ''}">Meine${mine.length ? ' (' + mine.length + ')' : ''}</button>`;
-  if(tab === 'pro'){ const air = !!(d.sec && playing && inAir(d)); if(fresh || !d.pro || d.proGenre !== genre || (ref ? ref.raw.id : 0) !== d.proRef) proCands(d);
+  if(tab === 'pro'){ const air = !!(d.sec && playing && inAir(d)); if(fresh || !d.pro || d.pro.length < 3 || d.proGenre !== genre || (ref ? ref.raw.id : 0) !== d.proRef) proCands(d);
     const sty = d.pro[0] ? d.pro[0].g.style : ''; $('gn' + d.id).value = genre;
     $('pn' + d.id).innerHTML = `Frisch arrangiert wie vom Profi: Akkordfolge, Ostinato-Bass, Motiv-Lead, Genre-Grooves${ref ? ` – passend zur Saal-Platte <b>#${ref.raw.id}</b>` : ''}${genre !== 'frei' ? ` · ${esc(STYLE_N[genre] || '')}` : sty ? ` · ${esc(STYLE_N[sty] || '')}` : ''}.` + (air ? ` <span class="warn">🔒 Deck ${d.id} läuft im Saal – lade in Deck ${other(d).id}.</span>` : '');
     const bar = (v, c) => `<i style="width:${Math.round(clamp(v, 0, 1)*100)}%;background:${c}"></i>`;
     $('pl' + d.id).innerHTML = d.pro.map((c, i) => { const t = c.g.tech || {}, gv = ['kick','perc','hat'].map(k => t[k]).filter(Boolean).map(x => x.replace(/^Groove [^:]+: /, '')).slice(0, 2).join(' · ');
-      return `<div class="pc"><canvas data-pk="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')} · ${tgt(c.g)} · ⚡${e10(c.eg)}${c.g.progName ? ' · ' + esc(progLabel(c.g)) : ''}</b><small>${esc([t.bass ? t.bass.replace(/^Bass /, 'Bass: ') : '', gv].filter(Boolean).join(' · '))}</small>
+      return `<div class="pc"><canvas data-pk="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')} · ${tgt(c.g)} · ⚡${e10(c.eg)} · ${c.g.bars} T${c.g.progName ? ' · ' + esc(progLabel(c.g)) : ''}</b><small>${esc([t.bass ? t.bass.replace(/^Bass /, 'Bass: ') : '', gv].filter(Boolean).join(' · '))}</small>
         <span class="mb"><em>Passung</em><span>${bar(c.aq, '#7fd6ff')}</span></span><span class="mb"><em>passt</em><span>${bar(c.fit, 'var(--ok)')}</span></span></div>
         <div class="pb"><button data-pp="${i}" class="ld" ${air ? 'disabled' : ''}>${air ? '🔒' : 'Laden'}</button></div></div>`; }).join('');
     $('pl' + d.id).querySelectorAll('canvas[data-pk]').forEach(cv => { const [c, w, hh] = fit(cv); drawPattern(c, d.pro[+cv.dataset.pk].g, 0, 0, w, hh); }); return; }
@@ -1530,7 +1538,7 @@ function renderMenu(d, fresh){
   $('pn' + d.id).innerHTML = (ref ? `Passend zur Saal-Platte <b>#${ref.raw.id}</b> (Energie und Klangfarbe), ` : '') + (genre === 'frei' ? 'nach deinem Geschmack.' : `mit Richtung <b>${esc(STYLE_N[genre])}</b>.`) +
     (air ? ` <span class="warn">🔒 Deck ${d.id} läuft im Saal und ist gesperrt. Lade in Deck ${other(d).id} oder blende Deck ${d.id} erst aus.</span>` : ' Geladen wird ins Vorhören.') + energyTip(d);
   const bar = (v, c) => `<i style="width:${Math.round(clamp(v, 0, 1)*100)}%;background:${c}"></i>`;
-  $('pl' + d.id).innerHTML = d.cands.map((c, i) => `<div class="pc${(d.candSel || 0) === i && d.browsing ? ' hl' : ''}"><canvas data-k="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')} · ${tgt(c.g)} · ⚡${e10(c.eg ?? energyOf(c.g))}</b><small>${esc(tags(c.g).slice(0, 3).join(' · '))}</small>
+  $('pl' + d.id).innerHTML = d.cands.map((c, i) => `<div class="pc${(d.candSel || 0) === i && d.browsing ? ' hl' : ''}"><canvas data-k="${i}"></canvas><div class="pi"><b>#${c.g.id} · ${esc(STYLE_N[c.g.style] || '')} · ${tgt(c.g)} · ⚡${e10(c.eg ?? energyOf(c.g))} · ${c.g.bars} T</b><small>${esc(tags(c.g).slice(0, 3).join(' · '))}</small>
       <span class="mb"><em>Geschmack</em><span>${bar(c.taste, 'var(--gold)')}</span></span><span class="mb"><em>passt</em><span>${bar(c.fit, 'var(--ok)')}</span></span></div>
       <div class="pb"><button data-c="${i}" class="ld" ${air ? 'disabled' : ''}>${air ? '🔒' : 'Laden'}</button><button data-c="${i}" data-a="no" title="gefällt mir nicht – weg damit" aria-label="Vorschlag verwerfen">✕</button></div></div>`).join('');
   $('pl' + d.id).querySelectorAll('canvas').forEach(cv => { const [c, w, hh] = fit(cv); drawPattern(c, d.cands[+cv.dataset.k].g, 0, 0, w, hh); });
@@ -2544,7 +2552,7 @@ function renderDeck(d){
     $(`sp${d.id}`).addEventListener('dblclick', e => { const id = e.target.dataset && e.target.dataset.f; if(id && d.sec){ setVol(d, id, d.sec.rvol[id]); e.target.value = d.sec.rvol[id]; } });
   }
   const cm = s ? camelot(g) : null, os = other(d).sec, rel = s && os ? camelotRel(camelot(os.g), cm) : null, en = s ? e10(energyOf(s.raw)) : 0;
-  $('kk' + d.id).innerHTML = s ? `<span>${Math.round(set.bpm)} BPM</span><span>· ${keyName(g)}</span><span class="cam${rel ? (rel.ok ? ' ok' : ' bad') : ''}" title="Quintenzirkel (Camelot)${rel ? ' – zu Deck ' + other(d).id + ': ' + rel.t : ''}">${cm.code}</span><span class="en" title="Energie der Platte (1–10)">⚡${en}</span><span>· ${esc(STYLE_N[s.raw.style] || 'frei')}</span>${rel && !inAir(d) ? `<small class="rel">${rel.ok ? '✓' : '✗'} ${esc(rel.t)}</small>` : ''}` : '<small>leer – 📀 Platten</small>';
+  $('kk' + d.id).innerHTML = s ? `<span>${Math.round(set.bpm)} BPM</span><span>· ${keyName(g)}</span><span class="cam${rel ? (rel.ok ? ' ok' : ' bad') : ''}" title="Quintenzirkel (Camelot)${rel ? ' – zu Deck ' + other(d).id + ': ' + rel.t : ''}">${cm.code}</span><span class="en" title="Energie der Platte (1–10)">⚡${en}</span><span>· ${esc(STYLE_N[s.raw.style] || 'frei')}</span><span title="Länge der Loop-Phrase">· ${g.bars} ${g.bars === 1 ? 'Takt' : 'Takte'}</span>${rel && !inAir(d) ? `<small class="rel">${rel.ok ? '✓' : '✗'} ${esc(rel.t)}</small>` : ''}` : '<small>leer – 📀 Platten</small>';
   const gv = s && s.raw.tech ? ['kick','perc','hat'].map(k => s.raw.tech[k]).filter(Boolean).map(x => x.replace(/^Groove [^:]+: /, '')).join(' · ') : '';
   $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${gv || tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
   $('bz' + d.id).textContent = d.busy ? 'lädt …' : '';
@@ -3117,6 +3125,8 @@ async function backupSave(){
   if(dl){ try { await dl.save({ filename:name, data:txt }); return true; } catch(e){ try { await dl.save({ filename:name.replace('.json', '.txt'), data:txt }); return true; } catch(e2){ throw e2; } } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type:'application/json' })); a.download = name; a.click(); return true;
 }
+$('sLoop').value = set.loopLen || 'mix'; $('sLoop').onchange = e => { set.loopLen = e.target.value; save(); d0menus(); flash(set.loopLen === 'lang' ? 'Neue Platten bekommen 8-taktige Phrasen.' : set.loopLen === 'kurz' ? 'Neue Platten bleiben bei 1–4 Takten.' : 'Neue Platten: kurz und lang gemischt.'); };
+function d0menus(){ for(const d of decks){ d.pro = null; d.cands = null; if(d.menuOpen) renderMenu(d, true); } }
 $('cStable').checked = set.stable !== false; $('cStable').onchange = e => { set.stable = e.target.checked; save(); flash('Gilt nach dem Neuladen der Seite.'); };
 $('bBackup').onclick = async () => { try { await backupSave(); $('bkSt').textContent = '✓ Sicherung gespeichert (' + charts.length + ' Platten in den Charts, ' + (model.n || 0) + ' Platten ausgewertet).'; } catch(e){ $('bkSt').textContent = 'Nicht gespeichert: ' + (e && e.message || e); } };
 let restorePending = null;
