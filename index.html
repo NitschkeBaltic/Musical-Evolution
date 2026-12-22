@@ -561,6 +561,7 @@ function arrange(g, style){
   if(!PROGS[style]) return g; const pr = progFor(g, style); if(!pr) return g;
   const want = Math.min(4, Math.max(g.bars, pr.deg.length)); if(want > g.bars) tileBars(g, want);
   g.prog = Array.from({ length:g.bars }, (_, b) => pr.deg[b % pr.deg.length]); g.progName = pr.name.replace(/^Folge /, ''); g.tech = { prog:'Folge ' + g.progName };
+  try { arrangeDrums(g, style); } catch(e){ console.error(e); }
   const T = g.tracks; if(T.bass.on){ const r = composeBass(g, style); T.bass.steps = r.st; g.tech.bass = 'Bass ' + r.name; }
   if(T.perc.on && T.perc.p.tuned > 0.5) T.perc.steps.forEach((s, i) => { if(s) s.d = nearChord(g, s.d, chordAt(g, i)); });
   if(T.lead.on) T.lead.steps = composeLead(g);
@@ -633,6 +634,111 @@ function phaseMotif(g, phase){ const T = g.tracks.lead; if(!T || !T.on || !T.ste
   const sp = g.spb || 16;
   if(phase === 'build'){ T.steps = T.steps.map((x, i) => x && (i % sp) < sp/2 ? x : null); if(!T.steps.some(Boolean)) T.steps[0] = ST(0.8, g.scale.deg.length, 4); }
   if(phase === 'down'){ const r = LEAD_T.Augmentation(g, clone(T.steps)); if(r) T.steps = r[0].map(x => x ? { ...x, v:x.v*0.85 } : null); } }
+
+/* ================= Rhythmuslehre: Grooves, Verzahnung, Turnaround =================
+   Je Genre bewährte Grundmuster (Four to the Floor, Backbeat, Offbeat-Hats, Clave, Tresillo, 3 gegen 4 …) als Wiedererkennung,
+   Akzente und Ghost-Notes für Dynamik, Verzahnung (Hats/Perkussion füllen die Lücken von Kick und Snare) und ein Turnaround
+   am Loop-Ende als Überraschung. Zeichen: X Akzent · x normal · g Ghost · o offene Hat · f Flam · r Wirbel · . Pause */
+const DRUM_G = {
+  techno:{ kick:[['Four to the Floor','X...X...X...X...'],['Four mit Pickup','X...X...X...X...X...X...X...X..x'],['Rumpel-Doppel','X...X...X...X.x.']],
+    snare:[['Clap auf 2 und 4','....X.......X...'],['Clap mit Ghost','....X......gX...'],['nur die 4','............X...']],
+    hat:[['Offbeat offen','..o...o...o...o.'],['Offbeat mit 16teln','g.o.g.o.g.o.g.og'],['Galopp','..xg..xg..xg..xg'],['Offbeat geschlossen','..x...x...x...x.']],
+    perc:[['Tresillo 3-3-2','x..x..x.x..x..x.'],['Rim-Synkope','...x..x....x..x.'],['3 gegen 4','x..x..x..x..x..x'],['Clave 3-2','x..x..x...x.x...']] },
+  minimal:{ kick:[['Four to the Floor','X...X...X...X...'],['Four mit leisem Pickup','X...X...X...X...X...X...X...X..g']],
+    snare:[['Clap leise auf 2 und 4','....x.......x...'],['Rim 3-3-2','...g..g...g..g..'],['Clap und Rim','....x..g....x...']],
+    hat:[['Offbeat mit Ghost','g.x.g.x.g.x.g.x.'],['Offbeat offen','..o...o...o...o.'],['Shaker','ggxgggxgggxgggxg']],
+    perc:[['Mikro-Synkope','...x......x..x..'],['3 gegen 4','x..x..x..x..x..x'],['Bossa (Euklid 5/16)','x..x..x...x..x..'],['Tresillo','x..x..x.........']] },
+  electro:{ kick:[['Electro-Kick 1','X......x..X.....'],['Electro-Kick 2','X..x......X.....'],['Electro-Kick 3','X.....x...X..x..'],['Electro-Kick 4','X......X..X....x']],
+    snare:[['Backbeat','....X.......X...'],['Backbeat mit Flam','....X.......f...'],['Backbeat mit Nachschlag','....X.......X..g']],
+    hat:[['808-Sechzehntel','xgxgxgxgxgxgxgxg'],['Achtel','x.x.x.x.x.x.x.x.'],['Achtel mit offener','x.x.x.o.x.x.x.o.']],
+    perc:[['Cowbell','..x..x....x..x..'],['Clave 2-3','..x.x...x..x..x.'],['Tresillo','x..x..x.........']] },
+  break:{ kick:[['Break-Kick 1','X.........x.....X.x.......x.....'],['Break-Kick 2','X......x..X.....X.........x..x..'],['Break-Kick 3','X.x.......X.....x.x.......X.....']],
+    snare:[['Backbeat mit Ghosts','....X..g.g..X..g....X..g.g..X...'],['verschleppter Backbeat','....X.......X..g....X...g...X.g.'],['Backbeat mit Wirbel','....X.......X.......X.......X.rr']],
+    hat:[['Achtel','x.x.x.x.x.x.x.x.'],['Sechzehntel','xgxgxgxgxgxgxgxg'],['Achtel, offen auf 4+','x.x.x.x.x.x.x.o.']],
+    perc:[['Tamburin offbeat','..x...x...x...x.'],['Shaker','gxgxgxgxgxgxgxgx'],['Clave 3-2','x..x..x...x.x...']] },
+};
+const DV = { X:1, x:0.8, g:0.32, o:0.8, f:0.95, r:0.7 };
+function patSteps(pat, N, sp = 16){ const P = pat.length, st = Array(N).fill(null);
+  for(let i=0;i<N;i++){ const ch = pat[i % P]; if(ch === '.' || ch == null) continue; const s = ST(DV[ch] ?? 0.8, 0, ch === 'o' ? 2 : 1); if(ch === 'f') s.r = 2; if(ch === 'r') s.r = 3; st[i] = s; } return st; }
+function interlock(g){   // Hats und Perkussion weichen Kick und Snare aus, wo es sonst nur matscht
+  const K = g.tracks.kick, S = g.tracks.snare, busy = i => (K.on && K.steps[i]) || (S.on && S.steps[i] && S.steps[i].v > 0.5);
+  for(const id of ['perc','hat']){ const T = g.tracks[id]; if(!T.on) continue; const N = T.steps.length;
+    T.steps.forEach((x, i) => { if(!x || !busy(i) || x.v > 0.6) return;   /* betonte Schläge (Clave, Tresillo) bleiben, wo sie hingehören */ const j = (i + 1) % N; if(!T.steps[j] && !busy(j)) T.steps[j] = x; T.steps[i] = null; }); } }
+const TURN = [['Turnaround: Snare-Ghosts', g => { const S = g.tracks.snare; if(!S.on) return false; const N = S.steps.length; S.steps[N - 3] = ST(0.3); S.steps[N - 1] = ST(0.45); return true; }],
+  ['Turnaround: offene Hat', g => { const H = g.tracks.hat; if(!H.on) return false; const N = H.steps.length; H.steps[N - 2] = ST(0.85, 0, 2); H.steps[N - 1] = null; return true; }],
+  ['Turnaround: Kick-Pickup', g => { const K = g.tracks.kick; if(!K.on) return false; K.steps[K.steps.length - 2] = ST(0.6); return true; }],
+  ['ohne Turnaround', () => true]];
+function arrangeDrums(g, style){
+  const L = DRUM_G[style]; if(!L) return; const sp = g.spb || 16, N = g.bars*sp; g.tech ||= {};
+  for(const id of ['kick','snare','hat','perc']){ const T = g.tracks[id]; if(!T.on || !L[id]) continue;
+    const [nm, pat] = banditPick(L[id].map(x => ['Groove ' + nameOfId(id) + ': ' + x[0], x]), style)[1];
+    const st = patSteps(pat, N, sp); if(id === 'perc' && T.p.tuned > 0.5){ const old = T.steps.find(Boolean); st.forEach((x, i) => { if(x) x.d = g.prog ? nearChord(g, old ? old.d : 0, chordAt(g, i)) : (old ? old.d : 0); }); }
+    st.forEach((x, i) => { if(x && id !== 'kick' && x.v < 0.9) x.v *= rr(0.9, 1.08); });   // etwas Leben in der Dynamik
+    T.steps = st; g.tech[id] = 'Groove ' + nameOfId(id) + ': ' + nm; }
+  interlock(g);
+  if(g.bars >= 2){ const [tn, f] = banditPick(TURN.map(t => [t[0], t]), style)[1]; if(f(g) && tn !== 'ohne Turnaround') g.tech.turn = tn; } }
+const nameOfId = id => ({ kick:'Kick', snare:'Snare', hat:'Hats', perc:'Perkussion' })[id] || id;
+
+/* ----- ↻ für Schlagzeug: Techniken der Rhythmuslehre ----- */
+const EUK = [[3,8,'Tresillo (Euklid 3/8)'],[5,8,'Cinquillo (Euklid 5/8)'],[5,16,'Bossa (Euklid 5/16)'],[7,16,'Euklid 7/16 (Samba-Gefühl)'],[9,16,'Euklid 9/16'],[3,16,'Euklid 3/16 (sparsam)']];
+const CLAVE = [['Son-Clave 3-2',[0,3,6,10,12]],['Rumba-Clave 3-2',[0,3,7,10,12]],['Son-Clave 2-3',[2,4,8,11,14]]];
+function kickHits(g){ const K = g.tracks.kick; return K && K.on ? K.steps : []; }
+function bestRot(g, base, N){ const k = kickHits(g); let best = 0, bs = 1e9; for(let r=0;r<16;r++){ let c = 0; for(let i=0;i<N;i++) if(base[(i + r) % base.length] && k[i]) c++; if(c < bs){ bs = c; best = r; } } return best; }
+const DRUM_T = {
+  'Ghost-Notes':(g, st, id) => { const N = st.length, k = kickHits(g); let c = 0; const pos = id === 'snare' ? [7, 9, 15, 3, 10] : [1, 3, 5, 7, 9, 11, 13, 15];
+    for(let b=0;b<N/16;b++) for(const p of pos.sort(() => rnd() - 0.5).slice(0, id === 'snare' ? 2 : 3)){ const i = b*16 + p; if(i < N && !st[i] && !(k[i])){ st[i] = ST(rr(0.24,0.38), st.find(Boolean) ? st.find(Boolean).d : 0, 1); c++; } }
+    return c ? [st, 'Ghost-Notes – leise Zwischenschläge für Groove'] : null; },
+  'Turnaround':(g, st, id) => { const N = st.length, b0 = N - 4;
+    if(id === 'snare') for(let k=0;k<4;k++) st[b0 + k] = ST(0.35 + k*0.18, 0, 1);
+    else if(id === 'hat'){ st[N - 2] = ST(0.85, 0, 2); st[N - 1] = null; st[N - 3] = ST(0.5); }
+    else if(id === 'kick'){ st[N - 2] = ST(0.65); st[N - 3] = null; }
+    else { const d0 = (st.find(Boolean) || { d:0 }).d; st[b0] = ST(0.7, d0, 1); st[b0 + 1] = ST(0.6, d0 + 1, 1); st[b0 + 3] = ST(0.85, d0 + 2, 1); }
+    return [st, 'Turnaround am Loop-Ende – führt in die nächste Runde']; },
+  'Akzentverschiebung':(g, st) => { const k = pick([1, 2, 3]); let c = 0; st.forEach((x, i) => { if(x){ x.v = i % 4 === k ? Math.min(1, x.v + 0.3) : Math.max(0.3, x.v*0.7); c++; } }); return c ? [st, `Akzente auf die ${['','zweite','dritte','vierte'][k]} Sechzehntel verschoben`] : null; },
+  'Offen/Geschlossen':(g, st) => { const anyOpen = st.some(x => x && x.l > 1); st.forEach((x, i) => { if(!x) return; if(anyOpen) x.l = 1; else if(i % 4 === 2) x.l = 2; }); if(!anyOpen) for(let i=2;i<st.length;i+=4) if(!st[i]) st[i] = ST(0.8, 0, 2);
+    return [st, anyOpen ? 'Hats geschlossen – trockener' : 'offene Hats auf den Offbeats – mehr Luft und Schwung']; },
+  'Flam & Wirbel':(g, st) => { let c = 0; st.forEach((x, i) => { if(x && x.v > 0.7){ x.r = (i === st.length - 4 || rnd() < 0.3) ? 3 : 2; c++; } }); return c ? [st, 'Flams und Wirbel auf den Backbeats'] : null; },
+  'Pickup':(g, st) => { const N = st.length, i = pick([N - 1, N - 2, 7, 15].filter(x => x < N)); if(st[i]) return null; st[i] = ST(0.6); return [st, 'Pickup – Auftakt-Kick vor der Eins']; },
+  'Euklid':(g, st, id) => { const [k, n, nm] = pick(EUK), N = st.length, base = Array.from({ length:n }, (_, i) => ((i*k) % n) < k), r = id === 'perc' ? bestRot(g, base, N) : rint(n), d0 = (st.find(Boolean) || { d:0 }).d;
+    const o = Array.from({ length:N }, (_, i) => base[(i + r) % n] ? ST(i % 4 === 0 ? 0.85 : rr(0.55,0.75), d0, 1) : null); return [o, nm]; },
+  'Clave':(g, st) => { const [nm, pos] = pick(CLAVE), N = st.length, d0 = (st.find(Boolean) || { d:0 }).d, o = Array(N).fill(null);
+    for(let b=0;b<N/16;b++) for(const p of pos) o[b*16 + p] = ST(rr(0.7,0.9), d0, 1); return [o, nm + ' – das Herz vieler Latin-Grooves']; },
+  'Polyrhythmus 3 gegen 4':(g, st) => { const N = st.length, d0 = (st.find(Boolean) || { d:0 }).d, o = Array.from({ length:N }, (_, i) => i % 3 === 0 ? ST(i % 12 === 0 ? 0.85 : 0.65, d0, 1) : null); return [o, 'Polyrhythmus 3 gegen 4 – punktierte Achtel gegen den Takt']; },
+  'Verzahnung':(g, st) => { const k = kickHits(g), S = g.tracks.snare, N = st.length; let c = 0; const busy = i => k[i] || (S.on && S.steps[i] && S.steps[i].v > 0.5);
+    st.forEach((x, i) => { if(x && busy(i)){ const j = (i + 1) % N; if(!st[j] && !busy(j)){ st[j] = x; c++; } st[i] = null; } }); return c || st.some(Boolean) ? [st, 'verzahnt – spielt in die Lücken von Kick und Snare'] : null; },
+  'Synkope':(g, st, id) => { const N = st.length; let c = 0; for(let b=0;b<N/16;b++){ const i = b*16 + 8; if(st[i] && !(id === 'kick' && (g.style === 'techno' || g.style === 'minimal'))){ st[i + pick([-1, 2])] = st[i]; st[i] = null; c++; } }
+    if(id === 'kick' && !c){ const i = N - 2; if(!st[i]){ st[i] = ST(0.7); c++; } } return c ? [st, 'Synkope – der Schlag kommt früher oder später als erwartet'] : null; },
+  'Pause mit Einsatz':(g, st) => { const N = st.length, d0 = (st.find(Boolean) || { d:0 }).d, o = Array(N).fill(null); o[N - 3] = ST(0.55, d0, 1); o[N - 2] = ST(0.7, d0, 1); o[N - 1] = ST(0.85, d0, 1); return [o, 'Pause mit Einsatz – Stille, dann ein Auftakt'] },
+  'Neues Grundmuster':(g, st, id) => { const L = DRUM_G[g.style]; if(!L || !L[id]) return null; const cur = (g.tech || {})[id], opts = L[id].filter(x => cur !== 'Groove ' + nameOfId(id) + ': ' + x[0]); if(!opts.length) return null;
+    const [nm, pat] = pick(opts), o = patSteps(pat, st.length), d0 = (st.find(Boolean) || { d:0 }).d; o.forEach(x => { if(x) x.d = d0; }); return [o, 'neues Grundmuster: ' + nm]; },
+  'Halbes-Tempo-Gefühl':(g, st, id) => { const N = st.length, o = Array(N).fill(null); for(let b=0;b<N/16;b++){ if(id === 'snare') o[b*16 + 8] = ST(1); else if(id === 'kick'){ o[b*16] = ST(1); o[b*16 + 10] = ST(0.8); } else for(const p of [0, 8]) o[b*16 + p] = ST(0.8, 0, id === 'hat' ? 2 : 1); }
+    return [o, 'Halftime – halbes Tempo-Gefühl, Spannung raus']; },
+  'Doppeltes-Tempo-Gefühl':(g, st, id) => { const N = st.length, o = Array(N).fill(null); for(let i=0;i<N;i++){ if(id === 'snare' && i % 8 === 4) o[i] = ST(0.95); if(id === 'hat' && i % 2 === 0) o[i] = ST(i % 4 === 2 ? 0.85 : 0.55); }
+    return [o, 'Doubletime – doppeltes Tempo-Gefühl, Energie rauf']; },
+};
+const DRUM_FOR = { kick:['Turnaround','Pickup','Synkope','Neues Grundmuster','Halbes-Tempo-Gefühl'], snare:['Ghost-Notes','Turnaround','Flam & Wirbel','Clave','Neues Grundmuster','Halbes-Tempo-Gefühl','Doppeltes-Tempo-Gefühl'],
+  hat:['Ghost-Notes','Turnaround','Akzentverschiebung','Offen/Geschlossen','Euklid','Polyrhythmus 3 gegen 4','Verzahnung','Pause mit Einsatz','Neues Grundmuster','Doppeltes-Tempo-Gefühl'],
+  perc:['Ghost-Notes','Turnaround','Akzentverschiebung','Euklid','Clave','Polyrhythmus 3 gegen 4','Verzahnung','Synkope','Pause mit Einsatz','Neues Grundmuster'] };
+const DRUM_TIER = [['Ghost-Notes','Turnaround','Akzentverschiebung','Offen/Geschlossen','Flam & Wirbel','Pickup'], ['Euklid','Clave','Polyrhythmus 3 gegen 4','Verzahnung','Synkope','Pause mit Einsatz'], ['Neues Grundmuster','Halbes-Tempo-Gefühl','Doppeltes-Tempo-Gefühl']];
+function drumNeeds(g, id){   // was der Groove gerade braucht – aus dem, was zu hören ist
+  const T = g.tracks[id], st = T.steps || [], N = Math.max(1, st.length), ns = st.filter(Boolean), dens = ns.length/N, k = kickHits(g), S = g.tracks.snare;
+  const coll = ns.length ? st.filter((x, i) => x && ((k[i]) || (S.on && S.steps[i] && S.steps[i].v > 0.5 && id !== 'snare'))).length/ns.length : 0;
+  const vs = ns.map(x => x.v), vSpread = vs.length ? Math.max(...vs) - Math.min(...vs) : 0, ghosts = vs.filter(v => v < 0.45).length, lastBeat = st.slice(-4).filter(Boolean).length, firstBeat = st.slice(0, 4).filter(Boolean).length;
+  return { 'Ghost-Notes':ghosts ? -0.2 : 0.35, 'Verzahnung':coll*1.2, 'Akzentverschiebung':vSpread < 0.25 ? 0.4 : 0, 'Turnaround':lastBeat === firstBeat ? 0.3 : -0.1, 'Pause mit Einsatz':dens > 0.4 ? 0.3 : -0.2,
+    'Euklid':dens > 0.5 || dens < 0.1 ? 0.2 : 0, 'Offen/Geschlossen':0.1, 'Polyrhythmus 3 gegen 4':id === 'perc' ? 0.15 : 0, 'Doppeltes-Tempo-Gefühl':dens < 0.15 ? 0.25 : -0.2, 'Halbes-Tempo-Gefühl':dens > 0.4 ? 0.1 : -0.1 }; }
+function drumVariant(s, id, dist){
+  const g = s.g, style = g.style || (s.raw && s.raw.style) || '_', t = dist <= 2 ? [0] : dist <= 4 ? [0, 1] : [1, 2], need = drumNeeds(g, id);
+  let names = [...new Set(t.flatMap(k => DRUM_TIER[k]))].filter(n => DRUM_FOR[id].includes(n));
+  if(id === 'kick' && (style === 'techno' || style === 'minimal')) names = names.filter(n => n !== 'Halbes-Tempo-Gefühl');
+  for(let tries=0; tries<6 && names.length; tries++){
+    let nm = names[0], bs = -1e9; for(const n of names){ const sc = techScore(style, n) + 0.6*(need[n] || 0); if(sc > bs){ bs = sc; nm = n; } }
+    const r = DRUM_T[nm](g, clone(g.tracks[id].steps), id);
+    if(r && r[0] && r[0].some(Boolean)){ let st = r[0];
+      if(id === 'kick' && (style === 'techno' || style === 'minimal')) st.forEach((x, i) => { if(i % 4 === 0 && !x) st[i] = ST(1); });   // Four to the Floor bleibt
+      if(id === 'perc' && g.tracks.perc.p.tuned > 0.5 && g.prog) st.forEach((x, i) => { if(x) x.d = nearChord(g, x.d, chordAt(g, i)); });
+      return { steps:st, tech:nm, label:r[1] }; }
+    names.splice(names.indexOf(nm), 1); }
+  return null; }
 
 function fillTrack(g, id){   // Muster für eine neu eingeschaltete Spur
   const N = g.bars*g.spb, s = Array(N).fill(null), e = euc(2 + rint(6), g.spb, rint(g.spb));
@@ -1449,6 +1555,8 @@ function varyPart(s, id, dist, mode = 'lauf'){
   const g = s.g, tr = g.tracks[id], N = g.bars*g.spb, n = g.scale.deg.length, q = g.spb/4, mel = MEL_ID(id) || (id === 'perc' && tr.p.tuned > 0.5);
   if((id === 'lead' || id === 'bass') && mode !== 'klang'){ let tv = null; try { tv = techVariant(s, id, dist); } catch(e){ console.error(e); }
     if(tv) return { steps:tv.steps, p:mode !== 'lauf' ? varyKlang(s, id, clone(tr.p), dist) : clone(tr.p), tech:tv.tech, label:tv.label }; }
+  if(DRUM.includes(id) && mode !== 'klang'){ let tv = null; try { tv = drumVariant(s, id, dist); } catch(e){ console.error(e); }
+    if(tv) return { steps:tv.steps, p:mode !== 'lauf' ? varyKlang(s, id, clone(tr.p), dist) : clone(tr.p), tech:tv.tech, label:tv.label }; }
   let st = clone(tr.steps), p = clone(tr.p);
   if(dist >= 5 && rnd() < 0.55){ const dn = genome(s.raw.style && STYLE_N[s.raw.style] ? s.raw.style : 'techno'), dt = dn.tracks[id];   // ganz neue Stimme im Stil der Platte
     const src = dt.on && dt.steps.some(Boolean) ? dt.steps : fillTrack(dn, id); st = Array.from({ length:N }, (_, i) => { const x = src[(Math.floor(i/g.spb)*dn.spb + i % g.spb) % src.length]; return x ? clone(x) : null; });
@@ -2253,7 +2361,8 @@ function renderDeck(d){
     $(`sp${d.id}`).addEventListener('dblclick', e => { const id = e.target.dataset && e.target.dataset.f; if(id && d.sec){ setVol(d, id, d.sec.rvol[id]); e.target.value = d.sec.rvol[id]; } });
   }
   $('kk' + d.id).innerHTML = s ? `<span>${Math.round(set.bpm)} BPM</span><span>· ${keyName(g)}</span><span>· ${esc(STYLE_N[s.raw.style] || 'frei')}</span>` : '<small>leer – 📀 Platten</small>';
-  $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
+  const gv = s && s.raw.tech ? ['kick','perc','hat'].map(k => s.raw.tech[k]).filter(Boolean).map(x => x.replace(/^Groove [^:]+: /, '')).join(' · ') : '';
+  $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${gv || tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
   $('bz' + d.id).textContent = d.busy ? 'lädt …' : '';
   $('en' + d.id).innerHTML = Object.entries(PH).map(([k, p]) => `<button data-p="${k}" class="${d.phase === k ? 'on' : ''}" style="border-bottom:3px solid ${PH_COL[k]}">${p.n}</button>`).join('') + `<button data-lp="1" class="lp${d.song && d.song.loop ? ' on' : ''}" title="Teil in Schleife halten (Taste L)">🔁 Loop</button>`; renderSong(d);
   $('vm' + d.id).innerHTML = `<span>↻ ändert</span>` + [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
