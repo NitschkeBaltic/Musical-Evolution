@@ -130,7 +130,7 @@ body.fs header h1,body.fs .wrap,body.fs #bIamHp{display:none!important}body.fs h
 <header>
   <h1>Musical Evolution 2 · Live</h1>
   <div class="top">
-    <div class="seg viewseg" id="viewSeg" role="group" aria-label="Ansicht"><button data-view="play">🎧 Auflegen</button><button data-view="shop">🛠 Werkstatt</button></div>
+    <div class="seg viewseg" id="viewSeg" role="group" aria-label="Ansicht"><button data-view="play">🎧 Auflegen</button><button data-view="labor">🧪 Labor</button></div>
     <button id="bFull" title="Vollbild (Taste F)">⛶ Vollbild</button>
     <button id="bIamHp" title="Dieses Gerät als Kopfhörer nutzen">🎧 Ich bin das Handy</button>
   </div>
@@ -173,6 +173,26 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
 #bRec{min-height:40px;padding:0 10px;font-size:13px}#bRec.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:recp 1.6s infinite}@keyframes recp{50%{opacity:.75}}
 .setc{display:flex;align-items:center;gap:8px}.setc canvas{flex:1;height:34px;background:#1d1d22;border-radius:6px;min-width:80px}.setc span{font-size:11px;color:#a9a6a0;white-space:nowrap}
 .pme{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;color:#a9a6a0;margin-bottom:6px}.pme button{min-height:30px;padding:0 9px;font-size:12px}.pme button.on{background:var(--deckink);color:#222;border-color:var(--deckink)}.pme small{margin-left:auto}
+body.vlab .pult{display:none}body:not(.vlab) .wrap.vl{display:none}
+.kan{display:grid;grid-template-columns:52px 46px minmax(0,1fr) 78px;gap:4px 8px;align-items:center;background:#24242a;border-radius:10px;padding:8px 10px;font-size:13px}
+.kan .kl2{color:#cfccc6;font-weight:600}.kan .sm3{font-size:11px;color:#8d8a85;font-weight:400}.kan output{font-size:12px;color:#a9a6a0;text-align:right}.kan output.on{color:#7fd6ff;font-weight:700}
+.kan .kill{min-height:36px;padding:0;font-size:13px;font-weight:700}.kan .kill.on{background:#c0392b;border-color:#c0392b;color:#fff}
+.kan input[type=range],.ip input[type=range],.mx .tpr input[type=range],.mx .echo input[type=range],.mx .xf input[type=range]{-webkit-appearance:none;appearance:none;height:36px;background:transparent;width:100%;margin:0}
+.kan input[type=range]::-webkit-slider-runnable-track,.ip input[type=range]::-webkit-slider-runnable-track,.mx .tpr input::-webkit-slider-runnable-track,.mx .echo input::-webkit-slider-runnable-track,.mx .xf input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#3a3a42}
+.kan input.bi::-webkit-slider-runnable-track{background:linear-gradient(90deg,#3a3a42 calc(50% - 1px),#8d8a85 calc(50% - 1px),#8d8a85 calc(50% + 1px),#3a3a42 calc(50% + 1px))}
+.kan input[type=range]::-webkit-slider-thumb,.ip input[type=range]::-webkit-slider-thumb,.mx .tpr input::-webkit-slider-thumb,.mx .echo input::-webkit-slider-thumb,.mx .xf input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--deckink,#e8b931);border:3px solid #141418;box-shadow:0 1px 5px #000a}
+.kan input[type=range]::-moz-range-track,.ip input[type=range]::-moz-range-track,.mx .tpr input::-moz-range-track,.mx .echo input::-moz-range-track,.mx .xf input::-moz-range-track{height:8px;border-radius:4px;background:#3a3a42}
+.kan input[type=range]::-moz-range-thumb,.ip input[type=range]::-moz-range-thumb,.mx .tpr input::-moz-range-thumb,.mx .echo input::-moz-range-thumb,.mx .xf input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--deckink,#e8b931);border:3px solid #141418}
+.kan input.flt::-webkit-slider-runnable-track{background:linear-gradient(90deg,#3a6cff88,#3a3a42 45%,#8d8a85 calc(50% - 1px),#8d8a85 calc(50% + 1px),#3a3a42 55%,#ff7a3a88)}
+.ip{display:flex!important;flex-direction:column;gap:6px}.ip .iph{order:0;display:flex;align-items:center;gap:8px}.ip .iph .adn{flex:1;font-size:12px;color:#a9a6a0}.ip .iph button{min-height:34px;font-size:12px;padding:0 10px}.ip .iph button.on{background:var(--gold);border-color:var(--gold);color:#222}
+.ipr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0;border-top:1px solid #2a2a31}.ipr[hidden]{display:none}
+.ipr .il{font-size:12px;font-weight:700;color:#cfccc6;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.ipr .il .sm{min-height:28px;font-size:11px;padding:0 8px;font-weight:400}
+.ipr .kl,.ipr .vm{display:flex;flex-wrap:wrap;gap:4px}.ipr .vm button{min-height:34px;padding:0 12px;font-size:12px}.ipr .vm button.on{background:var(--deckink);color:#222;border-color:var(--deckink)}
+.ipr .rm{display:flex;align-items:center;gap:8px}.ipr .rm input{flex:1}
+.ubars{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 40px;gap:4px 10px;align-items:center;font-size:12px;margin:6px 0}.ubars i{height:10px;border-radius:5px;background:var(--gold)}
+.card.dark{background:var(--deck);color:var(--deckink);border:none;border-radius:16px}.card.dark .sub,.card.dark .sm2,.card.dark p{color:#a9a6a0}.card.dark summary,.card.dark h2{color:#f0ede6}
+.card.dark button,.card.dark select{background:#2c2c33;color:#e8e5de;border-color:#3a3a42}.card.dark button.on{background:var(--gold);color:#222;border-color:var(--gold)}.card.dark input[type=range]{accent-color:var(--gold)}
+.card.dark table,.card.dark td,.card.dark th{border-color:#3a3a42}.card.dark kbd{background:#2c2c33;color:#e8e5de}
 .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.btns .tn{background:#1f3a4a;border-color:#2f5d75}.btns button{min-height:46px;font-weight:700}
 .btns .lk.flash{background:var(--ok);border-color:var(--ok)}.btns .no.flash{background:var(--acc);border-color:var(--acc)}
 .seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{min-height:36px;padding:0 9px;font-size:13px}
@@ -235,22 +255,6 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
       <label class="tpr">🔊 Saal <input id="iVol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Saal-Lautstärke"><output id="oVol" class="mono">80 %</output></label>
       <div class="mm"><div class="meter"><i id="mtM"></i></div><span id="limT">Limiter</span></div>
     </div>
-    <div class="hpx" id="hpx">
-      <div class="hph"><span>🎧 Handy</span><b id="hpLed" class="led">nicht verbunden</b><button id="bHpCon" class="sm" aria-label="Kopfhörer-Einstellungen">⚙</button></div>
-      <p class="hpnow" id="hpNow"></p>
-      <label class="tpr">🎧 Lautstärke <input id="iHpVol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Kopfhörer-Lautstärke"><output id="oHpVol" class="mono">90 %</output></label>
-      <div id="hpp" class="hpcon" hidden>
-        <label><input type="checkbox" id="cHpAuto"> Kopfhörer nach dem Übergang automatisch umschalten (sonst nur ein Hinweis)</label>
-        <p id="hpSt" class="hpst"></p>
-        <ol id="hpSteps"></ol>
-        <div id="hpCode" class="hpcode" hidden></div>
-        <label class="lat">Bluetooth-Verzögerung <input id="iLat" type="range" min="0" max="500" step="5" value="180" aria-label="Bluetooth-Verzögerung im Kopfhörer"><output id="oLat" class="mono">180 ms</output></label>
-        <p class="sm2">Klingt der Kopfhörer später als der Saal: höher stellen, früher: niedriger (meist 150–250 ms).</p>
-        <p class="sm2">Bist du gerade am <b>Handy</b>? <button id="bCueDev">🎧 Dieses Gerät ist der Kopfhörer</button></p>
-      </div>
-    </div>
-    <div class="eqg" id="eqg"></div>
-    <div class="eqg" id="flg"></div>
     <div class="chf"><div><div class="meter"><i id="mtA"></i></div><input id="faA" type="range" min="0" max="1" step="0.01" value="1" aria-label="Kanalfader A"></div><div><input id="faB" type="range" min="0" max="1" step="0.01" value="1" aria-label="Kanalfader B"><div class="meter"><i id="mtB"></i></div></div></div>
     <div class="hpsel"><span>🎧 Im Ohr</span><div class="hpsrc" role="group" aria-label="Was im Kopfhörer zu hören ist"><button id="cueA">Deck A</button><button id="hpSaal">Saal</button><button id="cueB">Deck B</button></div><button id="hpMute" class="hpm" title="Kopfhörer stumm / wieder an (Taste H)">🔇 Ohr stumm</button></div>
     <div class="xf"><b>A</b><input id="iXf" type="range" min="0" max="1" step="0.005" value="0" aria-label="Crossfader"><b>B</b></div>
@@ -266,6 +270,20 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
       <div class="opts"><div class="seg" id="trBtns"></div></div>
       <div class="opts"><label><input type="checkbox" id="cPhrase"> Übergang auf der Phrase (16 Takte)</label><label><input type="checkbox" id="cQuant"> Sprünge im 4er-Takt</label><label><input type="checkbox" id="cSwap"> Bass-Tausch</label><label>Tonart <select id="sKey"><option value="camelot">passend (Quintenzirkel)</option><option value="gleich">gleicher Grundton</option><option value="frei">frei</option></select></label></div>
     </details>
+    <div class="hpx" id="hpx">
+      <div class="hph"><span>🎧 Handy</span><b id="hpLed" class="led">nicht verbunden</b><button id="bHpCon" class="sm" aria-label="Kopfhörer-Einstellungen">⚙</button></div>
+      <p class="hpnow" id="hpNow"></p>
+      <label class="tpr">🎧 Lautstärke <input id="iHpVol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Kopfhörer-Lautstärke"><output id="oHpVol" class="mono">90 %</output></label>
+      <div id="hpp" class="hpcon" hidden>
+        <label><input type="checkbox" id="cHpAuto"> Kopfhörer nach dem Übergang automatisch umschalten (sonst nur ein Hinweis)</label>
+        <p id="hpSt" class="hpst"></p>
+        <ol id="hpSteps"></ol>
+        <div id="hpCode" class="hpcode" hidden></div>
+        <label class="lat">Bluetooth-Verzögerung <input id="iLat" type="range" min="0" max="500" step="5" value="180" aria-label="Bluetooth-Verzögerung im Kopfhörer"><output id="oLat" class="mono">180 ms</output></label>
+        <p class="sm2">Klingt der Kopfhörer später als der Saal: höher stellen, früher: niedriger (meist 150–250 ms).</p>
+        <p class="sm2">Bist du gerade am <b>Handy</b>? <button id="bCueDev">🎧 Dieses Gerät ist der Kopfhörer</button></p>
+      </div>
+    </div>
   </div>
   <div class="dk" id="dkB"></div>
 </section>
@@ -300,36 +318,9 @@ body.cuemode .cuev{display:flex}body.cuemode #chg{display:none!important}body.cu
 details summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 details p{font-size:14px;max-width:72ch}
 </style>
-<section class="wrap" style="margin-top:12px">
-  <div class="card">
-    <h2>Verlauf</h2>
-    <p class="sub" style="margin-top:-6px">Jedes Kästchen ein gespielter Loop: grün gefiel, rot weg, ♥ geliked. Neue Platten wählst du in jedem Deck unter „📀 Platten“.</p>
-    <div class="hist" id="hist"></div>
-  </div>
-</section>
-<div class="wrap" style="margin:12px 0 0">
-  <details class="card midi" id="midiCard">
-    <summary>🎹 MIDI-Controller (MiniLab 3)</summary>
-    <div class="row"><button id="bMidi">🎹 MiniLab verbinden</button><span id="midiSt" class="sub"></span></div>
-    <div class="mlhelp">
-      <p><b>Regler 1–4</b> (obere Reihe): Attack, Decay, Sustain, Release von <b>Deck A</b> · <b>Regler 5–8</b>: dasselbe für <b>Deck B</b> – jeweils für das gewählte Instrument.</p>
-      <p><b>Pads Bank A</b>: 1–4 Deck A Kick, Snare, Hats, Perk · 5–8 Deck B dieselben. <b>Bank B</b> (Shift + Pad 2): 1 Bass A, 2 Lead A, 3 ↻ Variante A, 4 ↶ zurück A · 5 Bass B, 6 Lead B, 7 ↻ B, 8 ↶ B. <b>Einmal tippen = wählen</b> (die Regler 1–4 bzw. 5–8 steuern dann dieses Instrument), <b>zweimal schnell = stumm/an</b> (fehlende werden dazugeholt).</p>
-      <p><b>Fader</b>: 1 Übergang (unten Deck A, Mitte, oben Deck B) · 2 Delay · 3 Hall · 4 Saal-Lautstärke. Delay und Hall wirken dort, wo „Effekte auf“ im Mixer steht. Steht ein Fader woanders als am Bildschirm, greift er erst, wenn du ihn einmal über die Bildschirm-Stellung schiebst (kein Sprung im Saal).</p>
-      <p><b>Strips</b>: Mod-Strip = Lautstärke des gewählten Instruments · Pitch-Strip = Filter (unten Tiefpass, oben Hochpass, federt zurück). Beide wirken auf das Deck mit dem 🎹 – das zuletzt per Pad, Regler oder Klick bediente.</p>
-      <p><b>Aktionen</b> (unten in der Liste, frei belegbar per „lernen“): Hauptregler drehen = Plattenvorschläge blättern, drücken = laden · ↻-Modus Lauf/Klang/beides · ⛓ Halten · Teil vor/zurück · Übergang · ♥ · Tastatur-Instrument · 🔁 Loop · <b>Filter-Regler</b> (bleibt stehen, anders als der Pitch-Strip) · Resonanz. Belegen kannst du jeden freien Knopf, den Hauptregler oder auch einzelne Tasten ganz oben auf der Tastatur.</p>
-      <p>Die Voreinstellung passt zum ARTURIA-Modus des MiniLab (Shift + Pad 3, bis im Display „Arturia“ steht). Andere Belegung: „lernen“ tippen und den Regler oder Fader bewegen.</p>
-    </div>
-    <div class="kb" id="kbBox">
-      <b>🎹 Tastatur</b>
-      <div class="seg" id="kbMode"></div>
-      <button id="bKbRec">⏺ Loop einspielen</button>
-      <p id="kbSt" class="sub"></p>
-    </div>
-    <div id="midiMap" class="midimap"></div>
-  </details>
-</div>
-<div class="wrap" style="margin:12px 0 40px">
-  <details class="card lab">
+<div class="wrap vl" style="margin:12px 0 0">
+  <div class="card usage dark" id="usageCard"><h2>Deine Nutzung</h2><div id="usageBox"></div></div>
+  <details class="card lab dark">
     <summary>Labor – Geschmack, Richtung, offline</summary>
     <p class="sub" id="tasteInfo"></p>
     <div id="tasteBars"></div>
@@ -349,6 +340,35 @@ details p{font-size:14px;max-width:72ch}
     <p><b>Lernen.</b> Zählt nur, was im Saal lief: je länger, desto besser bewertet; ♥ und selbst geladene Loops zählen dazu, ✕ stark dagegen. Fader-, Hüllkurven- und Instrument-Änderungen gehen in den Nachwuchs ein; die Hördauer je Instrument wird gelernt.</p>
   </details>
 </div>
+<section class="wrap" style="margin-top:12px">
+  <div class="card dark">
+    <h2>Verlauf</h2>
+    <p class="sub" style="margin-top:-6px">Jedes Kästchen ein gespielter Loop: grün gefiel, rot weg, ♥ geliked. Neue Platten wählst du in jedem Deck unter „📀 Platten“.</p>
+    <div class="hist" id="hist"></div>
+  </div>
+</section>
+<div class="wrap" style="margin:12px 0 0">
+  <details class="card midi dark" id="midiCard">
+    <summary>🎹 MiniLab 3</summary>
+    <div class="row"><button id="bMidi">🎹 MiniLab verbinden</button><span id="midiSt" class="sub"></span></div>
+    <div class="mlhelp">
+      <p><b>Regler 1–4</b> (obere Reihe): Attack, Decay, Sustain, Release von <b>Deck A</b> · <b>Regler 5–8</b>: dasselbe für <b>Deck B</b> – jeweils für das gewählte Instrument.</p>
+      <p><b>Pads Bank A</b>: 1–4 Deck A Kick, Snare, Hats, Perk · 5–8 Deck B dieselben. <b>Bank B</b> (Shift + Pad 2): 1 Bass A, 2 Lead A, 3 ↻ Variante A, 4 ↶ zurück A · 5 Bass B, 6 Lead B, 7 ↻ B, 8 ↶ B. <b>Einmal tippen = wählen</b> (die Regler 1–4 bzw. 5–8 steuern dann dieses Instrument), <b>zweimal schnell = stumm/an</b> (fehlende werden dazugeholt).</p>
+      <p><b>Fader</b>: 1 Übergang (unten Deck A, Mitte, oben Deck B) · 2 Delay · 3 Hall · 4 Saal-Lautstärke. Delay und Hall wirken dort, wo „Effekte auf“ im Mixer steht. Steht ein Fader woanders als am Bildschirm, greift er erst, wenn du ihn einmal über die Bildschirm-Stellung schiebst (kein Sprung im Saal).</p>
+      <p><b>Strips</b>: Mod-Strip = Lautstärke des gewählten Instruments · Pitch-Strip = Filter (unten Tiefpass, oben Hochpass, federt zurück). Beide wirken auf das Deck mit dem 🎹 – das zuletzt per Pad, Regler oder Klick bediente.</p>
+      <p><b>Aktionen</b> (unten in der Liste, frei belegbar per „lernen“): Hauptregler drehen = Plattenvorschläge blättern, drücken = laden · ↻-Modus Lauf/Klang/beides · ⛓ Halten · Teil vor/zurück · Übergang · ♥ · Tastatur-Instrument · 🔁 Loop · <b>Filter-Regler</b> (bleibt stehen, anders als der Pitch-Strip) · Resonanz. Belegen kannst du jeden freien Knopf, den Hauptregler oder auch einzelne Tasten ganz oben auf der Tastatur.</p>
+      <p>Die Voreinstellung passt zum ARTURIA-Modus des MiniLab (Shift + Pad 3, bis im Display „Arturia“ steht). Andere Belegung: „lernen“ tippen und den Regler oder Fader bewegen.</p>
+    </div>
+    <div class="kb" id="kbBox">
+      <b>🎹 Tastatur</b>
+      <div class="seg" id="kbMode"></div>
+      <button id="bKbRec">⏺ Loop einspielen</button>
+      <p id="kbSt" class="sub"></p>
+    </div>
+    <div id="midiMap" class="midimap"></div>
+  </details>
+</div>
+
 
 <script id="core">
 // @core-start
@@ -1337,7 +1357,7 @@ async function renderStems(g){
 }
 
 /* ================= Zustand ================= */
-const set = { loopLen:'mix', keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
+const set = { usage:null, learnLayout:true, loopLen:'mix', keyMode:'', stable:true, presPref:{}, techPref:{}, melGram:null, instPref:{}, densPref:{}, presetPref:{}, mineN:0, kbInst:'split', dlBeats:0.5, dlMode:'delay', style:'mix', F:0.18, S:0.3, bpm:126, xf:8, trans:'blend', quant:4, key:true, swap:true, instDur:{}, autoInst:false, v3:true, hpLat:180, hpSrc:'B', hpAuto:false, hpVol:0.9, v4:true, echoDst:'saal', varPref:{}, midiMap:null, midiOn:false, kbMode:'rec', kbSplit:true, hold:[], view:'play', phrase:true };
 window.__me2set = set;
 const MUTE_TR = ['kick','snare','hat','perc','bass','lead'];
 const mkDeck = id => ({ id, sec:null, busy:false, tok:0, phase:'peak', mutes:new Set(), fader:1, filt:0, eq:{ lo:0, mid:0, hi:0 }, kill:{ lo:false, mid:false, hi:false }, cue:id === 'B', inst:{}, autoMuted:new Set(), ch:null });
@@ -1427,6 +1447,8 @@ function applyFilt(d){ if(!d.ch) return; const t = AC.currentTime, x = d.filt, a
   d.ch.lp.frequency.setTargetAtTime(lpF, t, 0.03); d.ch.hp.frequency.setTargetAtTime(hpF, t, 0.03); d.ch.lp.Q.setTargetAtTime(x < 0 ? q : 0.7, t, 0.03); d.ch.hp.Q.setTargetAtTime(x > 0 ? q : 0.7, t, 0.03); }
 const eqDb = x => x < 0 ? -40*x*x : 6*x;
 function applyEq(d, b){ if(d.ch) d.ch[b].gain.setTargetAtTime(d.kill[b] ? -40 : eqDb(d.eq[b]), AC.currentTime, 0.015); const k = $(`k${d.id}_${b}`); if(k) k.classList.toggle('on', d.kill[b]); }
+function eqOut(d, b){ const o = $(`eqo${d.id}_${b}`), sl = $(`eq${d.id}_${b}`); if(sl && document.activeElement !== sl) sl.value = d.eq[b]; if(!o) return; const db = eqDb(d.eq[b]);
+  o.textContent = d.kill[b] ? 'aus' : Math.abs(db) < 0.5 ? '0 dB' : (db > 0 ? '+' : '−') + Math.abs(db).toFixed(db > -10 ? 1 : 0) + ' dB'; o.classList.toggle('on', d.kill[b] || Math.abs(db) >= 0.5); }
 function applyFader(d){ if(d.ch) d.ch.fad.gain.setTargetAtTime(d.fader*d.fader, AC.currentTime, 0.02); }
 function applyCue(d){ if(d.ch) d.ch.cue.gain.setTargetAtTime(d.cue ? 1 : 0, AC.currentTime, 0.02); $('cue' + d.id).classList.toggle('on', d.cue); }
 function applyXf(){ if(!M) return; const t = AC.currentTime, ga = Math.cos(xfPos*Math.PI/2), gb = Math.sin(xfPos*Math.PI/2);
@@ -1939,9 +1961,9 @@ async function presence(d, id, dir){
 function kickSim(a, b){ const A = a.tracks.kick, B = b.tracks.kick; if(!A.on || !B.on) return A.on === B.on ? 1 : 0.3; const x = A.steps.slice(0, 16), y = B.steps.slice(0, 16); let s = 0, n = 0; for(let i=0;i<16;i++){ if(x[i] || y[i]){ n++; if(x[i] && y[i]) s++; } } return n ? s/n : 1; }
 async function tuneForTransition(d){   // 🎚 auf dem nicht hörbaren Deck: die Platte suchen, mit der der Übergang am besten tanzt
   const o = other(d), ref = o.sec; if(d.busy){ flash(`Deck ${d.id} lädt gerade …`); return; }
-  if(d.sec && Object.keys(d.sec.edits || {}).length && !(d.tnConfirm && Date.now() - d.tnConfirm < 4000)){ d.tnConfirm = Date.now(); const b = $('tn' + d.id); if(b){ b.textContent = '⚠ nochmal tippen'; setTimeout(() => { b.textContent = '🎚 Abstimmen'; }, 4000); }
+  if(d.sec && Object.keys(d.sec.edits || {}).length && !(d.tnConfirm && Date.now() - d.tnConfirm < 4000)){ d.tnConfirm = Date.now(); const b = $('tn' + d.id); if(b){ b.textContent = '⚠ nochmal tippen'; setTimeout(() => { b.textContent = '🎚 Anpassen'; }, 4000); }
     flash(`🎚 Deck ${d.id}: Du hast an dieser Platte gebastelt – nochmal tippen, dann suche ich eine neue, die zu Deck ${o.id} passt (♥ vorher speichert deine Fassung).`); return; }
-  d.tnConfirm = 0; const b = $('tn' + d.id); if(b) b.textContent = '🎚 Abstimmen';
+  d.tnConfirm = 0; const b = $('tn' + d.id); if(b) b.textContent = '🎚 Anpassen';
   const refE = energyOf(ref.raw), w = W(), C = [...proCands(d, 8).map(c => c.g), ...suggest(d, 5).map(c => c.g)];
   const pr = C.map(g => w ? predict(w, g) : 0), lo = Math.min(...pr), hi = Math.max(...pr, lo + 1e-6);
   const sc = C.map((g, i) => { let aq = 0.7; try { aq = arrQuality(g).score; } catch(e){} const fit = fitOf(g, ref.g), eg = energyOf(g), em = 1 - Math.min(1, Math.abs(eg - (refE + 0.03))*6), ks = kickSim(g, ref.raw);
@@ -1956,7 +1978,7 @@ async function tuneDeck(d, tries = 0){   // 🎚 der DJ hört die Loops aller In
   if(!tries && !inAir(d) && other(d).sec && inAir(other(d))){ audio(); setMDeck(d); return tuneForTransition(d); }   // nicht hörbares Deck: passende Platte suchen
   if(!d.sec){ flash(`🎚 Deck ${d.id} ist leer – erst eine Platte laden.`); return; }
   const S0 = d.song, soon = S0 && S0.nextT != null && AC && S0.nextT - AC.currentTime < 4;
-  if(d.adding || d.tuning || d.busy || (S0 && S0.busy) || soon){ if(tries < 30){ if(!tries) flash(`🎚 Deck ${d.id}: einen Moment – gleich wird abgestimmt …`); setTimeout(() => tuneDeck(d, tries + 1), 400); } else flash(`🎚 Deck ${d.id} ist gerade beschäftigt – bitte gleich nochmal tippen.`); return; }
+  if(d.adding || d.tuning || d.busy || (S0 && S0.busy) || soon){ if(tries < 30){ if(!tries) flash(`🎚 Deck ${d.id}: einen Moment – gleich wird angepasst …`); setTimeout(() => tuneDeck(d, tries + 1), 400); } else flash(`🎚 Deck ${d.id} ist gerade beschäftigt – bitte gleich nochmal tippen.`); return; }
   const s = d.sec; d.tuning = true; audio(); setMDeck(d);
   const g = s.g, sp = g.spb || 16, n = g.scale.deg.length, q0 = arrQuality(g), did = [], act = id => s.stems.has(id) && g.tracks[id].on && g.tracks[id].steps.some(Boolean);
   const apply = async (id, steps, txt) => { const tr = g.tracks[id], prev = { steps:clone(tr.steps), p:clone(tr.p) }; if(JSON.stringify(steps) === JSON.stringify(tr.steps)) return;
@@ -1980,8 +2002,8 @@ async function tuneDeck(d, tries = 0){   // 🎚 der DJ hört die Loops aller In
   } catch(e){ console.error(e); }
   d.tuning = false; const q4 = arrQuality(g); renderDeck(d);
   const pc = x => Math.round(x*100) + ' %';
-  flash(did.length ? `🎚 Deck ${d.id} abgestimmt – Passung ${pc(q0.score)} → ${pc(q4.score)}: ${did.join(' · ')}.${d.sec !== s ? ' (Teilwechsel dazwischen – für den neuen Teil nochmal tippen.)' : ''} ↶ am Instrument holt es zurück.`
-    : `🎚 Deck ${d.id} ist sauber abgestimmt (${pc(q0.score)}): Harmonie ${pc(q0.H)}, Rhythmus ${pc(q0.R)}, Abstand Lead–Bass ${q0.gap == null ? '–' : Math.round(q0.gap) + ' Halbtöne'}, Dichte ${q0.per.toFixed(1)} Schläge je 16tel – hier gibt es nichts zu verbessern.`);
+  flash(did.length ? `🎚 Deck ${d.id} angepasst – Passung ${pc(q0.score)} → ${pc(q4.score)}: ${did.join(' · ')}.${d.sec !== s ? ' (Teilwechsel dazwischen – für den neuen Teil nochmal tippen.)' : ''} ↶ am Instrument holt es zurück.`
+    : `🎚 Deck ${d.id} passt schon sauber zusammen (${pc(q0.score)}): Harmonie ${pc(q0.H)}, Rhythmus ${pc(q0.R)}, Abstand Lead–Bass ${q0.gap == null ? '–' : Math.round(q0.gap) + ' Halbtöne'}, Dichte ${q0.per.toFixed(1)} Schläge je 16tel – hier gibt es nichts zu verbessern.`);
 }
 async function undoInst(d, id){
   const st = d.undo && d.undo[id]; if(!st || !st.length || !d.sec) return;
@@ -2264,15 +2286,15 @@ function renderEnv(d){
   $('ipn' + d.id).innerHTML = `<i style="background:${TR.find(t => t.id === id).col}"></i>${nameOf(id)}`;
   $('im' + d.id).textContent = !s || has ? (mu ? '🔊 Wieder an' : '🔇 Stumm') : '+ Dazuholen'; $('im' + d.id).disabled = !s;
   $('iv' + d.id).disabled = !has || d.adding === id; $('iu' + d.id).disabled = !(has && d.undo && d.undo[id] && d.undo[id].length);
-  $('ih' + d.id).classList.toggle('on', held); $('ih' + d.id).textContent = held ? '⛓ wird gehalten' : '⛓ Halten';
-  $('vm' + d.id).innerHTML = `<span>↻ ändert</span>` + [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
+  $('ih' + d.id).classList.toggle('on', held); $('ih' + d.id).textContent = held ? '⛓ gehalten' : '⛓ Halten'; $('ih' + d.id).disabled = !has;
+  $('vm' + d.id).innerHTML = [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
   $('esl' + d.id).innerHTML = ENV_UI.map(([k, n, de, a, b, lg]) => `<label title="${de}"><b>${n}</b><input type="range" min="0" max="1" step="0.005" data-k="${k}" value="${toSl(E[k], a, b, lg).toFixed(3)}" ${has ? '' : 'disabled'} aria-label="${de} ${nameOf(id)}"><output class="mono" id="ev${d.id}_${k}">${fmtEnv(k, E[k])}</output></label>`).join('');
   $('en2' + d.id).textContent = !s ? 'Deck leer' : d.adding === id ? 'kommt …' : !has ? (tr && tr.on ? 'spielt in diesem Teil nicht' : 'fehlt in dieser Platte – „+ Dazuholen“') : d.envBusy ? 'wird neu berechnet …' : envNeutral(E) ? 'Hüllkurve neutral' : 'eigene Hüllkurve';
-  const PS = PRESET[id]; $('kl' + d.id).innerHTML = PS ? `<span>Klang</span>` + Object.keys(PS).map(nm => `<button data-pr="${esc(nm)}" class="${tr && tr.preset === nm ? 'on' : ''}" ${has && !d.adding ? '' : 'disabled'}>${esc(nm)}</button>`).join('') : '';
+  const PS = PRESET[id]; $('klr' + d.id).hidden = !PS; $('kl' + d.id).innerHTML = PS ? Object.keys(PS).map(nm => `<button data-pr="${esc(nm)}" class="${tr && tr.preset === nm ? 'on' : ''}" ${has && !d.adding ? '' : 'disabled'}>${esc(nm)}</button>`).join('') : '';
   const ar = (tr && tr.arp) || { mode:'off', rate:16, oct:1, fill:false }, aok = tr && arpOK(id, tr);
-  $('arp' + d.id).innerHTML = !aok ? '' : `<span>Arp</span>` + ARP_M.map(([k, nm]) => `<button data-am="${k}" class="${ar.mode === k ? 'on' : ''}" ${has ? '' : 'disabled'}>${nm}</button>`).join('') + (ar.mode !== 'off' ?
+  $('arpr' + d.id).hidden = !aok; $('arp' + d.id).innerHTML = !aok ? '' : ARP_M.map(([k, nm]) => `<button data-am="${k}" class="${ar.mode === k ? 'on' : ''}" ${has ? '' : 'disabled'}>${nm}</button>`).join('') + (ar.mode !== 'off' ?
     `<span style="width:8px"></span><button data-ar="rate" class="${ar.rate === 8 ? 'on' : ''}">${ar.rate === 8 ? '1/8' : '1/16'}</button><button data-ar="oct" class="${ar.oct === 2 ? 'on' : ''}">${ar.oct === 2 ? '2 Okt.' : '1 Okt.'}</button><button data-ar="fill" class="${ar.fill ? 'on' : ''}" title="spielt den Akkord des Takts durchgehend">lückenlos</button>` : '');
-  const fx = ifxOf(d, id); $('ift' + d.id).innerHTML = `<span>Filter</span>` + IFX_T.map(([k, nm]) => `<button data-ft="${k}" class="${fx.type === k ? 'on' : ''}" ${has ? '' : 'disabled'}>${nm}</button>`).join('');
+  const fx = ifxOf(d, id); $('ift' + d.id).innerHTML = IFX_T.map(([k, nm]) => `<button data-ft="${k}" class="${fx.type === k ? 'on' : ''}" ${has ? '' : 'disabled'}>${nm}</button>`).join('');
   if(document.activeElement !== $('ifa' + d.id)) $('ifa' + d.id).value = fx.amt; if(document.activeElement !== $('ifq' + d.id)) $('ifq' + d.id).value = fx.reso ?? 0.3; $('ifa' + d.id).disabled = $('ifq' + d.id).disabled = !has;
   const rs = $('rs' + d.id); rs.disabled = !has; rs.value = tr ? tr.send : 0.2; $('rsv' + d.id).textContent = tr ? Math.round(tr.send/0.7*100) + ' %' : '–';
   drawEnv(d, E);
@@ -2297,7 +2319,7 @@ function setEnvParam(d, k, x, fromMidi){   // ein Hüllkurven-Regler (0..1) – 
 const MIDI_T = [['A','a'],['A','d'],['A','s'],['A','r'],['B','a'],['B','d'],['B','s'],['B','r'],['F','iXf'],['F','iEcho'],['F','iHall'],['F','iVol'],['V','vol'],
   ['X','browse'],['X','load'],['X','varmode'],['X','hold'],['X','partNext'],['X','partPrev'],['X','switch'],['X','like'],['X','kbInst'],['X','loop'],['X','hpMute'],['Q','filt'],['Q','reso'],['Q','ifilt'],['X','tune']];
 const MIDI_DEF = [74,71,76,77,93,18,19,16,82,83,85,17,1, -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1];
-const ACT_N = { tune:'🎚 Abstimmen (🎹-Deck)', hpMute:'🎧 Kopfhörer stumm / an', loop:'🔁 Loop: Teil halten an/aus', kbInst:'Tastatur-Instrument: Lead → Bass → Gitarre → Split', browse:'Plattenvorschläge blättern (Hauptregler drehen)', load:'Markierte Platte laden (Hauptregler drücken)', varmode:'↻ ändert: Lauf → Klang → beides', hold:'⛓ Halten an/aus (gewähltes Instrument)',
+const ACT_N = { tune:'🎚 Anpassen (🎹-Deck)', hpMute:'🎧 Kopfhörer stumm / an', loop:'🔁 Loop: Teil halten an/aus', kbInst:'Tastatur-Instrument: Lead → Bass → Gitarre → Split', browse:'Plattenvorschläge blättern (Hauptregler drehen)', load:'Markierte Platte laden (Hauptregler drücken)', varmode:'↻ ändert: Lauf → Klang → beides', hold:'⛓ Halten an/aus (gewähltes Instrument)',
   partNext:'Nächster Teil anspringen', partPrev:'Voriger Teil anspringen', switch:'Übergang starten', like:'♥ Gefällt (Saal-Platte)' };   // MiniLab 3 im ARTURIA-Modus: Regler 1–8, Fader 1–4 (Handbuch S. 28–29)
 const FADER_N = { iXf:'Übergang (Crossfader)', iEcho:'Delay', iHall:'Hall', iVol:'Saal-Lautstärke' };
 let MA = null, midiLearn = -1; const ccHist = {};
@@ -2485,22 +2507,24 @@ function renderDeck(d){
   if(!el.dataset.built){ el.dataset.built = 1;
     el.innerHTML = `<div class="dkh"><b>Deck ${d.id}</b><span class="mf" title="MiniLab-Strips und Aktionen wirken auf dieses Deck">🎹</span><span class="state" id="st${d.id}"></span></div><div class="dkk" id="kk${d.id}"></div><div class="hm" id="hm${d.id}"></div><div class="dkn" id="nm${d.id}"></div>
       <div class="dkc"><canvas id="cv${d.id}"></canvas></div><div class="sbar" id="sb${d.id}" aria-hidden="true"></div><div class="dkf"><span class="mono" id="ph${d.id}"></span><span id="bz${d.id}"></span></div>
-      <div class="btns"><button class="lk" id="lk${d.id}">♥ Gefällt</button><button class="no" id="no${d.id}" title="gefällt mir nicht">✕ Weg</button><button id="ld${d.id}" title="Platte für dieses Deck aussuchen">📀 Platten</button><button class="tn" id="tn${d.id}" title="im Saal: Instrumente aufeinander abstimmen · im Vorhören: die Platte suchen, die am besten zum Saal passt">🎚 Abstimmen</button></div>
+      <div class="en" id="en${d.id}"></div>
+      <div class="btns"><button class="lk" id="lk${d.id}">♥ Gefällt</button><button class="no" id="no${d.id}" title="gefällt mir nicht">✕ Weg</button><button id="ld${d.id}" title="Platte für dieses Deck aussuchen">📀 Platten</button><button class="tn" id="tn${d.id}" title="im Saal: Instrumente aneinander anpassen · im Vorhören: die Platte suchen, die am besten zum Saal passt">🎚 Anpassen</button></div>
       <div class="pm" id="pm${d.id}" hidden><div class="seg pmt" id="tabs${d.id}"></div><div class="seg pme" id="pe${d.id}"></div><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
         <p class="pmn" id="pn${d.id}"></p><div class="pml" id="pl${d.id}"></div></div>
-      <div class="en" id="en${d.id}"></div>
-      <div class="fr"><b>Filter</b><span class="fl2"><small>Tiefpass</small><input type="range" id="dfl${d.id}" min="-1" max="1" step="0.01" value="0" aria-label="Filter Deck ${d.id}: links Tiefpass, rechts Hochpass"><small>Hochpass</small></span><output class="mono" id="flo${d.id}">offen</output>
-        <label class="rso" title="Resonanz: wie stark der Filter pfeift">Reso<input type="range" id="rso${d.id}" min="0" max="1" step="0.01" value="0.3" aria-label="Resonanz Deck ${d.id}"></label><button class="sm" id="flz${d.id}" title="Filter auf">auf</button></div>
+      <div class="kan" id="kan${d.id}" aria-label="Kanal Deck ${d.id}: EQ und Filter">
+        ${[['hi','Höhen'],['mid','Mitte'],['lo','Bass']].map(([b, n]) => `<span class="kl2">${n}</span><button class="kill" id="k${d.id}_${b}" title="Kill – Band ganz weg">K</button><input type="range" class="bi" id="eq${d.id}_${b}" min="-1" max="1" step="0.01" value="0" aria-label="EQ ${n} Deck ${d.id}"><output class="mono" id="eqo${d.id}_${b}">0 dB</output>`).join('')}
+        <span class="kl2">Filter</span><button class="kill" id="flz${d.id}" title="Filter ganz auf">auf</button><input type="range" class="bi flt" id="fl${d.id}" min="-1" max="1" step="0.01" value="0" aria-label="Filter Deck ${d.id}: links Tiefpass, rechts Hochpass"><output class="mono" id="flo${d.id}">offen</output>
+        <span class="kl2 sm3">Reso</span><span></span><input type="range" id="rso${d.id}" min="0" max="1" step="0.01" value="0.3" aria-label="Resonanz Deck ${d.id}"><span></span>
+      </div>
       <div class="strips" id="sp${d.id}"></div>
-      <div class="adsr ip" id="es${d.id}"><div class="iph"><b id="ipn${d.id}"></b><span class="adn" id="en2${d.id}"></span></div>
-        <div class="ipa"><button id="im${d.id}">🔇 Stumm</button><button id="iv${d.id}">↻ Variante</button><button id="iu${d.id}" aria-label="vorige Variante">↶</button><button id="ih${d.id}" title="beim Übergang in die nächste Platte mitnehmen">⛓ Halten</button><button class="sm" id="er${d.id}" title="Hüllkurve zurücksetzen">ADSR neutral</button></div>
-        <div class="vm" id="vm${d.id}"></div>
-        <div class="kl" id="kl${d.id}"></div>
-        <div class="kl arp" id="arp${d.id}"></div>
-        <div class="kl ifx" id="ift${d.id}"></div>
-        <div class="ifr"><label class="rm">Stärke<input type="range" id="ifa${d.id}" min="0" max="1" step="0.01" value="0.5" aria-label="Filter-Stärke"></label><label class="rm">Reso<input type="range" id="ifq${d.id}" min="0" max="1" step="0.01" value="0.3" aria-label="Filter-Resonanz"></label></div>
-        <label class="rm" title="Anteil von Hall und Echo dieses Instruments in der Platte">Raum &amp; Echo<input type="range" id="rs${d.id}" min="0" max="0.7" step="0.01" value="0.2" aria-label="Raum und Echo"><output class="mono" id="rsv${d.id}"></output></label>
-        <div class="adb"><div class="adsl" id="esl${d.id}"></div><canvas id="ec${d.id}" aria-label="Form der Hüllkurve Deck ${d.id}"></canvas></div></div>`;
+      <div class="adsr ip" id="es${d.id}"><div class="iph"><b id="ipn${d.id}"></b><span class="adn" id="en2${d.id}"></span><button id="ih${d.id}" title="beim Übergang in die nächste Platte mitnehmen">⛓ Halten</button></div>
+        <div hidden><button id="im${d.id}"></button><button id="iv${d.id}"></button><button id="iu${d.id}"></button></div>
+        <div class="ipr" data-sec="vm"><span class="il">↻ ändert</span><div class="vm" id="vm${d.id}"></div></div>
+        <div class="ipr" data-sec="klang" id="klr${d.id}"><span class="il">Klang</span><div class="kl" id="kl${d.id}"></div></div>
+        <div class="ipr" data-sec="arp" id="arpr${d.id}"><span class="il">Arp</span><div class="kl arp" id="arp${d.id}"></div></div>
+        <div class="ipr" data-sec="filter"><span class="il">Filter</span><div><div class="kl ifx" id="ift${d.id}"></div><div class="ifr"><label class="rm">Stärke<input type="range" id="ifa${d.id}" min="0" max="1" step="0.01" value="0.5" aria-label="Filter-Stärke"></label><label class="rm">Reso<input type="range" id="ifq${d.id}" min="0" max="1" step="0.01" value="0.3" aria-label="Filter-Resonanz"></label></div></div></div>
+        <div class="ipr" data-sec="raum"><span class="il">Raum</span><label class="rm" title="Anteil von Hall und Echo dieses Instruments in der Platte"><input type="range" id="rs${d.id}" min="0" max="0.7" step="0.01" value="0.2" aria-label="Raum und Echo"><output class="mono" id="rsv${d.id}"></output></label></div>
+        <div class="ipr" data-sec="env"><span class="il">Hüllkurve<button class="sm" id="er${d.id}" title="Hüllkurve zurücksetzen">neutral</button></span><div class="adb"><div class="adsl" id="esl${d.id}"></div><canvas id="ec${d.id}" aria-label="Form der Hüllkurve Deck ${d.id}"></canvas></div></div></div>`;
     wireEnv(d);
     $(`lk${d.id}`).onclick = () => like(d); $(`no${d.id}`).onclick = () => nope(d); $(`ld${d.id}`).onclick = () => d.menuOpen ? closeMenu(d) : openMenu(d);
     $(`tn${d.id}`).onclick = () => tuneDeck(d);
@@ -2528,7 +2552,10 @@ function renderDeck(d){
       if(inAir(d)){ flash(`Deck ${d.id} läuft im Saal – gesperrt.`); return; }
       d.cands.splice(i, 1); closeMenu(d); loadDeck(d, { g:c.g, cued:true }); flash(`Deck ${d.id} lädt #${c.g.id} zum Vorhören.`); });
     $(`en${d.id}`).onclick = e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.lp){ toggleLoop(d); return; } setPhase(d, b.dataset.p); };
-    const dfl = $('dfl' + d.id); dfl.oninput = () => { audio(); setMDeck(d); d.filt = Math.abs(+dfl.value) < 0.04 ? 0 : +dfl.value; applyFilt(d); renderFilt(); linkMix(); };
+    for(const b of ['lo','mid','hi']){ const sl = $(`eq${d.id}_${b}`); sl.oninput = () => { audio(); setMDeck(d); d.eq[b] = Math.abs(+sl.value) < 0.04 ? 0 : +sl.value; applyEq(d, b); eqOut(d, b); linkMix(); }; sl.ondblclick = () => { sl.value = 0; d.eq[b] = 0; applyEq(d, b); eqOut(d, b); };
+      $(`k${d.id}_${b}`).onclick = () => { audio(); d.kill[b] = !d.kill[b]; applyEq(d, b); eqOut(d, b); linkMix(); }; }
+    for(const b of ['lo','mid','hi']) eqOut(d, b); applyLayout(d);
+    const fl = $('fl' + d.id); fl.oninput = () => { audio(); setMDeck(d); d.filt = Math.abs(+fl.value) < 0.04 ? 0 : +fl.value; applyFilt(d); renderFilt(); linkMix(); }; fl.ondblclick = () => { fl.value = 0; d.filt = 0; applyFilt(d); renderFilt(); };
     $('rso' + d.id).oninput = e => { audio(); d.reso = +e.target.value; applyFilt(d); }; $('flz' + d.id).onclick = () => { audio(); d.filt = 0; applyFilt(d); renderFilt(); linkMix(); };
     $('kl' + d.id).addEventListener('click', e => { const b = e.target.closest('button[data-pr]'); if(b) presetInst(d, d.envSel, b.dataset.pr); });
     $('arp' + d.id).addEventListener('click', e => { const b = e.target.closest('button[data-am],button[data-ar]'); if(!b) return; const s2 = d.sec, id = d.envSel; if(!s2 || !s2.stems.has(id)) return; audio();
@@ -2557,7 +2584,7 @@ function renderDeck(d){
   $('nm' + d.id).textContent = s ? `Loop #${s.raw.id} · Gen ${s.raw.gen || 0} · ${gv || tags(g).join(' · ') || STYLE_N[s.raw.style] || ''}${s.sig.like ? '  ' + '♥'.repeat(Math.min(3, s.sig.like)) : ''}` : 'leer';
   $('bz' + d.id).textContent = d.busy ? 'lädt …' : '';
   $('en' + d.id).innerHTML = Object.entries(PH).map(([k, p]) => `<button data-p="${k}" class="${d.phase === k ? 'on' : ''}" style="border-bottom:3px solid ${PH_COL[k]}">${p.n}</button>`).join('') + `<button data-lp="1" class="lp${d.song && d.song.loop ? ' on' : ''}" title="Teil in Schleife halten (Taste L)">🔁 Loop</button>`; renderSong(d);
-  $('vm' + d.id).innerHTML = `<span>↻ ändert</span>` + [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
+  $('vm' + d.id).innerHTML = [['lauf','Lauf'],['klang','Klang'],['beides','beides']].map(([k, n]) => `<button data-vm="${k}" class="${(d.varMode || 'beides') === k ? 'on' : ''}">${n}</button>`).join('');
   $('sp' + d.id).innerHTML = MUTE_TR.map(id => { const tr = g && g.tracks[id], has = tr && tr.on && s.stems.has(id), x = dur(id);
     const lab = d.adding === id ? 'kommt …' : s && !has ? 'fehlt' : d.autoMuted.has(id) ? 'auto raus' : '';
     const sel = d.envSel === id, mu = d.mutes.has(id), held = (set.hold || []).includes(id);
@@ -2577,10 +2604,42 @@ function renderStates(){ linkMix(); if($('bSwitch')) renderSwitch(); renderView(
   el.className = 'state' + (x === 'both' ? ' both' : x === 'air' ? ' air' : x === 'hp' ? ' cue' : ''); el.textContent = d.sec ? DEST_T[x] : 'leer';
   for(const e of [$('dk' + d.id), $('eqh' + d.id)]) if(e){ e.classList.toggle('to-air', x === 'air' || x === 'both'); e.classList.toggle('to-hp', x === 'hp' || x === 'both'); } }
   renderHpBtn(); }
-function renderView(){   // Werkstatt: volles Werkzeug in beiden Decks · Auflegen: kompakt
-  const shop = set.view === 'shop';
-  for(const d of decks){ const el = $('dk' + d.id); if(el){ el.classList.toggle('full', shop); el.classList.toggle('mfocus', mDeck === d); } }
-  const v = $('viewSeg'); if(v) v.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === (set.view || 'play'))); }
+/* ================= Nutzung lernen: welche Regler du wie oft und in welcher Folge benutzt ================= */
+const UKEY_ID = { iXf:'Crossfader', bSwitch:'Übergang', iHall:'Hall', iEcho:'Delay', faA:'Kanalfader', faB:'Kanalfader', cueA:'Im Ohr', cueB:'Im Ohr', hpSaal:'Im Ohr', hpMute:'Ohr stumm', iBpm:'Tempo', iVol:'Saal-Lautstärke',
+  bEchoOut:'Echo-Out', bRec:'Mitschnitt', bStart:'Start', bStop:'Stopp', iHpVol:'Kopfhörer-Lautstärke' };
+const IPN = { vm:'↻ ändert', klang:'Klang', arp:'Arp', filter:'Instrument-Filter', raum:'Raum', env:'Hüllkurve' };
+function usageKey(el){ if(!el || !el.closest) return null; let x;
+  if((x = el.closest('.ipr[data-sec]'))) return 'Instrument · ' + IPN[x.dataset.sec];
+  if(el.closest('#ih' + 'A, #ihB')) return 'Instrument · Halten';
+  if((x = el.closest('.strips button, .strips input'))){ const ds = x.dataset; return 'Streifen · ' + (ds.r ? '↻' : ds.u ? '↶' : ds.dn ? (ds.dn === '1' ? '+' : '−') : ds.m ? 'M' : ds.f ? 'Lautstärke' : ds.s ? 'Instrument wählen' : '?'); }
+  if((x = el.closest('.kan input, .kan button'))){ const id = x.id; return 'Kanal · ' + (id.startsWith('eq') ? { hi:'Höhen', mid:'Mitte', lo:'Bass' }[id.split('_')[1]] : id.startsWith('k') && id.includes('_') ? 'Kill ' + { hi:'Höhen', mid:'Mitte', lo:'Bass' }[id.split('_')[1]] : id.startsWith('flz') ? 'Filter auf' : id.startsWith('fl') ? 'Filter' : 'Reso'); }
+  if((x = el.closest('.en button'))) return x.dataset.lp ? 'Teile · Loop' : 'Teile · ' + x.textContent.trim();
+  if((x = el.closest('.btns button'))) return 'Deck · ' + x.textContent.replace(/[^A-Za-zÄÖÜäöüß ]/g, '').trim();
+  if((x = el.closest('#xfBtns'))) return 'Mixer · Takte'; if((x = el.closest('#echoDst'))) return 'Mixer · Effekte auf'; if((x = el.closest('#echoT, #dlMode'))) return 'Mixer · Delay-Art';
+  if((x = el.closest('[id]')) && UKEY_ID[x.id]) return 'Mixer · ' + UKEY_ID[x.id]; return null; }
+let uLast = null, uLastT = 0, uSaveT = 0;
+function usageLog(el, kind){ const k = usageKey(el); if(!k) return; const U = (set.usage ||= { c:{}, f:{}, n:0 }), now = Date.now();
+  if(kind === 'input' && k === uLast && now - uLastT < 2500){ uLastT = now; return; }   // ein Ziehen zählt einmal
+  U.c[k] = (U.c[k] || 0) + 1; U.n++; if(uLast && uLast !== k && now - uLastT < 20000){ const f = uLast + ' → ' + k; U.f[f] = (U.f[f] || 0) + 1; }
+  uLast = k; uLastT = now; if(now - uSaveT > 8000){ uSaveT = now; save(); } }
+document.addEventListener('pointerdown', e => usageLog(e.target, 'tap'), true);
+document.addEventListener('input', e => usageLog(e.target, 'input'), true);
+function applyLayout(d){   // Instrument-Feld: was du am meisten nutzt, steht oben (nur wenn gewünscht und genug gelernt)
+  const el = $('es' + d.id); if(!el) return; const U = set.usage, on = set.learnLayout !== false && U && U.n >= 40, base = ['vm','klang','arp','filter','raum','env'];
+  const rank = on ? base.slice().sort((a, b) => (U.c['Instrument · ' + IPN[b]] || 0) - (U.c['Instrument · ' + IPN[a]] || 0) || base.indexOf(a) - base.indexOf(b)) : base;
+  el.querySelectorAll('.ipr[data-sec]').forEach(r => { r.style.order = 1 + rank.indexOf(r.dataset.sec); }); }
+function renderUsage(){ const box = $('usageBox'); if(!box) return; const U = set.usage || { c:{}, f:{}, n:0 };
+  const top = Object.entries(U.c).sort((a, b) => b[1] - a[1]).slice(0, 12), fl = Object.entries(U.f).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top.length ? top[0][1] : 1;
+  box.innerHTML = (U.n < 20 ? `<p class="sm2">Das Pult merkt sich, welche Regler du wie oft und in welcher Reihenfolge benutzt. Nach etwas Spielzeit steht hier, was du am meisten brauchst.</p>` : '') +
+    (top.length ? `<div class="ubars">${top.map(([k, v]) => `<span>${esc(k)}</span><i style="width:${Math.round(v/mx*100)}%"></i><b class="mono">${v}</b>`).join('')}</div>` : '') +
+    (fl.length ? `<p class="sm2"><b>Typische Folgen:</b> ${fl.map(([k, v]) => `${esc(k)} (${v}×)`).join(' · ')}</p>` : '') +
+    `<div class="row"><label><input type="checkbox" id="cLay" ${set.learnLayout !== false ? 'checked' : ''}> Instrument-Feld nach meiner Nutzung ordnen (häufig Genutztes nach oben)</label><button id="bUreset" class="sm">Zähler zurücksetzen</button></div>`;
+  $('cLay').onchange = e => { set.learnLayout = e.target.checked; save(); decks.forEach(applyLayout); };
+  $('bUreset').onclick = () => { set.usage = { c:{}, f:{}, n:0 }; save(); renderUsage(); decks.forEach(applyLayout); flash('Nutzung zurückgesetzt.'); }; }
+function renderView(){   // Auflegen: beide Decks mit vollem Werkzeug · Labor: Einstellungen, Geschmack, Verlauf, Nutzung
+  if(set.view !== 'labor') set.view = 'play'; const lab = set.view === 'labor'; document.body.classList.toggle('vlab', lab); if(lab){ const l = document.querySelector('details.lab'); if(l) l.open = true; renderUsage(); }
+  for(const d of decks){ const el = $('dk' + d.id); if(el){ el.classList.add('full'); el.classList.toggle('mfocus', mDeck === d); } }
+  const v = $('viewSeg'); if(v) v.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === (lab ? 'labor' : 'play'))); }
 function renderSwitch(){ const b = $('bSwitch'), pend = auto && AC && AC.currentTime < auto.T; b.disabled = !playing || (!!auto && !pend); b.classList.toggle('wait', !!pend);
   b.innerHTML = pend ? `⏳ Übergang zu ${auto.Y.id} in ${barsTo(auto.T)} ${barsTo(auto.T) === 1 ? 'Takt' : 'Takten'} <small>nochmal tippen = nächster Takt</small>` : auto ? 'Übergang läuft …' : `⇄ Übergang zu ${other(onAir()).id} <small>Enter · ${set.xf ? set.xf + ' Takte' : 'Schnitt'}${set.trans === 'filter' ? ' · Filterfahrt' : ''}</small>`; }
 const filtHz = x => x < 0 ? 22000*Math.pow(180/22000, -x) : 20*Math.pow(4000/20, x);
@@ -2646,19 +2705,13 @@ function renderTaste(){
 
 /* ================= Mixer-Bedienelemente ================= */
 const hold = (el, on, off) => { el.addEventListener('pointerdown', e => { e.preventDefault(); audio(); el.setPointerCapture(e.pointerId); on(); }); for(const ev of ['pointerup','pointercancel','lostpointercapture']) el.addEventListener(ev, off); };
-$('eqg').innerHTML = `<span></span><span class="hd" id="eqhA">A</span><span></span><span class="hd" id="eqhB">B</span><span></span>` + [['hi','Höhen'],['mid','Mitte'],['lo','Bass']].map(([b, n]) =>
-  `<span>${n}</span><input type="range" id="eqA_${b}" min="-1" max="1" step="0.01" value="0" aria-label="EQ ${n} A"><button id="kA_${b}" title="Kill">K</button><input type="range" id="eqB_${b}" min="-1" max="1" step="0.01" value="0" aria-label="EQ ${n} B"><button id="kB_${b}" title="Kill">K</button>`).join('');
-$('flg').innerHTML = `<span title="links Tiefpass, rechts Hochpass">Filter</span><input type="range" id="flA" min="-1" max="1" step="0.01" value="0" aria-label="Filter A: links Tiefpass, rechts Hochpass"><span></span><input type="range" id="flB" min="-1" max="1" step="0.01" value="0" aria-label="Filter B"><span></span>`;
 for(const d of decks){
-  for(const b of ['lo','mid','hi']){ const s = $(`eq${d.id}_${b}`); s.oninput = () => { d.eq[b] = Math.abs(+s.value) < 0.04 ? 0 : +s.value; applyEq(d, b); linkMix(); }; s.ondblclick = () => { s.value = 0; d.eq[b] = 0; applyEq(d, b); };
-    $(`k${d.id}_${b}`).onclick = () => { audio(); d.kill[b] = !d.kill[b]; applyEq(d, b); linkMix(); }; }
-  const f = $('fl' + d.id); f.oninput = () => { audio(); d.filt = Math.abs(+f.value) < 0.04 ? 0 : +f.value; applyFilt(d); renderFilt(); linkMix(); }; f.ondblclick = () => { f.value = 0; d.filt = 0; applyFilt(d); renderFilt(); };
   $('fa' + d.id).oninput = e => { audio(); d.fader = +e.target.value; applyFader(d); renderStates(); };
   $('cue' + d.id).onclick = () => { audio(); setHpSrc(d.id, true); };
 }
 $('iXf').oninput = e => { audio(); auto = null; renderSwitch(); setXf(+e.target.value); };
 $('bSwitch').onclick = () => doSwitch(false);
-$('viewSeg').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(!b) return; set.view = b.dataset.view; save(); renderView(); flash(set.view === 'shop' ? '🛠 Werkstatt: volles Werkzeug in beiden Decks.' : '🎧 Auflegen: nur das Wichtigste.'); });
+$('viewSeg').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(!b) return; set.view = b.dataset.view; save(); renderView(); scrollTo({ top:0 }); flash(set.view === 'labor' ? '🧪 Labor – die Musik läuft weiter. „🎧 Auflegen“ bringt dich zurück ans Pult.' : '🎧 Auflegen: beide Decks mit vollem Werkzeug.'); });
 function renderTrans(){
   $('xfBtns').innerHTML = [0,4,8,16,32].map(n => `<button data-xf="${n}" class="${set.xf === n ? 'on' : ''}">${n || 'Schnitt'}</button>`).join('');
   $('trBtns').innerHTML = [['blend','Blende'],['filter','Filterfahrt']].map(([k, l]) => `<button data-tr="${k}" class="${set.trans === k ? 'on' : ''}">${l}</button>`).join('');
