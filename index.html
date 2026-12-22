@@ -1515,7 +1515,7 @@ function renderMenu(d, fresh){
   $('pe' + d.id).innerHTML = `<span>Energie</span>` + [['auto','Auto'],['down','↓ ruhiger'],['same','= halten'],['up','↑ steigern']].map(([k, n]) => `<button data-ed="${k}" class="${(d.edir || 'auto') === k ? 'on' : ''}">${n}</button>`).join('') + (ref ? `<small>Saal ⚡${e10(energyOf(ref.raw))}</small>` : '');
   $('pe' + d.id).hidden = tab === 'mine' || tab === 'ch';
   const tgt = c => { const km = set.keyMode || 'camelot'; if(!ref || km !== 'camelot') return camelot(c).code; return camelot(c, camelotRoot(c, camelot(ref.g), c.scale.root)).code; };
-  $('mt' + d.id).innerHTML = `<button data-t="sug" class="${tab === 'sug' ? 'on' : ''}">Vorschläge</button><button data-t="ch" class="${tab === 'ch' ? 'on' : ''}">Charts${charts.length ? ' (' + charts.length + ')' : ''}</button><button data-t="pro" class="${tab === 'pro' ? 'on' : ''}">Profi</button><button data-t="mine" class="${tab === 'mine' ? 'on' : ''}">Meine${mine.length ? ' (' + mine.length + ')' : ''}</button>`;
+  $('tabs' + d.id).innerHTML = `<button data-t="sug" class="${tab === 'sug' ? 'on' : ''}">Vorschläge</button><button data-t="ch" class="${tab === 'ch' ? 'on' : ''}">Charts${charts.length ? ' (' + charts.length + ')' : ''}</button><button data-t="pro" class="${tab === 'pro' ? 'on' : ''}">Profi</button><button data-t="mine" class="${tab === 'mine' ? 'on' : ''}">Meine${mine.length ? ' (' + mine.length + ')' : ''}</button>`;
   if(tab === 'pro'){ const air = !!(d.sec && playing && inAir(d)); if(fresh || !d.pro || d.pro.length < 3 || d.proGenre !== genre || (ref ? ref.raw.id : 0) !== d.proRef) proCands(d);
     const sty = d.pro[0] ? d.pro[0].g.style : ''; $('gn' + d.id).value = genre;
     $('pn' + d.id).innerHTML = `Frisch arrangiert wie vom Profi: Akkordfolge, Ostinato-Bass, Motiv-Lead, Genre-Grooves${ref ? ` – passend zur Saal-Platte <b>#${ref.raw.id}</b>` : ''}${genre !== 'frei' ? ` · ${esc(STYLE_N[genre] || '')}` : sty ? ` · ${esc(STYLE_N[sty] || '')}` : ''}.` + (air ? ` <span class="warn">🔒 Deck ${d.id} läuft im Saal – lade in Deck ${other(d).id}.</span>` : '');
@@ -2486,7 +2486,7 @@ function renderDeck(d){
     el.innerHTML = `<div class="dkh"><b>Deck ${d.id}</b><span class="mf" title="MiniLab-Strips und Aktionen wirken auf dieses Deck">🎹</span><span class="state" id="st${d.id}"></span></div><div class="dkk" id="kk${d.id}"></div><div class="hm" id="hm${d.id}"></div><div class="dkn" id="nm${d.id}"></div>
       <div class="dkc"><canvas id="cv${d.id}"></canvas></div><div class="sbar" id="sb${d.id}" aria-hidden="true"></div><div class="dkf"><span class="mono" id="ph${d.id}"></span><span id="bz${d.id}"></span></div>
       <div class="btns"><button class="lk" id="lk${d.id}">♥ Gefällt</button><button class="no" id="no${d.id}" title="gefällt mir nicht">✕ Weg</button><button id="ld${d.id}" title="Platte für dieses Deck aussuchen">📀 Platten</button><button class="tn" id="tn${d.id}" title="im Saal: Instrumente aufeinander abstimmen · im Vorhören: die Platte suchen, die am besten zum Saal passt">🎚 Abstimmen</button></div>
-      <div class="pm" id="pm${d.id}" hidden><div class="seg pmt" id="mt${d.id}"></div><div class="seg pme" id="pe${d.id}"></div><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
+      <div class="pm" id="pm${d.id}" hidden><div class="seg pmt" id="tabs${d.id}"></div><div class="seg pme" id="pe${d.id}"></div><div class="pmh"><label>Genre-Empfehlung <select id="gn${d.id}">${GENRES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label><button id="pr${d.id}">↻ Neue</button><button id="pc${d.id}" aria-label="Menü schließen">✕</button></div>
         <p class="pmn" id="pn${d.id}"></p><div class="pml" id="pl${d.id}"></div></div>
       <div class="en" id="en${d.id}"></div>
       <div class="fr"><b>Filter</b><span class="fl2"><small>Tiefpass</small><input type="range" id="dfl${d.id}" min="-1" max="1" step="0.01" value="0" aria-label="Filter Deck ${d.id}: links Tiefpass, rechts Hochpass"><small>Hochpass</small></span><output class="mono" id="flo${d.id}">offen</output>
@@ -2507,7 +2507,7 @@ function renderDeck(d){
     $(`pc${d.id}`).onclick = () => closeMenu(d); $(`pr${d.id}`).onclick = () => renderMenu(d, true);
     $(`gn${d.id}`).onchange = e => { d.genre = e.target.value; save(); renderMenu(d, true); };
     $(`pe${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-ed]'); if(!b) return; d.edir = b.dataset.ed; renderMenu(d, true); });
-    $(`mt${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(b){ d.menuTab = b.dataset.t; renderMenu(d); } });
+    $(`tabs${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(b){ d.menuTab = b.dataset.t; renderMenu(d); } });
     $(`pn${d.id}`).addEventListener('click', e => { const b = e.target.closest('button[data-me]'); if(!b) return;
       if(b.dataset.me === 'imp'){ $('fPlatte').dataset.dk = d.id; $('fPlatte').click(); return; }
       if(d.sec){ const v = versionOf(d); v.name = `Deck ${d.id} · #${d.sec.raw.id}`; exportVersion(v); } });
